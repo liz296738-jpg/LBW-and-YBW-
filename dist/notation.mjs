@@ -21,8 +21,8 @@ const par=(...x)=>row(op('('),...x,op(')')),eq=(a,b)=>row(a,op('='),b),neg=x=>ro
 const A0=sub('A',0),L0=sub('L',0),Iz=sub('I','z'),Jp=sub('J','p'),tauAvg=sub('τ','avg');
 const product=(...x)=>row(...x),deltaL=product(v('Δ'),v('L'));
 const formulas={
- tension:()=>[eq(v('σ'),frac(v('F'),A0)),eq(v('ε'),frac(deltaL,L0)),eq(deltaL,frac(product(v('F'),L0),product(v('E'),A0)))],
- compression:()=>[eq(v('σ'),neg(frac(v('F'),A0))),eq(v('ε'),neg(frac(deltaL,L0))),eq(sub('ε','横'),neg(product(v('ν'),v('ε'))))],
+ tension:()=>[eq(v('σ'),frac(v('N'),A0)),eq(v('ε'),frac(deltaL,L0)),eq(deltaL,frac(product(v('N'),L0),product(v('E'),A0)))],
+ compression:()=>[eq(v('σ'),frac(v('N'),A0)),eq(v('ε'),frac(deltaL,L0)),eq(sub('ε','横'),neg(product(v('ν'),v('ε'))))],
  shear:()=>[eq(tauAvg,frac(v('V'),product(v('n'),v('A')))),eq(v('γ'),frac(tauAvg,v('G')))],
  torsion:()=>[eq(Jp,frac(product(v('π'),pow(v('d'),4)),n(32))),eq(v('τ'),frac(product(v('T'),v('ρ')),Jp)),eq(v('φ'),frac(product(v('T'),v('L')),product(v('G'),Jp)))],
  buckling:()=>[eq(sub('P','cr'),frac(product(pow(v('π'),2),v('E'),v('I')),pow(par(v('K'),v('L')),2))),eq(v('λ'),frac(product(v('K'),v('L')),v('i'))),eq(v('i'),root(frac(v('I'),v('A'))))],
@@ -32,7 +32,7 @@ const formulas={
   sectionFormula(shape),
   eq(sub('σ','x'),neg(frac(product(v('M'),v('y')),Iz))),
   eq(product(v('E'),Iz,v('w'),op('″')),v('M')),
-  ...(support==='cantilever'?[eq(sub('R','A'),v('F')),eq(sub('M','A'),product(v('F'),v('a')))]:[eq(sub('R','A'),frac(product(v('F'),par(v('L'),op('−'),v('a'))),v('L'))),eq(sub('R','B'),frac(product(v('F'),v('a')),v('L')))])
+  ...(support==='cantilever'?[eq(sub('R','A'),v('F')),eq(sub('C','A'),product(v('F'),v('a'))),eq(sub('M','A'),neg(product(v('F'),v('a'))))]:[eq(sub('R','A'),frac(product(v('F'),par(v('L'),op('−'),v('a'))),v('L'))),eq(sub('R','B'),frac(product(v('F'),v('a')),v('L')))])
  ]
 };
 function sectionFormula(shape){
@@ -49,6 +49,14 @@ export function renderPrinciple(el,type,shape='rect',support='simple'){
  if(el.dataset.formulaKey===key)return;
  el.dataset.formulaKey=key;
  const lines=formulas[type](shape,support);
- const hint=type==='combined'?'中间主应力 σ₂ = 0；第一、第二强度理论采用拉伸形式':type==='bending'?'a 为距左端的载荷位置；弯矩与挠曲线符号依坐标约定':type==='torsion'||type==='shear'?'弹性阶段关系式':'';
+ const hint={
+  tension:'轴力 N 拉正压负。伸长 ΔL 为正，最后一式只用于弹性段。',
+  compression:'输入压缩幅值 |ε|。轴力 N、缩短量 ΔL 和 ε 都带负号，泊松关系只用于弹性段。',
+  combined:'上缘 y > 0，正 M 使上缘受压。局部切向按绕 +x 的右手方向取正。σ₂ = 0，前两种理论列出拉伸等效值。',
+  bending:'F 为向下荷载大小，a 从左端量起。w 向上为正，正 M 使下缘受拉，V = dM/dx。'+(support==='cantilever'?'Cₐ 是逆时针为正的支座反力矩，Mₐ 为梁端内弯矩。':''),
+  torsion:'后两式限于线弹性。扭矩、扭角、表面剪应变和剪应力同号。',
+  shear:'V 为总剪力大小，n 为剪切面数。第二式只用于弹性段。',
+  buckling:'P 为非负压力大小，轴力 N = −P。临界力按理想弹性直杆计算。'
+ }[type];
  el.innerHTML=lines.map(line=>'<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'+line+'</math></div>').join('')+(hint?'<div class="formula-note">'+hint+'</div>':'');
 }

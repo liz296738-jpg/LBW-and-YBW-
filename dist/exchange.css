@@ -1,0 +1,65 @@
+#gbExchange{width:min(1160px,96vw);max-width:none;height:min(880px,94dvh);max-height:none;overflow:hidden;font-size:13px;line-height:1.55;color:#243f50}
+#gbExchange[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#gbExchange [hidden]{display:none!important}
+#gbExchange :is(input,select,textarea,section,div){min-width:0;max-width:100%;box-sizing:border-box}
+#gbExchange p{overflow-wrap:anywhere}
+.ex-head,.ex-tabs,.ex-row,.ex-foot{display:flex;align-items:center;gap:12px}
+.ex-head,.ex-foot{padding:12px 20px}
+.ex-head span,.ex-source p,.ex-review p{color:#4a6676}
+#gbIOClose{margin-left:auto;font:22px/1 system-ui;background:white;padding:4px 9px}
+.ex-tabs{background:#f4f8fb;border-block:1px solid #dce6eb;padding:0 16px;gap:8px}
+#gbExchange .ex-tabs button{padding:12px 17px;background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;font-size:14px}
+#gbExchange .ex-tabs button[aria-pressed=true]{color:#006e61;background:#e0f3f0;border-color:#008577}
+#gbExchange button:not(.primary):enabled:hover{color:#006b60;background:#eaf7f5}
+.ex-main{display:grid;grid-template-columns:42% 58%;min-height:0}
+.ex-source,.ex-review{overflow:auto;padding:20px;overscroll-behavior:contain}
+.ex-source{background:#f8fafc;border-right:1px solid #dae6eb}
+#gbExchange summary{cursor:pointer;font-weight:600;color:#24555b}
+.ex-source details:not(.gb-ai-panel,.gb-ai-help,#gbAIRaw){margin-top:16px;padding-top:13px;border-top:1px solid #d6e4e8}
+#gbExchange .gb-io-buttons{display:flex;flex-wrap:wrap;gap:7px;margin:0}
+#gbExchange .ex-export .gb-io-buttons{margin-top:12px}
+#gbExchange #gbModelText{min-height:220px;background:white;line-height:1.75;font-family:Consolas,monospace}
+#gbExchange #gbAIImagePreview:not(:empty){order:-1}
+#gbExchange .gb-ai-image{display:block}
+#gbExchange .gb-ai-image img{width:100%;height:auto;max-height:340px;display:block;background:white}
+#gbExchange .gb-ai-image div{display:flex;justify-content:space-between}
+#gbExchange .gb-ai-body{grid-template-columns:minmax(0,1fr)}
+#gbModelFile{display:block;margin:14px 0;background:white;padding:18px;border:1px dashed #85abae;width:100%}
+.ex-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+#gbExchange .ex-library button{text-align:left;background:white;padding:10px}
+#gbExchange #gbIOStatus{color:#325762;margin-top:14px}
+.ex-row{justify-content:space-between;margin-bottom:10px}
+#gbExchange .ex-row h3{margin:0}
+#gbSourceName{color:#14685e;font-size:12px}
+#gbImportPreview{border:1px solid #d8e6e9;border-radius:8px;background:radial-gradient(#dce7ea .8px,transparent .9px) 0 0/15px 15px,#f8fbfc;overflow:hidden}
+#gbImportPreview svg{display:block;width:100%;height:auto}
+#gbImportPreview p{padding:7px 12px}
+#gbImportPreview ul{margin:0;list-style:none;padding:6px 12px;background:white;max-height:150px;overflow:auto}
+#gbImportPreview li{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;border-top:1px solid #e0ebee;padding:5px 0}
+.ex-empty{padding:10% 0;text-align:center}
+#gbImportPreview .ex-empty svg{max-width:280px;margin:0 auto 20px}
+.ex-empty strong{font-size:16px}
+#gbFacts:not(:empty){background:#eaf6f4;padding:8px;margin-top:12px;color:#106c61}
+#gbExchange #gbMissing:not(:empty),#gbWarnings p{background:#fff6e9;color:#874914;padding:8px;margin-top:7px;overflow-wrap:anywhere}
+#gbWarnings button{margin-left:10px}
+#gbEditArea{margin-top:18px}
+#gbDraftFields .gb-field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-block:10px}
+#gbDraftFields input{width:100%}
+#gbDraftFields input:placeholder-shown{background:#fff9ee;border-color:#deb975}
+#gbDraftAdd{margin-top:14px}
+.ex-foot{border-top:1px solid #d9e6e9;justify-content:space-between;background:#fff}
+#gbExchange #gbDraftStatus{flex:1;color:#245a56;max-height:74px;overflow:auto;margin:0;overflow-wrap:anywhere}
+#gbExchange #gbDraftStatus[data-mode=blocked]{color:#814511;background:#fff5e6}
+@media(max-width:760px){
+ #gbExchange{height:98dvh;width:98vw;font-size:12px}
+ .ex-main{display:block;overflow:auto}
+ .ex-source,.ex-review{overflow:visible;padding:12px}
+ .ex-head,.ex-foot{padding:8px 10px;gap:5px}
+ .ex-head span{display:none}
+ .ex-foot{flex-wrap:wrap}
+ #gbExchange #gbDraftStatus{flex:1 0 100%;max-height:56px}
+ #gbExchange .ex-tabs button{font-size:12px;padding:8px 2px;flex:1}
+ .ex-tabs{padding:0 4px;gap:0}
+ #gbExchange button{padding:6px 8px}
+ .ex-empty{padding:12px 0}
+}

@@ -1,3 +1,135 @@
+# 力学研习室 · Mechanics Virtual Lab V2.7.1 β
+
+稳定性与科学性修复版，基于 V2.7 私有项目增量修改。优先阅读 [本轮修复与验收](docs/专项修复与验收-V271.md)。旧版文档中关于种子、判分、泊松比和端口的描述以本页及本轮报告为准。
+
+## 运行
+
+使用 Python 3，在 Windows 双击 `预览实验室-V2.7.1.cmd`，或在解压根目录运行 `python -B scripts/preview.py`。默认打开 http://127.0.0.1:8272/ 。端口被占用时请使用终端实际打印的地址。静态预览只提供 dist 资源，不包含在线识图中转。无需输入密钥即可使用手动导入、梁分析、练习和截面工具。
+
+- [内力图练习](http://127.0.0.1:8272/?tool=diagrams)。鼠标、触摸、输入坐标均支持吸附。节点附近有歧义时展开“已知参数 · 完整坐标”，输入完整值，或关闭吸附。题图只给结构和载荷。先按三位有效数字填写，极小非零值请保留科学计数法。突变须分填两侧，两个数过于接近时应增加有效数字保留跳量。
+- 新题默认 v2 手算参数。历史记录无版本号时选 v1，按原题号和种子复现。旧版种子 123 的演示见报告。不要将两个版本的同号种子当成同一工况。
+- [截面](http://127.0.0.1:8272/?tool=section) · [双向弯曲和偏心](http://127.0.0.1:8272/?tool=stress)。泊松比使用 −1 < ν < 0.5。旧梁文件只持久化 A、I 等梁参数，几何请单独导出 mechanics.section / 1。切换模型、撤销恢复后若需几何关联，请重新应用截面。
+
+## 重跑本轮验收
+
+已验证 Node.js 24、npm 10 和 Python 3.14。根目录运行 `npm test` 执行原 433 项和新增 60 项。再运行 `npm run test:audit`，它同时检查 33 道题的舍入、坐标与冗余点问题，以及两个版本的变式。检查产物写入 evidence。旧基线在 evidence/before271，历史验收资料保留在各自文件内。
+
+在本机预览运行时，使用可由 Node 加载的 Playwright 与 Chromium。可用 LAB_URL 设置完整的本机地址，末尾保留 /，LAB_CHROMIUM 指定 Chromium 可执行文件。Chrome、Edge 脚本使用系统安装的浏览器通道。建议顺序执行。
+
+```text
+npm run test:interaction
+node scripts/check-tablet271.cjs
+node scripts/check-teaching.cjs
+node scripts/check-sections.cjs
+node scripts/check-workbench.cjs
+node scripts/check-light.cjs
+node scripts/check-import.cjs
+node scripts/verify-browser.cjs
+node scripts/check-browsers271.cjs chromium
+node scripts/check-browsers271.cjs chrome
+node scripts/check-browsers271.cjs msedge
+node scripts/check-browsers271.cjs software
+node scripts/compare-archive.mjs
+python -B scripts/test-ai-bridge.py
+```
+
+## 历史文档
+
+以下保留 V2.7 之前的说明，所列 8270、8260、8250 与旧启动脚本属于各自版本。本轮没有部署正式站，也没有发起真实付费 AI 调用。
+
+# 力学研习室 · Mechanics Virtual Lab V2.7 β
+
+此为项目负责人私有交付包，包含 V2.6 和 V2.7。先看 [开发与验收报告](docs/开发与验收-V27.md)、[教学系统与判分](docs/教学系统-V26.md)、[截面与组合变形](docs/截面与组合变形-V27.md)。
+
+## 当前版本启动
+
+解压后在 Windows 双击 `预览实验室-V2.7.cmd`，或在项目根目录运行 `python -B scripts/preview.py`。只绑定回环地址。默认 http://127.0.0.1:8270/ ，端口被占用时使用脚本打印的地址。静态预览无需密钥，不带 AI 中转。请通过 HTTP 访问，勿直接双击 dist/index.html。
+
+- [自主绘图](http://127.0.0.1:8270/?tool=diagrams) · [组合截面](http://127.0.0.1:8270/?tool=section) · [双向弯曲与偏心](http://127.0.0.1:8270/?tool=stress)
+- [题库和参考解](docs/lessons-v26.json) · [独立几何及应力答案](docs/references-v27.json) · [截面协议](docs/section.schema.json)
+- [剪力图作答](evidence/teaching-score.png) · [截面拆分](evidence/section-custom.png) · [圆管弯扭](evidence/section-tube.png)
+
+## 重跑验收
+
+在根目录用 Node 24 和 npm 运行 `npm test`。此步无需安装浏览器。用 `node scripts/reference-sections.mjs` 重新生成独立截面参考文件。交互脚本另需可从 Node 加载的 Playwright、Chromium 与运行中的预览。可通过 LAB_CHROMIUM 指定已安装的浏览器，LAB_URL 指定以 / 结尾的本机 URL。浏览器脚本会更新 evidence。
+
+```text
+node scripts/check-teaching.cjs
+node scripts/check-touch.cjs
+node scripts/check-sections.cjs
+node scripts/check-workbench.cjs
+node scripts/check-import.cjs
+node scripts/check-light.cjs
+node scripts/verify-browser.cjs
+node scripts/compare-archive.mjs
+python -B scripts/test-ai-bridge.py
+```
+
+## 历史版本说明
+
+下文保留原有计算、导入与识图说明。历史端口、脚本名、旧测试数字及历史付费记录只适用于对应版本。当前版本以本页顶部和 V2.7 报告为准。
+
+# 力学研习室虚拟实验室 V2.6 β
+
+解压后运行 预览实验室-V2.6.cmd 或 python -B scripts/preview.py。默认 127.0.0.1 端口 8260。打开 ?tool=diagrams 可直接进入绘图。先看 [教学系统使用与验收](docs/教学系统-V26.md)。运行 npm test，安装 Playwright 与 Chromium 后运行 node scripts/check-teaching.cjs。没有部署到正式站。以下为历史说明，旧启动脚本和回滚包按各自版本使用。
+
+# 力学研习室 · 虚拟实验室 V2.5 β
+
+第三阶段测试版沿用浅色工作台与折叠目录。主要改动在模型导入、识图结果核对和错误处理。正式站未发布。课堂计算不能代替工程校核。
+
+- [第三阶段审查报告](docs/第三阶段审查报告.md) · [识图与导入技术说明](docs/识图与导入-V2.5.md) · [32 张题图与 7 道教材题参考](docs/vision-cases/index.html)
+- [识图对照示例（模拟返回）](evidence/ai-review-mock.png) · [浏览器实测](evidence/paid-browser.json) · [首测与复测分项结果](evidence/vision-results.json) · [导入回归（模拟）](evidence/import-ui.json)
+
+## 开始使用
+
+在通用直梁左上角选择“自定义模型”即可从一根空梁开始。保留梁长、材料和截面参数，清除原有支座、内铰和荷载。点击“添加构件”自行布置，误清空可撤销。编辑后显示“当前模型”，可随时再次选择“自定义模型”。
+
+在 Windows 解压后运行 `预览实验室-V2.5.cmd`。默认预览为 http://127.0.0.1:8250/ 。可通过 `?import=ai`、`?import=paste`、`?import=file`、`?import=library` 直接打开对应入口。
+
+1. 从顶部导入导出或左侧模型库进入。手动、文件、经典模型与基础实验均不需要密钥。外部 AI 请使用 [MDL 提示词](docs/AI-MDL识图提示词.txt)。
+2. 使用 DeepSeek 时，只选取必要题图，移除身份信息。密钥只在本次页面中使用。测试连接只读模型列表，点击识别才发送题图、提示词和补充文字，可能计费。关闭导入窗口清空密钥，刷新页面清除未保存的识图内容。
+3. 对照核查支座、内铰、尺寸、载荷方向与大小，必要时在右侧修正。原文与草稿分开保留，重新解析会按原文重新生成。确认并应用前不改变工作模型。草稿可本机暂存或下载 JSON，须自行妥善保管。
+4. 旧版浏览器若遇跨域问题，可从本项目根目录运行随附的“启动AI实验室”脚本。固定回环中转仅对应 http://127.0.0.1:8765/ 。本轮真实调用在 Chromium 直连和 Node 端完成，中转仅有模拟测试。
+
+## 回归与回滚
+
+先运行 `npm test` 或 package.json 中的 Node 命令。启动 8250 后，使用 Playwright 与 Chromium 运行 `node scripts/check-import.cjs`。运行 `node scripts/score-vision.mjs` 可从已有脱敏响应重算指标。这三步均不会发起付费识图。完整步骤见技术说明。若需回退，使用同级编号 04 的 V2.4 β 压缩包，在独立目录运行。
+
+## 沿用的工作台操作与历史资料
+
+- [第二阶段审查报告](docs/第二阶段审查报告.md) · [布局与验证截图](docs/工作台验收图册.html) · [设计资料与取舍](docs/界面设计依据.md)
+- [第一阶段科学性记录](docs/第一阶段审查报告.md) · [符号和本构](docs/science.md) · [三维与倍率](docs/visual-physics.md) · [通用梁读图和判分](docs/beam-precision.md)
+- [工作台交互记录](evidence/ui-checks.json) · [原测试日志](evidence/original-tests.log) · [浏览器回归日志](evidence/browser.log)
+
+## 预览和操作
+
+完整解压后，在 Windows 双击 `预览实验室-V2.5.cmd`，需 Python 3。默认地址为 http://127.0.0.1:8250/ 。端口被占用时会自动改用可用端口。也可以在项目根目录执行 `python3 -B scripts/preview.py --no-browser` 后打开终端显示的地址。关闭命令窗口即可停止。页面需要通过 HTTP 打开。
+
+1. 进入后显示通用直梁的三角形荷载算例。左上角**目录**可展开或收起导航，图形区自动加宽。宽屏浏览器记住目录偏好，平板和手机用抽屉打开目录。按 Esc、点空白区域或选实验即可收起抽屉。
+2. 拖动目录右边缘、梁图右侧或三维窗格间的分隔条可调整宽度，键盘左右键也可调整。双击分隔条恢复该区宽度。右上角的回转箭头恢复工作台布局，保留当前实验。
+3. **快速验题**中，选择支座或荷载，输入精确参数或拖动构件。点击剪力图、弯矩图或移动探针检查同一截面。点击计算结果中的关键点表跳转坐标。
+4. **过程学习**中，点自由体图可放大，按需展开平衡方程和分段函数。**课堂演示**自动收起编辑区，可扫描截面，三维实验保留加载、暂停、重置和观察操作。返回原场景后恢复桌面目录偏好。
+5. **自主练习**独立于三种视图，切换视图不会自动给出答案。通过“查看完整过程”或“退出练习”返回正常分析。
+6. 手机底部按模型、参数、结果和推导分页，长表可横向滑动。小屏在结果栏也可以设置关键点显示及导出 SVG、CSV。
+
+工作台布局设置按浏览器地址保存。页面刷新会重新初始化实验，需要长期保留的直梁请先用“导入导出”保存模型或草稿。选择不同类型的三维实验会按原流程建立新试件。教学计算不能代替真实试验或工程校核。
+
+本机静态服务只提供 dist 内容。原可选 AI 启动器单独保留，验收无需输入密钥。历史离线构建脚本仅作开发参考，不属于发布入口。
+
+## 验证与回滚
+
+- 依照 package.json 的 test 命令运行原有 Node.js 测试，或执行 `npm test`。测试会刷新 docs 内的两个标准工况 JSON。
+- `node scripts/compare-archive.mjs` 对比历史工况。可用 `python3 -B scripts/test-ai-bridge.py` 检查本地代理的模拟响应。
+- 浏览器检查使用 Playwright 和 Chromium，可通过 LAB_CHROMIUM 指定浏览器。先启动 8250 预览，再执行 `node scripts/check-workbench.cjs` 与 `node scripts/check-light.cjs`。独立回归脚本 `node scripts/verify-browser.cjs` 自行启动临时本机服务。检查结果存于 evidence 文件夹。
+- [第一阶段验收图册](docs/验收图册.html) 和 docs/verification 中的原记录用于追溯。若需追溯第一阶段，可将编号 02 的 V2.3.2 β 压缩包解压到独立目录运行。
+
+---
+
+<details>
+<summary>历史版本记录（V2.3.1 及之前，仅供追溯）</summary>
+
+以下内容为原包历史说明，关于离线单文件、压缩公式、显示倍率、版本和测试范围的描述不适用于上面的验收版。当前启动与验收以本页开头为准。
+
 # Mechanics Virtual Lab V2.3.1 β — DeepSeek 图片识别
 
 在 V2.3 β 上增加可选、无账号的 DeepSeek BYOK 识图功能。不替换原有实验、计算器、MDL/JSON 导入方式或静定求解器；正式网站未更改。
@@ -182,3 +314,5 @@ V1.1 再次通过全部力学测试；云端浏览器人工复查了拉伸试件
 - 梁截面包括矩形、工字/H 型、T 型、槽形、实心圆、圆管与矩形箱形。实体截面轮廓及中空孔洞与分析几何一致，截面尺寸可为观察而放大；计算始终使用输入真实尺寸。教学夹持与支座不是具备接触求解的实体试验机。
 - 形心、截面积、关于形心 z 轴的截面惯性矩、上下缘抵抗矩、抗弯刚度、应力及挠度共同随截面与尺寸更新。槽形截面采用通过剪切中心加载、无扭转的平面弯曲假设；未考虑局部屈曲、翘曲、剪切变形或非线性破坏。铸铁弯曲教学上限采用保守的等幅拉压应力限制。
 - 验算七种截面、上下缘应力、挠度与两类支承/两类材料的 101 个加载点；轨迹球连续翻转保持相机至目标距离与注视方向。云端软件渲染预览验证拉伸、压缩、压杆稳定自由旋转，工字梁、T 梁与圆管切换和载荷联动。真实移动设备与 WebGL GPU 尚未专项实测。
+
+</details>

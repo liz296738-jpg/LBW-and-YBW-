@@ -105,7 +105,7 @@ export function saveMaterialLibrary(storage,entries){
 }
 export function materialLabel(p){return p.material?.name??(p.mat==='iron'?'灰铸铁':'低碳钢')}
 export function customMaterialKind(p){return p.material?.kind??(p.mat==='iron'?'brittle':'ductile')}
-const linear=(x,points)=>{for(let i=1;i<points.length;i++){let a=points[i-1],b=points[i];if(x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}return points.at(-1)[1]}
+const linear=(x,points)=>{for(let i=1;i<points.length;i++){let a=points[i-1],b=points[i];if(x===b[0])return b[1];if(x<b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}return points.at(-1)[1]}
 // The custom material is a validated immutable snapshot in MPa and decimal strain.
 export function customAxialStress(type,p,e){
  const m=p.material;

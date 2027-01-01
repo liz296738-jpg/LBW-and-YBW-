@@ -1,0 +1,6 @@
+Gallery file preview 1400 { count: 27, overflow: 0 }
+Gallery file preview 390 { count: 27, overflow: 0 }
+Preview active 力学研习室 · 虚拟实验室 V2.3.2 β
+教学模型 / 本地计算 10 modules; signed compression OK
+Continuous beam 最大 |V| 12.5 kN x = 4 m 最大 |M| 10 kN·m x = 4 m 最大 |w| 0.421 mm x = 6.314 m 抗弯刚度 EI 16480 kN·m²
+PASS preview smoke test

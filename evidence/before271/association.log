@@ -1,0 +1,13 @@
+{"initial":[150,2812.5,"Iz"],"stale":true,"badge":true}
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!data.stale&&!data.badge)
+
+    at C:\Users\ASUA\OneDrive\Desktop\西南科技大学工程力学\力学研习室-虚拟实验室\Mechanics-Virtual-Lab-V2.7.1-beta\scripts\check-association.cjs:19:91 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

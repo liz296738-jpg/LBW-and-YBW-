@@ -1,0 +1,14 @@
+{
+  "id": "Q64g",
+  "transport": "Chromium direct",
+  "imageRequests": 1,
+  "connection": true,
+  "confirmed": true,
+  "tokens": 1631,
+  "clear": true,
+  "preserved": true,
+  "match": true,
+  "reactions": "固定铰支座 #1\nx = 0 m\nRᵧ 20 kN\nRₓ 0 kN\n滚动支座 #2\nx = 4 m · 90°\nRᵧ 20 kN\nRₓ 0 kN\n沿约束方向 20 kN",
+  "metrics": "最大 |V|20 kNx = 0 m最大 |M|30 kN·mx = 2 m",
+  "localStorageClean": true
+}

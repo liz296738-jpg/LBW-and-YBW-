@@ -37,7 +37,17 @@ export class SoftwareRenderer{
     for(let x=minX;x<=maxX;x++,u+=uDx,v+=vDx){let t=1-u-v;if(u<-.000001||v<-.000001||t<-.000001)continue;const z=u*a[2]+v*b[2]+t*c[2],index=y*W+x;if(z< -1||z>1||z>=depth[index])continue;blend(index,u*ca[0]+v*cb[0]+t*cc[0],u*ca[1]+v*cb[1]+t*cc[1],u*ca[2]+v*cb[2]+t*cc[2],alpha);if(alpha>.995)depth[index]=z;}
    }
   }
-  scene.traverse(o=>{
+  // Match the WebGL pass order. Opaque pin geometry establishes depth before
+  // the translucent x-ray plates blend over it, regardless of insertion order.
+  const opaque=[],translucent=[];
+  scene.traverseVisible(o=>{
+   if(o.isMesh&&o.material?.transparent){
+    const z=q.setFromMatrixPosition(o.matrixWorld).applyMatrix4(camera.matrixWorldInverse).z;
+    translucent.push({o,z});
+   }else opaque.push(o);
+  });
+  translucent.sort((a,b)=>a.z-b.z);
+  const drawObject=o=>{
    if(!o.visible)return;
    if(o.isSprite){q.setFromMatrixPosition(o.matrixWorld).project(camera);if(q.z>=-1&&q.z<=1)labels.push([q.x*w/2+w/2,(1-q.y)*h/2,o.material.map?.image,o.scale.y*h/11]);return;}
    const g=o.geometry,mat=Array.isArray(o.material)?o.material[0]:o.material;
@@ -60,7 +70,9 @@ export class SoftwareRenderer{
     if(smooth&&front){triangle(a,b,c,colors[ia],colors[ib],colors[ic],alpha);}
     else{if(!front)face.negate();const rgb=shade(base,face,eye,gloss,polished,fragment);triangle(a,b,c,rgb,rgb,rgb,alpha);}
    }
-  });
+  };
+  opaque.forEach(drawObject);
+  translucent.forEach(({o})=>drawObject(o));
   // Depth-tested annotation strokes remain optional and don't create mesh seams.
   for(let [a,b,color,alpha] of lines){
    const dx=b[0]-a[0],dy=b[1]-a[1],steps=Math.min(3000,Math.max(1,Math.ceil(Math.hypot(dx,dy))));

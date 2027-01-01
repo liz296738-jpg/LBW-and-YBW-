@@ -1,0 +1,15 @@
+✔ X01 旧种子 123 在图示坐标作答 (34.3988ms)
+✔ X02 X03 位置匹配不吞短段或歧义值 (5.5114ms)
+✔ X04 错跳量和左右极限颠倒 (3.8176ms)
+✔ G04 三位位置标记正确极值但不接受错位或错值 (5.7749ms)
+✔ G04–G06 舍入位置和误标 triangular (7.032ms)
+✔ G04–G06 舍入位置和误标 trapezoid (4.0302ms)
+✔ G04–G06 舍入位置和误标 twoFixed (3.0458ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 276.8497

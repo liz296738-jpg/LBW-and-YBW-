@@ -1,0 +1,2 @@
+Python 3.14.0
+PASS: loopback bridge local static serving, Host/Origin/header/auth rejection, fixed upstream paths, model shape, filtered response; mocked upstream only.

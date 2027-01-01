@@ -1,0 +1,57 @@
+.ml-dialog{color:#193844;background:#edf2f5;border:1px solid #bfd3da;border-radius:12px;padding:0;width:min(97vw,1610px);height:94dvh;max-height:97dvh;max-width:98vw;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;box-shadow:0 18px 80px #153f5536}
+.ml-dialog[open]{display:flex;flex-direction:column}
+.ml-dialog::backdrop{background:#17394855}
+.ml-dialog *{box-sizing:border-box;min-width:0}
+.ml-dialog :is(button,select,input),.key-walk button{border:1px solid #c7d9df;background:white;color:#214354;font:inherit;padding:6px 9px;border-radius:6px;max-width:100%;min-height:34px}
+.ml-dialog button,.key-walk button,.ml-dialog summary{cursor:pointer;font-weight:600}
+.ml-dialog button:hover,.key-walk button:hover,.ml-dialog button[aria-pressed=true]{color:#00675e;background:#def4ef;border-color:#89c5bc}
+.ml-dialog button:disabled,.key-walk button:disabled{opacity:.5;cursor:default}
+.ml-dialog input:focus,.ml-dialog select:focus{outline:2px solid #0a928a}
+.ml-dialog input[type=checkbox]{min-height:0;accent-color:#087f77}
+.ml-dialog input[type=number]{width:100%;font-variant-numeric:tabular-nums}
+.ml-dialog select{width:100%}
+.ml-dialog :is(label,summary){color:#3e5966}
+.ml-dialog [hidden]{display:none!important}
+.ml-dialog summary{padding:8px 0}
+.ml-dialog details{border-top:1px solid #d9e5eb;margin-top:12px}
+.ml-dialog p{margin:8px 0;overflow-wrap:anywhere}
+.ml-top,.dp-bar,#dpPoints,.walk-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ml-top{background:white;border-bottom:1px solid #cedde3;padding:11px 16px;gap:14px}
+.ml-top strong{font-size:17px}.ml-top select{width:auto}
+.ml-top button:last-child{margin-left:auto}
+.ml-top span{color:#08776f;font-size:13px}
+.dp-main{flex:1;min-height:0;display:grid;grid-template-columns:clamp(200px,18%,280px) minmax(0,1fr) clamp(275px,24%,350px);gap:1px;background:#cfdfe5}
+.dp-main>div{padding:15px;background:white;overflow:auto;scrollbar-width:thin}
+.dp-main .dp-left{background:#f9fbfc}
+.dp-left b,.dp-right>b{display:block;margin:8px 0}
+.dp-main .dp-center{background:#edf2f5;padding:12px}
+.dp-view{overflow:auto;background:white;border:1px solid #cfdee4;border-radius:9px}
+#dpBoard,.dp-structure{width:100%;display:block;height:auto}
+#dpBoard{font:13px system-ui;fill:#395567;border-top:1px solid #dae4ea;cursor:crosshair;touch-action:pan-x pan-y}
+#dpBoard circle{cursor:pointer}
+.dp-bar{margin:0 0 10px;align-items:end}
+.dp-view+.dp-bar{margin:10px 0;align-items:center}
+.dp-bar label{flex:1;min-width:91px}
+.dp-bar #dpRange{width:90px}
+#dpPoints{margin:10px 0}
+.dp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#dpFields,.dp-left details[open],#dpSide{margin-bottom:12px}
+#dpFields label,.dp-left details[open] button{display:block;margin-top:7px}
+#dpSubmit,.ml-dialog button.go{background:#087f77;color:white;border-color:#087f77}
+#dpGrade,#dpNotice,.key-walk{padding:10px;background:#e7f5f3;border:1px solid #cae7e4;border-radius:7px;color:#15564f}
+#dpHistory,#dpAnswer,#dpHintText{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+#dpAnswer{background:#fff;padding:14px;border-radius:6px}
+#dpHintText:not(:empty){background:#fff5e7;padding:10px;color:#804519}
+#dpSide{display:block}.dp-right .dp-bar{margin-top:10px}
+.key-walk{margin:6px 0 13px;font-size:13px;line-height:1.6}
+.walk-line{justify-content:space-between;margin-bottom:7px}
+.key-walk button{font-size:12px;padding:4px 7px}
+.key-walk p{margin:5px 0}.key-walk table{width:100%;font-variant-numeric:tabular-nums}
+#diagramStart{color:#087f77;background:#e3f4f1;border:1px solid #b3dcd6;white-space:nowrap;padding:5px 10px;border-radius:6px;font-size:13px}
+@media(max-width:1170px){.dp-main{grid-template-columns:minmax(0,1fr) 272px;overflow:auto;align-content:start}.dp-main>div{overflow:visible}.dp-left{grid-column:1/-1}.dp-left #dpLesson{width:auto;margin-left:10px}.dp-left>b{display:inline}.dp-left details{margin-top:4px}.dp-left summary{padding:4px}.dp-left #dpRx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.dp-left #dpRx b{align-self:center}.dp-left #dpReact{width:auto}}
+@media(max-width:760px){.ml-dialog{font-size:13px;width:99vw;height:97dvh}.ml-top{gap:5px;padding:8px}.ml-top strong{font-size:14px}.ml-top span{order:4}.ml-top select{max-width:36vw}.dp-main{display:flex;flex-direction:column}.dp-main>div{flex:none;padding:10px}.dp-left #dpLesson{max-width:70%}.dp-left #dpRx{display:block}.dp-bar{gap:4px}.dp-bar button{padding:5px 7px}#dpSheet{min-width:475px}#diagramStart{padding:5px 6px;font-size:12px}.dp-view{max-height:63dvh}.dp-left details:not([open]){display:inline-block;margin-right:10px}.dp-center{order:1}.dp-right{order:2}}
+
+#generalBeam #walk[hidden]{display:none}
+@media(max-width:1100px){#diagramStart{display:none}}
+
+#dmLab::backdrop{background:#dce7ec}

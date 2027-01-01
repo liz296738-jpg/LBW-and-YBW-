@@ -1,0 +1,6 @@
+{
+  "id": "Q64f",
+  "usage": 1454,
+  "text": "MDL 1.0\nUNITS m kN GPa cm2 cm4\nBEAM L=? E=? A=? I=?\nSUPPORT PIN X=0\nSUPPORT ROLLER X=5a ANGLE=90\nUDL X=a END=4a Q=q\n# CHECK SUPPORT=2 HINGE=0 FORCE=0 MOMENT=0 UDL=1 LINEAR=0",
+  "mode": "invalid"
+}

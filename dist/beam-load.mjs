@@ -31,12 +31,13 @@ export function beamPointSlope(p,F,x,I){
 }
 export function beamPointMoment(p,F,x){
  const a=beamLoadX(p),R=beamReactions(p,F);
- return p.support==='cantilever'?-F*Math.max(0,a-x):x<=a?R.left*x:R.right*(p.L-x);
+ return p.support==='cantilever'?(x>=a||F===0?0:-F*(a-x)):x<=a?R.left*x:R.right*(p.L-x);
 }
 export function beamPointShear(p,F,x,side='right'){
  const a=beamLoadX(p),R=beamReactions(p,F);
- if(x<a-1e-9||Math.abs(x-a)<=1e-9&&side==='left')return R.left;
- return -R.right; // 0 beyond a for cantilever; end-point at a reports right limit.
+ const atLoad=Math.abs(x-a)<=4*Number.EPSILON*p.L;
+ if(atLoad?side==='left':x<a)return R.left;
+ return R.right===0?0:-R.right; // 0 beyond a for cantilever; end-point at a reports right limit.
 }
 export function beamSpatialPoints(p,F,mode){
  const a=beamLoadX(p),L=p.L;

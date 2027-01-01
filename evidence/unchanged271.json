@@ -1,0 +1,30 @@
+{
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.0",
+  "node": "v24.24.0",
+  "source": "8a9fb6843ed96e02daed5cd5caac7be82024181bd243fe8bfca333425980d265",
+  "unchanged": {
+    "dist/beam-statics.mjs": "eedc895cc4e1bfdc95f7f7eeb2936ee24115b3c09cf2f213dc365f8cd33b9853",
+    "dist/general-beam.mjs": "8d4ef860f345a90ff610e265719df3b152194b4ea8aa6ffa4e668ef2718a9399",
+    "dist/lesson-refs.mjs": "c7cc953c11ef07c80e6d6a15cbe8b6a84307717e51e01082e797a1121e4bba96",
+    "dist/materials.mjs": "356140c1c591a3438548e10afe17b3ef9cfffeffe6b4f17de90fb20c13f52bfb",
+    "dist/stress-state.mjs": "b0804bf3a461d1baae09941fd779591f095b8642b18844b9de34a722aa26feaf",
+    "docs/lessons-v26.json": "f7312b097982d98a9021c9c834552476f13b5c9cf9a1e2a5a78d277596e53379",
+    "docs/references-v27.json": "d8926c1b601ea7529a9c3687f2715b948ea6f70cfef3c3b24a0f6c746e63b1c9",
+    "tests-crosscheck.mjs": "531d7bd2f79ef4eb2ad1a8175d74d8d866f6bb459f6775efc734e11daace911a",
+    "tests-import.mjs": "d6e0c57a56e13cd9853b360481d982a330cbd096a82c31d89484d37fad4c539a",
+    "tests-p0.mjs": "73630f4e8c2e3ee0cd6b1a41cfc3d700be3fbd2b303c0526224719d78ee75468",
+    "tests-precision.mjs": "e950a7f6d63ba5db20a827801abfdc00b211b114fa7e07b39ce3aa1646c11172",
+    "tests-science.mjs": "3f694d3b6a458a084a468885cd40e4ad84db79923437cf5143be9264e239b223",
+    "tests-short-span.mjs": "728dd19203103227bb72c9fa337ee4766287effa2f3ff2feec8e47dbffc3d877",
+    "tests-v22.mjs": "d1ad06ea40edc0cd1bedccfb4fa349f1256199cb20a50db0eff0141f5be4be5f",
+    "tests-v23.mjs": "bb91ff46469afd1eda0721c9516c6658c58ce39fd177eb418ca5bc6741e5aef0",
+    "tests-v231.mjs": "88c5f5afa0694e9d5643c189324025f56a750e72494e01433cbb2ea4e60cbd7f",
+    "tests-v26.mjs": "f4943d4f4609d8f446b8d8a956064aae10e92b695ca52a429903968f4344d2fc",
+    "tests-v27-editor.mjs": "07d6457e95935cb5b9ffc6449ccc4ecce15b763b3620b3f872946b029d8f5f4c",
+    "tests-v27-geometry.mjs": "2398dfbdd27d688b5d9250a617029ceafaaf3a2ba818618ef043e519e6433511",
+    "tests-v27-stress.mjs": "0eae43c56d4c7927bcd5b2128652e09d6c027e1a7a37e094749e6bace59f13a8",
+    "tests-visual.mjs": "3548a46e96df880d1b3b659f73ae09976c1c5cfeb2911dcefb0cf537967609d7",
+    "tests.mjs": "947e66526ec51222ae06756d3e2c31a3913911f628493edaefd0e17d6438ec53"
+  }
+}

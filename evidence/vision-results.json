@@ -1,0 +1,199 @@
+[
+  {
+    "prefix": "api",
+    "requests": 7,
+    "tokens": 10370,
+    "metrics": [
+      {
+        "name": "支座类型",
+        "hit": 6,
+        "n": 7
+      },
+      {
+        "name": "支座位置",
+        "hit": 6,
+        "n": 7
+      },
+      {
+        "name": "集中力方向与大小",
+        "hit": 4,
+        "n": 4
+      },
+      {
+        "name": "力偶旋向",
+        "hit": 1,
+        "n": 3
+      },
+      {
+        "name": "分布载荷区间",
+        "hit": 3,
+        "n": 4
+      },
+      {
+        "name": "内铰位置",
+        "hit": 0,
+        "n": 0
+      },
+      {
+        "name": "尺寸",
+        "hit": 6,
+        "n": 7
+      },
+      {
+        "name": "未知参数保留",
+        "hit": 6,
+        "n": 7
+      },
+      {
+        "name": "完整匹配",
+        "hit": 4,
+        "n": 7
+      },
+      {
+        "name": "超范围拒绝",
+        "hit": 0,
+        "n": 0
+      }
+    ],
+    "rows": [
+      {
+        "id": "Q64g",
+        "tokens": 1507,
+        "valid": true,
+        "missed": []
+      },
+      {
+        "id": "Q62i",
+        "tokens": 1451,
+        "valid": true,
+        "missed": []
+      },
+      {
+        "id": "Q65a",
+        "tokens": 1456,
+        "valid": true,
+        "missed": []
+      },
+      {
+        "id": "Q64c",
+        "tokens": 1452,
+        "valid": true,
+        "missed": []
+      },
+      {
+        "id": "Q64j",
+        "tokens": 1557,
+        "valid": true,
+        "missed": [
+          "力偶旋向",
+          "完整匹配"
+        ]
+      },
+      {
+        "id": "Q65d",
+        "tokens": 1493,
+        "valid": true,
+        "missed": [
+          "力偶旋向",
+          "完整匹配"
+        ]
+      },
+      {
+        "id": "Q64f",
+        "tokens": 1454,
+        "valid": false,
+        "missed": [
+          "支座类型",
+          "支座位置",
+          "分布载荷区间",
+          "尺寸",
+          "未知参数保留",
+          "完整匹配"
+        ]
+      }
+    ]
+  },
+  {
+    "prefix": "repeat",
+    "requests": 3,
+    "tokens": 5034,
+    "metrics": [
+      {
+        "name": "支座类型",
+        "hit": 1,
+        "n": 3
+      },
+      {
+        "name": "支座位置",
+        "hit": 3,
+        "n": 3
+      },
+      {
+        "name": "集中力方向与大小",
+        "hit": 1,
+        "n": 1
+      },
+      {
+        "name": "力偶旋向",
+        "hit": 2,
+        "n": 2
+      },
+      {
+        "name": "分布载荷区间",
+        "hit": 2,
+        "n": 2
+      },
+      {
+        "name": "内铰位置",
+        "hit": 0,
+        "n": 0
+      },
+      {
+        "name": "尺寸",
+        "hit": 3,
+        "n": 3
+      },
+      {
+        "name": "未知参数保留",
+        "hit": 3,
+        "n": 3
+      },
+      {
+        "name": "完整匹配",
+        "hit": 1,
+        "n": 3
+      },
+      {
+        "name": "超范围拒绝",
+        "hit": 0,
+        "n": 0
+      }
+    ],
+    "rows": [
+      {
+        "id": "Q64j",
+        "tokens": 1683,
+        "valid": true,
+        "missed": []
+      },
+      {
+        "id": "Q65d",
+        "tokens": 1657,
+        "valid": true,
+        "missed": [
+          "支座类型",
+          "完整匹配"
+        ]
+      },
+      {
+        "id": "Q64f",
+        "tokens": 1694,
+        "valid": true,
+        "missed": [
+          "支座类型",
+          "完整匹配"
+        ]
+      }
+    ]
+  }
+]

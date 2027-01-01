@@ -1,0 +1,16 @@
+{
+  "target": "chrome",
+  "version": "159.0.8154.113",
+  "modules": [
+    "tension",
+    "compression",
+    "shear",
+    "torsion",
+    "bending",
+    "buckling",
+    "combined"
+  ],
+  "errors": [],
+  "renderer": null,
+  "score": "100 分　各项通过"
+}

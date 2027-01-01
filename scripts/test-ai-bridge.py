@@ -13,6 +13,8 @@ sent=[]
 class Mock:
     def open(self,req,timeout):
         sent.append(req)
+        if len(sent)==3:
+            return io.BytesIO(json.dumps({'choices':[{'message':{'content':'first'}},{'message':{'content':'second'}}]}).encode())
         assert req.full_url in ('https://api.deepseek.com/models','https://api.deepseek.com/chat/completions')
         assert req.get_header('Authorization')=='Bearer sk-synthetic-test'
         return io.BytesIO(json.dumps({'data':[{'id':'deepseek-flash','extra':'ignored'}]} if req.method=='GET' else {'choices':[{'finish_reason':'stop','message':{'content':'MDL 1.0','reasoning_content':'ignored'}}],'usage':{'total_tokens':10}}).encode())
@@ -37,6 +39,8 @@ try:
     assert request('POST','/api/deepseek/vision',dict(payload,model='other'))[0]==400
     status,body=request('POST','/api/deepseek/vision',payload);assert status==200 and b'reasoning_content' not in body and b'MDL 1.0' in body
     assert len(sent)==2
+    status,body=request('POST','/api/deepseek/vision',payload)
+    assert status==200 and json.loads(body)=={'choices':[{},{}]}
     print('PASS: loopback bridge local static serving, Host/Origin/header/auth rejection, fixed upstream paths, model shape, filtered response; mocked upstream only.')
 finally:
     server.shutdown();server.server_close();thread.join()

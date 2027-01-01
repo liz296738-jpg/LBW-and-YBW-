@@ -104,6 +104,9 @@ class LocalLab(SimpleHTTPRequestHandler):
                 else:
                     # Forward only final message, finish reason, and total token usage.
                     choices=obj.get('choices')
+                    # Preserve multiplicity without forwarding any extra candidate text.
+                    if isinstance(choices,list) and len(choices)>1:
+                        return self.reply(200,{'choices':[{},{}]})
                     first=choices[0] if isinstance(choices,list) and choices and isinstance(choices[0],dict) else {}
                     message=first.get('message') or {}
                     result={'choices':[{'finish_reason':first.get('finish_reason'),'message':{'content':message.get('content')}}],
@@ -111,7 +114,16 @@ class LocalLab(SimpleHTTPRequestHandler):
                 self.reply(200,result)
         except urllib.error.HTTPError as err:
             # Never display/log provider error content or redirects.
-            self.reply(err.code if 400<=err.code<=599 else 502,{'error':'upstream request failed'})
+            category='upstream request failed'
+            try:
+                detail=err.read(8192).decode('utf-8','replace').lower()
+                if ('image' in detail or 'vision' in detail or 'multimodal' in detail) and any(s in detail for s in ('not support','unsupported','not allowed','not available','text only','does not accept')):
+                    category='image unsupported'
+                elif 'quota' in detail or 'balance' in detail:
+                    category='quota'
+            except Exception:
+                pass
+            self.reply(err.code if 400<=err.code<=599 else 502,{'error':category})
         except TimeoutError:
             self.reply(504,{'error':'upstream timeout'})
         except Exception:

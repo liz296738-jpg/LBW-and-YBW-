@@ -1,0 +1,263 @@
+/* Shared material-lab workbench. Its own width, not the screen width, determines
+   which panes are concurrent. The page header and navigation belong to the shell. */
+body[data-layout] main :is(.workspace,#specialTools){
+ --lab-ink:#123d41;--lab-line:#d9e4e6;--lab-accent:#087f77;--lab-quiet:#547077;
+ --lab-gap:clamp(9px,.8vw,16px);--lab-inset:clamp(12px,1vw,19px);
+ width:100%;height:100%;min-height:0;min-width:0;display:grid;
+ align-items:stretch;align-content:stretch;gap:var(--lab-gap);color:var(--lab-ink);padding:clamp(8px,.85vw,14px);
+}
+body[data-layout] main :is(.workspace,#specialTools) :is(.lab-inactive,[hidden]){display:none!important}
+body[data-layout] main :is(.workspace,#specialTools) :is(.panel,.model-column,.data-column){
+ min-width:0;min-height:0;scrollbar-width:thin;scrollbar-color:#b5cecc transparent;
+}
+body[data-layout] main :is(.workspace,#specialTools) .panel{
+ background:#fff;border:1px solid var(--lab-line);box-shadow:none;border-radius:9px;
+ align-self:stretch;overflow:auto;overscroll-behavior:contain;
+}
+body[data-layout] main :is(.workspace,#specialTools) .panel-head{
+ padding:10px var(--lab-inset);min-height:45px;flex:none;border-bottom:1px solid #e5edec;
+ background:#fff;
+}
+body[data-layout] main :is(.workspace,#specialTools) .panel-head h2{font-size:15px;color:var(--lab-ink);font-weight:650}
+body[data-layout] main .lab-switch{
+ grid-area:switch;display:flex;align-items:stretch;min-width:0;gap:2px;background:white;
+ border:1px solid var(--lab-line);border-radius:9px;padding:3px;overflow:auto;scrollbar-width:thin;
+}
+body[data-layout] main .lab-switch button{
+ flex:1 0 auto;font-size:13px;font-weight:550;line-height:1.3;min-height:33px;
+ padding:6px 8px;color:#48656a;background:transparent;border:0;border-radius:6px;
+}
+body[data-layout] main .lab-switch button:hover{background:#edf6f4}
+body[data-layout] main .lab-switch button[aria-pressed=true]{color:#056f67;background:#e2f2ee;font-weight:700}
+
+body[data-layout] main .lab-switch button:focus-visible{outline-offset:-2px}
+body[data-layout] main .workspace .settings-column{display:contents}
+body[data-layout] main .workspace .model-column{grid-area:model;display:block;overflow:auto;border-radius:9px}
+body[data-layout] main .workspace .results{grid-area:readout}
+body[data-layout] main .workspace :is(.chart-panel,.principle,.parameters,.section-panel){grid-area:aux}
+body[data-layout] main .workspace[data-desk=wide]{
+ grid-template-areas:"model data switch" "model data aux";
+ grid-template-columns:minmax(466px,1.65fr) minmax(330px,1.15fr) minmax(268px,.88fr);
+ grid-template-rows:auto minmax(0,1fr);
+}
+body[data-layout] main .workspace[data-desk=wide] .data-column{
+ grid-area:data;display:flex;flex-direction:column;align-items:stretch;gap:var(--lab-gap);
+ overflow:auto;
+}
+body[data-layout] main .workspace[data-desk=wide] .results{flex:none;max-height:47%}
+body[data-layout] main .workspace[data-desk=wide] .chart-panel{flex:1 0 290px}
+body[data-layout] main .workspace:not([data-desk=wide]) .data-column{display:contents}
+body[data-layout] main .workspace[data-desk=pair]{
+ grid-template-areas:"model readout" "model switch" "model aux";
+ grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);
+ grid-template-rows:max-content auto minmax(0,1fr);
+}
+body[data-layout] main .workspace[data-desk=pair] .results{max-height:min(39dvh,450px)}
+body[data-layout] main :is(.workspace,#specialTools)[data-desk=phone]{
+ grid-template-areas:"switch" "aux";grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto minmax(0,1fr);gap:8px;
+}
+body[data-layout] main .workspace[data-desk=phone] [data-lab-panel]{grid-area:aux}
+body[data-layout] main :is(.workspace,#specialTools)[data-desk=phone] .lab-switch button{
+ font-size:13px;padding-inline:7px;min-height:38px;
+}
+
+/* A fixed loading deck and live camera share a column. Grid stretching never
+   assigns a negative height to WebGL and does not hide controls at high zoom. */
+body[data-layout] main .workspace .viewer{
+ display:flex;flex-direction:column;height:100%;min-height:0;container:labview / inline-size;
+}
+body[data-layout] main .workspace .viewer>.panel-head{display:flex;gap:10px;align-items:center}
+body[data-layout] main .workspace .viewer>.panel-head>div{flex:1;min-width:0}
+body[data-layout] main .workspace .viewer #modelLabel{margin-top:3px;line-height:1.45;font-size:12px}
+body[data-layout] main .workspace :is(.icon-button,.text-button){font-size:12px;line-height:1.35}
+body[data-layout] main .workspace .lab-phase{
+ color:var(--lab-accent);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
+ max-width:35%;line-height:1.4;
+}
+body[data-layout] main .workspace .lab-phase::before{
+ display:block;content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none;
+}
+body[data-layout] main .workspace .lab-phase.warn{color:#aa551d}
+body[data-layout] main .workspace .lab-question{
+ padding:9px var(--lab-inset);color:#145f59;font-weight:550;font-size:13px;
+ background:#edf7f4;line-height:1.55;flex:none;border-bottom:1px solid #dcebe8;
+}
+
+body[data-layout] main .workspace .viewer :is(.combined-controls,.beam-load-controls){padding:8px var(--lab-inset);flex:none}
+body[data-layout] main .workspace .viewer .experiment-grid{
+ flex:1 0 auto;display:flex;flex-direction:column;align-items:stretch;min-height:0;
+}
+body[data-layout] main .workspace .viewer .model-pane{flex:1 0 auto;display:flex;flex-direction:column}
+body[data-layout] main .workspace .viewer #canvasWrap{
+ flex:1 0 242px;min-height:242px;height:auto;background-color:#f7faf9;
+ background-image:radial-gradient(#bdd3d1 .82px,transparent .9px);background-size:18px 18px;
+}
+body[data-layout] main .workspace .viewer #viewport{position:absolute;inset:0}
+body[data-layout] main .workspace .viewer .view-controls{
+ flex:none;padding:8px var(--lab-inset);gap:6px 10px;align-items:center;justify-content:flex-start;
+}
+body[data-layout] main .workspace .viewer .view-controls .seg{margin:0 auto 0 0;width:auto;justify-content:flex-start}
+body[data-layout] main .workspace .viewer :is(.view-controls .check,.seg button){font-size:12px}
+body[data-layout] main .workspace .viewer .view-controls .check{cursor:pointer;min-height:29px}
+body[data-layout] main .workspace .viewer .seg{background:#eff4f4;border:0}
+body[data-layout] main .workspace .viewer .seg button{padding:6px 9px}
+body[data-layout] main .workspace .viewer .seg button.active{color:#066e67;font-weight:650}
+body[data-layout] main .workspace .viewer .view-instruction{display:none}
+body[data-layout] main .workspace .viewer .view-legend{bottom:10px;padding:6px 8px}
+body[data-layout] main .workspace .viewer .view-top{inset:10px 11px auto 11px}
+body[data-layout] main .workspace .viewer .view-top span{font-size:12px}
+body[data-layout] main .workspace .viewer .loading{
+ background:#fff;display:grid;flex:none;grid-template-columns:minmax(0,1fr) auto;
+ grid-template-areas:"amount toggle" "slider slider" "limits limits" "actions actions" "hint hint";
+ gap:4px 7px;padding:11px var(--lab-inset) 12px;align-items:center;
+}
+body[data-layout] main .workspace .viewer .loading-top{grid-area:toggle;margin:0;justify-content:flex-end}
+body[data-layout] main .workspace .viewer .loading-top h2{display:none}
+body[data-layout] main .workspace .viewer .load-head{grid-area:amount;gap:5px;align-items:center;flex-wrap:wrap}
+body[data-layout] main .workspace .viewer .current-driving{font-size:16px}
+body[data-layout] main .workspace .viewer .loading #progress{grid-area:slider;height:20px;margin:3px 0 0}
+body[data-layout] main .workspace .viewer .range-labels{grid-area:limits;margin:0 0 5px;gap:6px;font-size:12px}
+body[data-layout] main .workspace .viewer .control-actions{
+ grid-area:actions;display:flex;flex-direction:row;gap:7px;justify-content:space-between;align-items:center;
+}
+body[data-layout] main .workspace .viewer :is(.mode-actions,.reset-actions){gap:6px;width:auto;flex-wrap:wrap}
+body[data-layout] main .workspace .viewer .control-actions button{
+ padding:6px 10px;min-width:0;min-height:34px;font-size:13px;font-weight:600;
+}
+body[data-layout] main .workspace .viewer .loading .hint{grid-area:hint;margin:3px 0 0;font-size:12px;line-height:1.55}
+body[data-layout] main .workspace #labRun{display:none}
+body[data-layout] main .workspace .viewer .unit-input{font-size:12px;background:white}
+body[data-layout] main .workspace .viewer .unit-input input{width:77px;min-width:0}
+body[data-layout] main .workspace .viewer .target-group{flex-wrap:nowrap}
+body[data-layout] main .workspace .viewer .step-field input{width:66px}
+@container labview (min-width:640px){
+ body[data-layout] main .workspace .viewer .view-instruction{display:block}
+ body[data-layout] main .workspace .viewer .loading{gap:6px 20px}
+ body[data-layout] main .workspace .viewer .loading .control-actions button{padding-inline:14px;min-height:38px}
+ body[data-layout] main .workspace .viewer .seg button{padding:7px 11px;font-size:13px}
+ body[data-layout] main .workspace .viewer #combinedCases{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@container labview (max-width:544px){
+ body[data-layout] main .workspace .viewer .loading .target-group>label{display:none}
+ body[data-layout] main .workspace .viewer .control-actions button{padding-inline:7px}
+ body[data-layout] main .workspace .viewer .view-controls{gap:5px 7px}
+ body[data-layout] main .workspace .viewer .view-controls .seg button{padding-inline:7px}
+}
+@container labview (max-width:447px){
+ body[data-layout] main .workspace .viewer .loading{
+  grid-template-areas:"toggle toggle" "amount amount" "slider slider" "limits limits" "actions actions" "hint hint";
+ }
+ body[data-layout] main .workspace .viewer .loading .load-mode{width:100%;margin:0}
+ body[data-layout] main .workspace .viewer .loading .load-mode button{flex:1;min-height:30px}
+ body[data-layout] main .workspace .viewer .view-controls .seg{width:100%}
+ body[data-layout] main .workspace .viewer .view-controls .seg button{flex:1}
+ body[data-layout] main .workspace .viewer .reset-actions{margin-left:auto}
+ body[data-layout] main .workspace .viewer .control-actions button{min-height:37px;padding-inline:10px}
+ body[data-layout] main .workspace .viewer>.panel-head{flex-wrap:wrap}
+ body[data-layout] main .workspace .viewer>.panel-head>div{flex-basis:135px}
+}
+
+/* Results and analysis. The chart can take all spare vertical space. */
+body[data-layout] main .workspace .chart-panel{display:flex;flex-direction:column;align-items:stretch}
+body[data-layout] main .workspace .chart-panel>*{flex:none}
+body[data-layout] main .workspace .chart-panel #chart{
+ display:block;width:100%;height:0;flex:1 0 190px;min-height:190px;margin:0;
+}
+body[data-layout] main .workspace .chart-panel .chart-legend{padding:5px var(--lab-inset) 10px;gap:7px 13px;font-size:12px}
+body[data-layout] main .workspace .result-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr));padding:12px var(--lab-inset);gap:10px 16px;
+}
+body[data-layout] main .workspace .metric>span{color:var(--lab-quiet);line-height:1.5;font-size:12px}
+body[data-layout] main .workspace .metric strong{
+ color:var(--lab-ink);font-size:clamp(18px,1.5vw,25px);font-weight:650;
+ font-variant-numeric:tabular-nums;letter-spacing:-.25px;
+}
+body[data-layout] main .workspace .metric small{color:var(--lab-quiet);font-size:12px}
+body[data-layout] main .workspace .observation{
+ margin:0 var(--lab-inset) 12px;padding:8px 10px;font-size:13px;line-height:1.55;
+}
+body[data-layout] main .workspace .observation:not(.warn){background:#eef7f4;color:#225d59;border-color:#88bcb4}
+body[data-layout] main .workspace .parameters #params{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:13px var(--lab-inset) 0}
+body[data-layout] main .workspace .parameters :is(.field input,.field select,.param-row select){height:36px;padding:6px 8px;font-size:14px;background:#fbfdfd}
+body[data-layout] main .workspace .parameters :is(.field,.param-row) label{font-size:13px;color:#456168}
+body[data-layout] main .workspace .parameters .param-row{padding:12px var(--lab-inset) 0}
+body[data-layout] main .workspace .parameters .lab-assumption{margin:15px var(--lab-inset);border-top:1px solid #e5edec}
+body[data-layout] main .workspace .lab-assumption summary{padding:10px 0;cursor:pointer;color:#126e67;font-size:13px;font-weight:550}
+body[data-layout] main .workspace .parameters .assumption{margin:0;background:#f1f6f6}
+body[data-layout] main .workspace .principle #formula{background:#f0f7f5;gap:10px}
+body[data-layout] main .workspace .principle :is(p,.detail){font-size:14px;line-height:1.8}
+body[data-layout] main .workspace .principle .detail{color:#145f59}
+body[data-layout] main .workspace .results{container:labresults / inline-size}
+@container labresults (min-width:548px){
+ body[data-layout] main .workspace .result-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body[data-layout] main .workspace .metric strong{font-size:clamp(18px,3.4cqw,25px)}
+}
+
+/* A classroom always has access to the original pause/reset, plus a direct start
+   button in manual mode. Hiding editors only changes presentation. */
+body[data-layout][data-scene=teach] main .workspace #labRun{display:inline-block}
+body[data-layout][data-scene=teach] main .workspace :is(.step-field,.target-group,.combined-controls){display:none}
+body[data-layout][data-scene=teach] main .workspace .viewer .loading .hint{display:none}
+body[data-layout][data-scene=teach] main .workspace .viewer .lab-phase{font-size:14px}
+body[data-layout][data-scene=teach] main .workspace :is(.panel-head h2,.current-driving){font-size:18px}
+body[data-layout][data-scene=teach] main .workspace .metric strong{font-size:clamp(20px,1.65vw,29px)}
+body[data-layout][data-scene=teach] main .workspace :is(.metric>span,.view-top span,.observation,.control-actions button){font-size:14px}
+body[data-layout][data-scene=teach] main .workspace #formula math{font-size:1.45rem}
+body[data-layout][data-scene=teach] main .workspace #chart{min-height:220px;zoom:1.13}
+body[data-layout][data-scene=teach] main .workspace #chartSub{display:none}
+body[data-layout][data-scene=teach] main .workspace[data-desk=pair] .results{max-height:min(32dvh,425px)}
+@media(max-height:830px) and (min-width:760px){
+ body[data-layout] main .workspace .viewer .combined-controls{padding-block:6px}
+ body[data-layout] main .workspace .viewer #combinedCases{margin-top:5px;gap:4px}
+ body[data-layout] main .workspace .viewer #combinedCases button{padding-block:5px}
+}
+
+/* Geometry and plane-stress tools. The same SVG and numeric editors are reused. */
+body[data-layout] main #specialTools .special-grid{display:contents}
+body[data-layout] main #specialTools .special-grid>.panel{grid-column:auto}
+body[data-layout] main #specialTools[data-desk=wide]{
+ grid-template-columns:minmax(240px,.82fr) minmax(380px,1.46fr) minmax(260px,1fr);
+ grid-template-rows:minmax(0,1fr);
+}
+body[data-layout] main #specialTools[data-desk=pair]{
+ grid-template-columns:minmax(0,1.5fr) minmax(296px,1fr);
+ grid-template-rows:auto minmax(0,1fr);grid-template-areas:"drawing switch" "drawing aux";
+}
+body[data-layout] main #specialTools:not([data-desk=wide]) .special-grid>.panel{grid-area:aux}
+body[data-layout] main #specialTools[data-desk=pair] .special-grid>.panel:nth-child(2){grid-area:drawing}
+body[data-layout] main #specialTools .special-body{padding:var(--lab-inset)}
+body[data-layout] main #specialTools .special-body :is(.gb-hint,p){font-size:13px;line-height:1.7;color:#4c686f}
+body[data-layout] main #specialTools .special-body svg{margin:0 auto 12px;max-width:100%;width:100%;background:#f7faf9}
+body[data-layout] main #specialTools #ssUnits{max-height:calc((100dvh - 288px)*.4);min-height:125px}
+body[data-layout] main #specialTools #ssCircle{max-height:calc((100dvh - 288px)*.6);min-height:175px}
+body[data-layout] main #specialTools .lab-angle{
+ display:grid;grid-template-columns:auto minmax(64px,1fr) auto;align-items:center;gap:12px;
+}
+body[data-layout] main #specialTools .lab-angle output{min-width:3.4em;text-align:right;color:var(--lab-accent);font-size:15px}
+body[data-layout] main #specialTools #scView{max-height:58dvh}
+body[data-layout] main #specialTools .special-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+body[data-layout] main #specialTools .gb-metric{padding:4px 0 9px;border-bottom:1px solid #e8efef}
+body[data-layout] main #specialTools .gb-metric>span{font-size:13px}
+body[data-layout] main #specialTools .gb-metric strong{font-size:clamp(17px,1.3vw,23px);font-variant-numeric:tabular-nums}
+body[data-layout] main #specialTools .gb-metric small{font-size:12px}
+body[data-layout] main #specialTools .special-body :is(.gb-field,.gb-field span){font-size:13px;line-height:1.4}
+body[data-layout] main #specialTools .gb-field:has(:is(#ssNu,#ssKind)){grid-column:1/-1}
+body[data-layout] main #specialTools .special-body :is(input,select){height:36px}
+body[data-layout] main #specialTools .special-body #ssSlider{padding:0;margin:0}
+body[data-layout] main #specialTools .special-body :is(#ssError,#scError):not(:empty){color:#a44a15}
+body[data-layout] main #specialTools #scParts .gb-scroll-table{overflow:auto}
+@media(pointer:coarse){
+ body[data-layout] main :is(.workspace,#specialTools) :is(button,.check){min-height:37px}
+}
+/* Use the gap between panels for the original handles, without adding a track. */
+body[data-layout] main .workspace .splitter{display:none}
+body[data-layout] main .workspace[data-desk=wide] .splitter,
+body[data-layout] main .workspace[data-desk=pair] #splitFirst{
+ display:block;grid-column:1;grid-row:1/-1;justify-self:end;z-index:2;
+ width:var(--lab-gap);margin-right:calc(-1 * var(--lab-gap));min-height:0;
+}
+body[data-layout] main .workspace[data-desk=wide] #splitSecond{grid-column:2}
+body[data-layout] main .workspace .splitter:before{
+ left:calc(50% - 1.5px);width:3px;top:calc(50% - 17px);bottom:auto;height:34px
+}

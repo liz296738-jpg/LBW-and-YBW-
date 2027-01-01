@@ -1,0 +1,16 @@
+{
+  "target": "msedge",
+  "version": "159.0.4402.78",
+  "modules": [
+    "tension",
+    "compression",
+    "shear",
+    "torsion",
+    "bending",
+    "buckling",
+    "combined"
+  ],
+  "errors": [],
+  "renderer": null,
+  "score": "100 分　各项通过"
+}

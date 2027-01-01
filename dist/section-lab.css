@@ -1,0 +1,28 @@
+#slGrid{min-height:0;display:grid;grid-template-columns:clamp(224px,19vw,306px) minmax(0,1fr) clamp(295px,24vw,382px);gap:10px;padding:10px;flex:1}
+#slGrid>div{background:#fff;border:1px solid #d5e1e6;border-radius:9px;overflow:auto;min-height:0;padding:14px;scrollbar-width:thin}
+#slGrid #slTools{background:#f9fbfc}
+#slGrid h3{font-size:15px;color:#15565b;margin:17px 0 8px;padding-top:11px;border-top:1px solid #dae4e9}
+#slGrid h3:first-child{margin-top:0;border:0;padding-top:0}
+#slGrid :is(p,label,#slLegend,#slCoord){font-size:13px;color:#425c6a}
+#slGrid :is(.dp-bar,select){margin:6px 0}
+#slGrid .dp-bar{gap:5px}
+#slGrid button{padding:5px 8px}
+#slGrid select{display:block}
+#slCoord{margin-left:auto;font-variant-numeric:tabular-nums}
+#slSvg{display:block;background:radial-gradient(#bed7de 1px,transparent 1px) 50% 50%/18px 18px,#f9fcfd;width:100%;height:clamp(325px,52dvh,725px);border-radius:6px;border:1px solid #dbe8ee;user-select:none}
+#slSvg.sl-edit [data-part]{cursor:crosshair;touch-action:none}
+#slSvg.sl-edit{touch-action:none}
+#slLegend{background:#e7f5f2;padding:8px 10px}
+#slNote:not(:empty){padding:8px 15px;background:#fff3de;color:#89400c;border-bottom:1px solid #ecd7b0}
+.sl-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sl-list{display:grid;gap:4px;max-height:220px;overflow:auto}
+.sl-list button{text-align:left;overflow-wrap:anywhere}
+.sl-row{display:flex;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px solid #e6edef;flex-wrap:wrap;font-size:13px;overflow-wrap:anywhere}
+.sl-row b{color:#006d66;font-variant-numeric:tabular-nums}
+.sl-scroll{overflow:auto}
+#slGrid table{font-size:13px;border-collapse:collapse;white-space:nowrap}
+#slGrid :is(td,th){padding:6px 10px;border:1px solid #d6e3ea;text-align:right}
+#slGrid th{background:#e6f3f4}
+#slGrid summary{color:#136961;font-weight:600}
+@media(max-width:1150px){#slGrid{grid-template-columns:204px minmax(0,1fr) 263px;gap:6px;padding:6px}#slGrid>div{padding:10px}}
+@media(max-width:920px){#slGrid{display:block;overflow:auto;padding:6px}#slGrid>div{overflow:visible;margin-bottom:7px}#slGrid #slSvg{height:auto}#slGrid .sl-list{max-height:132px}#slDialog .ml-top{gap:5px}#slDialog .ml-top button{padding:5px}#slDialog .ml-top span{order:5;width:100%;overflow-wrap:anywhere}}

@@ -1,0 +1,381 @@
+{
+  "browser": "149.0.7827.55",
+  "screens": [
+    {
+      "mode": "open",
+      "width": 1366,
+      "height": 768,
+      "overflow": [],
+      "plots": [
+        {
+          "id": "#gbSketch",
+          "width": 798,
+          "height": 248,
+          "valid": true
+        },
+        {
+          "id": "#gbShear",
+          "width": 798,
+          "height": 107,
+          "valid": true
+        },
+        {
+          "id": "#gbMoment",
+          "width": 798,
+          "height": 108,
+          "valid": true
+        }
+      ],
+      "modelScroll": 0,
+      "before": "x = 3 m",
+      "values": [
+        "1.5 kN",
+        "13.5 kN·m"
+      ]
+    },
+    {
+      "mode": "closed",
+      "width": 1366,
+      "height": 768,
+      "overflow": [],
+      "plots": [
+        {
+          "id": "#gbSketch",
+          "width": 1003,
+          "height": 248,
+          "valid": true
+        },
+        {
+          "id": "#gbShear",
+          "width": 1003,
+          "height": 107,
+          "valid": true
+        },
+        {
+          "id": "#gbMoment",
+          "width": 1003,
+          "height": 108,
+          "valid": true
+        }
+      ],
+      "modelScroll": 0,
+      "before": "x = 3 m",
+      "values": [
+        "1.5 kN",
+        "13.5 kN·m"
+      ]
+    },
+    {
+      "mode": "open",
+      "width": 1280,
+      "height": 800,
+      "overflow": [],
+      "plots": [
+        {
+          "id": "#gbSketch",
+          "width": 729,
+          "height": 248,
+          "valid": true
+        },
+        {
+          "id": "#gbShear",
+          "width": 729,
+          "height": 123,
+          "valid": true
+        },
+        {
+          "id": "#gbMoment",
+          "width": 729,
+          "height": 124,
+          "valid": true
+        }
+      ],
+      "modelScroll": 0,
+      "before": "x = 3 m",
+      "values": [
+        "1.5 kN",
+        "13.5 kN·m"
+      ]
+    },
+    {
+      "mode": "closed",
+      "width": 1280,
+      "height": 800,
+      "overflow": [],
+      "plots": [
+        {
+          "id": "#gbSketch",
+          "width": 927,
+          "height": 248,
+          "valid": true
+        },
+        {
+          "id": "#gbShear",
+          "width": 927,
+          "height": 123,
+          "valid": true
+        },
+        {
+          "id": "#gbMoment",
+          "width": 927,
+          "height": 124,
+          "valid": true
+        }
+      ],
+      "modelScroll": 0,
+      "before": "x = 3 m",
+      "values": [
+        "1.5 kN",
+        "13.5 kN·m"
+      ]
+    },
+    {
+      "mode": "open",
+      "width": 1920,
+      "height": 1080,
+      "overflow": [],
+      "plots": [
+        {
+          "id": "#gbSketch",
+          "width": 1181,
+          "height": 313,
+          "valid": true
+        },
+        {
+          "id": "#gbShear",
+          "width": 1181,
+          "height": 213,
+          "valid": true
+        },
+        {
+          "id": "#gbMoment",
+          "width": 1181,
+          "height": 214,
+          "valid": true
+        }
+      ],
+      "modelScroll": 0,
+      "before": "x = 3 m",
+      "values": [
+        "1.5 kN",
+        "13.5 kN·m"
+      ]
+    },
+    {
+      "mode": "closed",
+      "width": 1920,
+      "height": 1080,
+      "overflow": [],
+      "plots": [
+        {
+          "id": "#gbSketch",
+          "width": 1427,
+          "height": 313,
+          "valid": true
+        },
+        {
+          "id": "#gbShear",
+          "width": 1427,
+          "height": 213,
+          "valid": true
+        },
+        {
+          "id": "#gbMoment",
+          "width": 1427,
+          "height": 214,
+          "valid": true
+        }
+      ],
+      "modelScroll": 0,
+      "before": "x = 3 m",
+      "values": [
+        "1.5 kN",
+        "13.5 kN·m"
+      ]
+    },
+    {
+      "mode": "open",
+      "width": 2560,
+      "height": 1440,
+      "overflow": [],
+      "plots": [
+        {
+          "id": "#gbSketch",
+          "width": 1821,
+          "height": 417,
+          "valid": true
+        },
+        {
+          "id": "#gbShear",
+          "width": 1821,
+          "height": 328,
+          "valid": true
+        },
+        {
+          "id": "#gbMoment",
+          "width": 1821,
+          "height": 329,
+          "valid": true
+        }
+      ],
+      "modelScroll": 0,
+      "before": "x = 3 m",
+      "values": [
+        "1.5 kN",
+        "13.5 kN·m"
+      ]
+    },
+    {
+      "mode": "closed",
+      "width": 2560,
+      "height": 1440,
+      "overflow": [],
+      "plots": [
+        {
+          "id": "#gbSketch",
+          "width": 2067,
+          "height": 417,
+          "valid": true
+        },
+        {
+          "id": "#gbShear",
+          "width": 2067,
+          "height": 328,
+          "valid": true
+        },
+        {
+          "id": "#gbMoment",
+          "width": 2067,
+          "height": 329,
+          "valid": true
+        }
+      ],
+      "modelScroll": 0,
+      "before": "x = 3 m",
+      "values": [
+        "1.5 kN",
+        "13.5 kN·m"
+      ]
+    },
+    {
+      "mode": "tablet",
+      "width": 1024,
+      "height": 768,
+      "overflow": [],
+      "plots": [
+        {
+          "id": "#gbSketch",
+          "width": 671,
+          "height": 248,
+          "valid": true
+        },
+        {
+          "id": "#gbShear",
+          "width": 671,
+          "height": 107,
+          "valid": true
+        },
+        {
+          "id": "#gbMoment",
+          "width": 671,
+          "height": 108,
+          "valid": true
+        }
+      ],
+      "modelScroll": 0,
+      "before": "x = 3 m",
+      "values": [
+        "1.5 kN",
+        "13.5 kN·m"
+      ]
+    },
+    {
+      "mode": "phone",
+      "width": 320,
+      "height": 844,
+      "overflow": [],
+      "plots": [
+        {
+          "id": "#gbSketch",
+          "width": 304,
+          "height": 248,
+          "valid": true
+        },
+        {
+          "id": "#gbShear",
+          "width": 304,
+          "height": 110,
+          "valid": true
+        },
+        {
+          "id": "#gbMoment",
+          "width": 304,
+          "height": 111,
+          "valid": true
+        }
+      ],
+      "modelScroll": 0,
+      "before": "x = 3 m",
+      "values": [
+        "1.5 kN",
+        "13.5 kN·m"
+      ]
+    },
+    {
+      "mode": "phone",
+      "width": 390,
+      "height": 844,
+      "overflow": [],
+      "plots": [
+        {
+          "id": "#gbSketch",
+          "width": 374,
+          "height": 248,
+          "valid": true
+        },
+        {
+          "id": "#gbShear",
+          "width": 374,
+          "height": 110,
+          "valid": true
+        },
+        {
+          "id": "#gbMoment",
+          "width": 374,
+          "height": 111,
+          "valid": true
+        }
+      ],
+      "modelScroll": 0,
+      "before": "x = 3 m",
+      "values": [
+        "1.5 kN",
+        "13.5 kN·m"
+      ]
+    }
+  ],
+  "checks": [
+    "1366×768 目录与联动图",
+    "1280×800 目录与联动图",
+    "1920×1080 目录与联动图",
+    "2560×1440 目录与联动图",
+    "1024×768 目录与联动图",
+    "折叠状态独立保存、刷新后恢复、重置布局",
+    "截面图放大、课堂扫描/暂停/复位和返回",
+    "折叠左右栏、拖动调宽和双击恢复",
+    "自定义模型从空梁开始，保留梁参数，支持重新添加、清空和撤销重做",
+    "真实拖动集中力、编辑 E 和荷载、撤销、跨视图草稿与重做",
+    "N/w、V/M 切换、图上探针、极限、分段折叠、练习判分和主动揭示",
+    "CSV 与 SVG、添加与移除构件、梁长边界及无效支承提示",
+    "三维分栏键盘调宽、双击恢复和试件状态",
+    "灰铸铁试件、直径、加载量及结果在布局和视图间保留，进入通用梁后可回到刚才的试件",
+    "原有十个功能模块可进入",
+    "320×844 触控视口",
+    "390×844 触控视口",
+    "触控目录选中构件后自动关闭，参数页显示越界提示",
+    "手机点按目录、模型、参数、结果、推导，关键点可跳回模型",
+    "本轮未见未捕获脚本异常或外部访问"
+  ],
+  "errors": [],
+  "external": []
+}

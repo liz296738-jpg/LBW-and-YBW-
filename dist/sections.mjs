@@ -17,8 +17,12 @@ const cache=new WeakMap();
 const rect=(l,r,lo,hi)=>[[l,lo],[l,hi],[r,hi],[r,lo]]; // clockwise outer
 function clockwise(loop){let s=0;for(let i=0;i<loop.length;i++){let a=loop[i],b=loop[(i+1)%loop.length];s+=a[0]*b[1]-b[0]*a[1]}return s>0?loop.slice().reverse():loop}
 const round=(r,y,outer=true)=>Array.from({length:80},(_,i)=>{const t=(outer?-1:1)*i*2*Math.PI/80;return [r*Math.cos(t),y+r*Math.sin(t)]});
-export function beamSection(p){
- const q=normalizeSection({...p});const key=[q.shape,q.b,q.h,q.D,q.tw,q.tf,q.t].join('|');
+export function principalProperties(I,Iy,Izy){
+ const mean=(I+Iy)/2,rad=Math.hypot((I-Iy)/2,Izy);
+ return {principalMax:mean+rad,principalMin:rad?Math.min(I,Iy)-Math.abs(Izy)*(Math.abs(Izy)/(rad+Math.abs(I-Iy)/2)):mean,principalAngle:rad>1e-12*mean?.5*Math.atan2(-2*Izy,I-Iy)*180/Math.PI:null};
+}
+export function beamSection(p,workbench=false){
+ const q=workbench?{...p}:normalizeSection({...p});const key=[workbench,q.shape,q.b,q.h,q.D,q.tw,q.tf,q.t].join('|');
  const prev=cache.get(p);if(prev?.key===key)return prev.value;
  let {shape,b,h,D,tw,tf,t}=q,A,I,cy,cz=0,outer,holes=[],formula,parts=[];
  const add=(l,r,lo,hi,sign=1)=>parts.push({b:r-l,h:hi-lo,y:(lo+hi)/2,z:(l+r)/2,sign});
@@ -48,15 +52,16 @@ export function beamSection(p){
  }
  if(parts.length){
   A=parts.reduce((s,a)=>s+a.sign*a.b*a.h,0);
-  cy=parts.reduce((s,a)=>s+a.sign*a.b*a.h*a.y,0)/A;
+  cy=shape==='t'?parts.reduce((s,a)=>s+a.sign*a.b*a.h*a.y,0)/A:h/2;
   cz=parts.reduce((s,a)=>s+a.sign*a.b*a.h*a.z,0)/A;
   I=parts.reduce((s,a)=>s+a.sign*(a.b*a.h**3/12+a.b*a.h*(a.y-cy)**2),0);
  }
  const translate=loop=>loop.map(([z,y])=>[z-cz,y-cy]);const cTop=h-cy,cBottom=cy;
  const Iy=parts.length?parts.reduce((s,a)=>s+a.sign*(a.h*a.b**3/12+a.b*a.h*(a.z-cz)**2),0):I;
- const Izy=parts.reduce((s,a)=>s+a.sign*a.b*a.h*(a.z-cz)*(a.y-cy),0);
- const mean=(I+Iy)/2,rad=Math.hypot((I-Iy)/2,Izy),theta=rad>1e-12*mean?.5*Math.atan2(-2*Izy,I-Iy)*180/Math.PI:null;
+ // All seven supported shapes have a centroidal mirror axis. This identity
+ // must be revisited before adding an unsymmetric section.
+ const Izy=0;
  const zMin=Math.min(...outer.map(a=>a[0]))-cz,zMax=Math.max(...outer.map(a=>a[0]))-cz;
- const result={Iz:I,Iy,Izy,polar:I+Iy,principalMax:mean+rad,principalMin:mean-rad,principalAngle:theta,Wleft:Iy/(-zMin),Wright:Iy/zMax,rz:Math.sqrt(I/A),ry:Math.sqrt(Iy/A),Qz:A*cy,Qy:A*cz,parts:parts.map(a=>({...a,A:a.sign*a.b*a.h,Iz:a.sign*(a.b*a.h**3/12+a.b*a.h*(a.y-cy)**2),Iy:a.sign*(a.h*a.b**3/12+a.b*a.h*(a.z-cz)**2)})),shape,name:beamShapes[shape],A,I,cy,cz,cTop,cBottom,Wtop:I/cTop,Wbottom:I/cBottom,b,h,formula,loops:[translate(clockwise(outer)),...holes.map(o=>translate(clockwise(o).reverse()))]};
+ const result={Iz:I,Iy,Izy,polar:I+Iy,...principalProperties(I,Iy,Izy),Wleft:Iy/(-zMin),Wright:Iy/zMax,rz:Math.sqrt(I/A),ry:Math.sqrt(Iy/A),Qz:A*cy,Qy:A*cz,parts:parts.map(a=>({...a,A:a.sign*a.b*a.h,Iz:a.sign*(a.b*a.h**3/12+a.b*a.h*(a.y-cy)**2),Iy:a.sign*(a.h*a.b**3/12+a.b*a.h*(a.z-cz)**2)})),shape,name:beamShapes[shape],A,I,cy,cz,cTop,cBottom,Wtop:I/cTop,Wbottom:I/cBottom,b,h,formula,loops:[translate(clockwise(outer)),...holes.map(o=>translate(clockwise(o).reverse()))]};
  cache.set(p,{key,value:result});return result;
 }

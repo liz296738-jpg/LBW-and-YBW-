@@ -3,6 +3,7 @@ import {SoftwareRenderer} from './software.mjs';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {FreeTrackball} from './trackball.mjs';
 import {beamSection} from './sections.mjs';
+import {roundDisplay,helicalCut,shearJoint} from './visual-physics.mjs';
 import {materials, G, area, shearStress, beamDeflection, beamSlope, beamMoment, bucklingShape} from './physics.mjs';
 const C={body:0x78bdb0,steel:0x82bfb7,frame:0x647e87,polished:0x91d0c3,hardware:0xb2c2c7,metal:0x829da5,edge:0x087e73,load:0xbf5d1c,raw:0x81959d,cut:0x536d71};
 const N=72, M=40;
@@ -20,7 +21,30 @@ export class Viewer{
   this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(el);this.resize();
  }
  label(str,pos,color=0x314b58,scale=.48){let cn=document.createElement('canvas');cn.width=256;cn.height=80;let ctx=cn.getContext('2d');ctx.font='600 '+(str.length>7?29:43)+'px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#'+color.toString(16).padStart(6,'0');ctx.fillText(str,128,40);let tex=new T.CanvasTexture(cn);let m=new T.SpriteMaterial({map:tex,depthTest:false,transparent:true});let s=new T.Sprite(m);s.position.copy(pos);s.scale.set(scale*3.2,scale,1);return s;}
- resize(){let w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;this.perspective.aspect=w/h;this.perspective.updateProjectionMatrix();let wh=Math.max(this.mode==='shear'?2.7:['bending','combined'].includes(this.mode)?3.25:5.35,(['bending','combined'].includes(this.mode)?4.55:this.mode==='shear'?2.5:2.8)/(w/h));this.ortho.left=-wh*w/h;this.ortho.right=wh*w/h;this.ortho.top=wh;this.ortho.bottom=-wh;this.ortho.updateProjectionMatrix();this.renderer.setSize(w,h,false);this.render()}
+ // Reserve space for the whole loading path. Loading never changes the camera.
+ frame(aspect){
+  const horizontal=['bending','combined'].includes(this.mode);
+  const h={shear:3.1,tension:6.3}[this.mode]??(horizontal?3.25:5.35);
+  const w=horizontal?4.85:this.mode==='shear'?2.5:2.8;
+  const wh=Math.max(h,w/aspect);
+  this.ortho.left=-wh*aspect;this.ortho.right=wh*aspect;this.ortho.top=wh;this.ortho.bottom=-wh;
+  this.ortho.updateProjectionMatrix();
+  const [height,width]={
+   tension:[1.2,.63],compression:[.74,.5],torsion:[.87,.55],buckling:[.92,.50],
+   combined:[1.13,1.43],bending:[.87,1.18],shear:[1.15,.79]
+  }[this.mode];
+  return Math.max(height,width/aspect);
+ }
+ resize(){
+  const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;
+  this.perspective.aspect=w/h;this.perspective.updateProjectionMatrix();
+  const factor=this.frame(w/h);
+  if(this.frameFactor&&this.viewMode==='iso'){
+   const target=this.controls.target;
+   this.camera.position.sub(target).multiplyScalar(factor/this.frameFactor).add(target);
+  }
+  this.frameFactor=factor;this.renderer.setSize(w,h,false);this.render();
+ }
  render(){
   this.camera.updateMatrixWorld(true);
   this.key.position.set(-.60,.85,1.2).applyQuaternion(this.camera.quaternion).multiplyScalar(10);
@@ -34,7 +58,12 @@ export class Viewer{
  view(which){
   const vertical=['tension','compression','torsion','buckling'].includes(this.mode);
   this.viewMode=which;this.orient();const pos=vertical?{iso:[3.8,3.1,14.6],front:[0,0,16],side:[16,0,0],top:[0,16,.001]}:{iso:this.mode==='shear'?[4.3,3.1,6.5]:[4.6,3.4,8.7],front:[0,0,15],side:[15,0,0],top:[0,15,.001]};
-  this.camera=which==="iso"?this.perspective:this.ortho;this.camera.zoom=1;this.camera.updateProjectionMatrix();this.controls.object=this.camera;this.camera.up.set(0,1,0);this.camera.position.set(...pos[which]);if(which==='iso'&&vertical&&this.mode!=='tension')this.camera.position.multiplyScalar(this.mode==='compression'?.74:this.mode==='buckling'?.92:.87);if(which==='iso'&&!vertical){const ar=this.perspective.aspect;this.camera.position.multiplyScalar(Math.max(this.mode==='combined'?1.13:this.mode==='shear'?.91:.87,(this.mode==='combined'?1.43:1.18)/ar));}let ar=this.el.clientWidth/this.el.clientHeight||1;let wh=Math.max(this.mode==='shear'?2.7:['bending','combined'].includes(this.mode)?3.25:5.35,(['bending','combined'].includes(this.mode)?4.55:this.mode==='shear'?2.5:2.8)/ar);this.ortho.left=-wh*ar;this.ortho.right=wh*ar;this.ortho.top=wh;this.ortho.bottom=-wh;this.ortho.updateProjectionMatrix();this.controls.target.set(0,0,0);this.controls.enabled=!vertical;this.controls.update();this.arcball.setEnabled(vertical);this.render();
+  this.camera=which==='iso'?this.perspective:this.ortho;
+  this.camera.zoom=1;this.camera.updateProjectionMatrix();this.controls.object=this.camera;
+  this.camera.up.set(0,1,0);this.camera.position.set(...pos[which]);
+  this.frameFactor=this.frame(this.perspective.aspect);
+  if(which==='iso')this.camera.position.multiplyScalar(this.frameFactor);
+  this.controls.target.set(0,0,0);this.controls.enabled=!vertical;this.controls.update();this.arcball.setEnabled(vertical);this.render();
  }
  clear(){for(let o of [...this.collection.children]){o.traverse(a=>{a.geometry?.dispose();if(a.material){for(let mat of Array.isArray(a.material)?a.material:[a.material]){mat.map?.dispose();mat.dispose();}}});this.collection.remove(o)}}
  line(points,color=C.edge,opacity=1){let g=new T.BufferGeometry().setFromPoints(points.map(p=>p.isVector3?p:new T.Vector3(...p)));let l=new T.Line(g,new T.LineBasicMaterial({color,transparent:opacity<1,opacity}));this.collection.add(l);return l}
@@ -64,37 +93,60 @@ export class Viewer{
  cap(fn,color=C.cut,right=false,rough=false){let mesh=this.surface(fn,null,rough?24:12,N,color,right,rough,rough);mesh.geometry.userData.quads=false;return mesh}
  round(p,r,opt,type){
   let L=type==='compression'?3.6:type==='tension'?4.5:5.2;let R=clamp((p.d/p.L)*L/2,buckRadius(type),1.24);let rawR=R;
-  let strain=r.eps||0,displayStrain=r.failed&&(p.mat==='iron'||p.material?.kind==='brittle')?0:r.plastic||r.failed?strain:clamp(strain*opt.scale,-.12,.12);
-  let tw=r.angle||0,displayTw=r.failed&&(p.mat==='iron'||p.material?.kind==='brittle')?0:r.plastic||r.failed?tw:clamp(tw*opt.scale,-Math.PI*1.5,Math.PI*1.5);
+  const {strain:displayStrain,twist:displayTw,radial,neck,barrel,sign}=roundDisplay(type,p,r,opt.scale);
   let isAx=type==='tension'||type==='compression',dog=type==='tension',tors=type==='torsion',buck=type==='buckling';
   const left=dog?-.82:-.5,right=dog?.82:.5;
   const gauge=s=>clamp(s,-.5,.5);
   const shoulder=s=>clamp((Math.abs(s)-.5)/.17,0,1);const profile=s=>dog?1+.60*shoulder(s)**2*(3-2*shoulder(s)):1;
   const baseRadius=s=>R*profile(s);
-  const neck=s=>{if(type!=='tension')return 1;if(p.material?.kind==='ductile'&&r.drive>p.material.peakStrain)return 1-.23*clamp((r.drive-p.material.peakStrain)/(p.material.fractureStrain-p.material.peakStrain),0,1)*Math.exp(-Math.pow(s/.10,2));return p.mat==='steel'&&r.drive>.16?1-.42*clamp((r.drive-.16)/.10,0,1)*Math.exp(-Math.pow(s/.10,2)):1};
-  function radius(s){if(!isAx)return baseRadius(s);let radial=r.plastic?1/Math.sqrt(1+displayStrain):1-p.nu*displayStrain;if(r.plastic&&p.material?.kind==='ductile'){const ey=(type==='compression'?-1:1)*p.material.fy/p.E;radial=(1-p.nu*ey)/Math.sqrt((1+displayStrain)/(1+ey));}let barrel=type==='compression'&&r.plastic?1+.18*clamp(r.drive/.32,0,1)*(1-4*s*s):1;if(dog&&Math.abs(s)>.5){let q=shoulder(s),smooth=q*q*(3-2*q);return R*(radial+(1.60-radial)*smooth);}return baseRadius(s)*radial*neck(s)*barrel;}
-  let broken=r.failed, gap=broken?1.24:0;
+  function radius(s){
+   if(!isAx)return baseRadius(s);
+   if(dog&&Math.abs(s)>.5){const q=shoulder(s);return R*(radial+(1.60-radial)*q*q*(3-2*q));}
+   return R*radial*(1-neck*Math.exp(-((s/.10)**2)))*(1+barrel*(1-4*s*s));
+  }
+  const broken=r.failed;
   // Complementary fracture surface: reproducible granular relief superposed on the teaching fracture geometry.
   const grain=(t,f)=>R*.07*f*(.50*Math.sin(7*t+2.2*f)+.26*Math.cos(13*t-5*f)+.16*Math.sin(23*t+10*f)+.20*Math.sin(19*f+5*t));
+  const brittle=p.material?p.material.kind==='brittle':p.mat==='iron';
+  const helical=tors&&brittle&&(!p.material||p.material.brittleShear==='principal'&&p.material.fc>=p.material.fu);
+  // The shaft has no preferred azimuth. Face the primary trace toward +z in
+  // both default views and leave the closure at the back. Fixed in model space.
+  const cutAzimuth=5*Math.PI/9;
+  const gap=broken?(helical?clamp(2.6*R,1.24,2.08):1.24):0;
   const cut=(theta,f)=>{
     if(!broken)return 0;let q=0;
-    if(tors&&(p.mat==='iron'||p.material?.kind==='brittle'&&p.material.brittleShear==='principal'&&p.material.fc>=p.material.fu)){let a=((theta%(2*Math.PI))+2*Math.PI)%(2*Math.PI),ramp=a<5.3?a-2.65:2.65-(a-5.3)*5.3/(2*Math.PI-5.3);q=R*f*ramp*.72;}
-    else if(type==='compression'&&p.mat==='iron')q=.95*R*f*Math.cos(theta);
+    if(helical)q=helicalCut(theta-cutAzimuth,f,R,L,sign);
+    else if(type==='compression'&&p.mat==='iron')q=.95*radius(0)*f*Math.cos(theta);
     else if(type==='tension'&&p.mat==='steel')q=.5*radius(0)*(1-Math.min(1,f*1.3))+.19*radius(0)*Math.max(0,(f-.78)/.22);
-    return q+(p.mat==='iron'||p.material?.kind==='brittle'?grain(theta,f):grain(theta,f)*.42);
+    // Keep the outer helical trace exact. Reflect the relief with the torque.
+    const textureAngle=helical?sign*(theta-cutAzimuth):tors?sign*theta:theta;
+    return q+grain(textureAngle,f)*(brittle?1:.42)*(helical?(1-f)**2:1);
   };
   function center(s){let x=s*L+gauge(s)*L*displayStrain,y=0;if(buck&&r.buckled)y=1.05*bucklingShape(p,s+.5);if(buck)x=s*(L+clamp(r.delta/p.L*opt.scale*L,-.14,0));return [x,y];}
-  function point(s,theta,f=1,part=0,raw=false){let rad=raw?baseRadius(s):radius(s),th=theta+(tors&&!raw?(s+.5)*displayTw:0);let [x,y]=raw?[s*L,0]:center(s);if(part&&!raw){let w=Math.pow(clamp(1-Math.abs(s)/.29,0,1),1.5);x+=part*gap/2+w*cut(th,f);if(type==='compression')y+=part*.10;}return [x,y+rad*f*Math.cos(th),rad*f*Math.sin(th)]}
+  // Keep surface rings in spatial coordinates. Material tracers rotate through
+  // them, so the cut is independent of the user-selected angle magnification.
+  function point(s,theta,f=1,part=0,raw=false){
+   const rad=raw?baseRadius(s):radius(s);
+   let [x,y]=raw?[s*L,0]:center(s);
+   if(part&&!raw){
+    const weight=clamp(1-2*Math.abs(s),0,1);
+    x+=part*gap/2+weight*cut(theta,Math.min(1,f));
+    if(type==='compression')y+=part*.10;
+   }
+   return [x,y+rad*f*Math.cos(theta),rad*f*Math.sin(theta)];
+  }
   let pieces=broken?[[left,0,-1],[0,right,1]]:[[left,right,0]];
   let stressable=opt.stress&&!r.failed&&!r.plastic&&!buck;
   let colorFn=stressable?()=>this.stressColor(r.stress,opt.stressMax):null;
   for(let [a,b,part] of pieces){
     const metal=type==='tension'?(p.mat==='steel'?C.steel:C.body):C.polished;
     const body=this.surface((u,t)=>point(a+(b-a)*u,t,1,part),colorFn,M,N,metal);if(type!=='tension')body.geometry.userData.polished=true;
-    for(let s of [a,b]){const fracture=broken&&s===0;this.cap((f,t)=>point(s,t,f,part),fracture?(p.mat==='iron'?0x50696d:0x7f9c98):metal,s===b,fracture);}
+    for(let s of [a,b]){const fracture=broken&&s===0;this.cap((f,t)=>point(s,t,f,part),fracture?(brittle?0x50696d:0x7f9c98):metal,s===b,fracture);}
+    const tracer=(s,t)=>point(s,t+(s+.5)*displayTw,1.003,part);
+    if(tors&&!opt.mesh)this.line(Array.from({length:72},(_,i)=>tracer(a+(b-a)*i/71,Math.PI/2)),C.edge,.78);
     if(opt.mesh){
       const count=tors?6:4;for(let j=0;j<count;j++){let t=(j+.5)*2*Math.PI/count;let lo=dog?Math.max(a,-.5):a,hi=dog?Math.min(b,.5):b;
-       if(lo<hi)this.line(Array.from({length:72},(_,i)=>point(lo+(hi-lo)*i/71,t,1.003,part)),C.edge,tors?.77:.34);}
+       if(lo<hi)this.line(Array.from({length:72},(_,i)=>tracer(lo+(hi-lo)*i/71,t)),C.edge,tors?.77:.34);}
       const marks=dog?[-.5,.5]:tors?[-.39,0,.39]:[-.4,.4];
       for(let s of marks)if(s>=a&&s<=b)this.line(Array.from({length:65},(_,j)=>point(s,2*Math.PI*j/64,1.006,part)),C.edge,.83);
     }
@@ -104,9 +156,9 @@ export class Viewer{
    for(let s of [left,0,right])this.line(Array.from({length:49},(_,j)=>point(s,2*Math.PI*j/48,1.01,0,true)),C.raw,.65);
   }
   if(buck){let [leftX,leftY]=center(-.5),[rightX,rightY]=center(.5);this.endFixture(leftX,leftY,R,-1,p.support!=='pinned');if(p.support!=='free')this.endFixture(rightX,rightY,R,1,p.support==='fixed');if(r.F>0&&!r.failed)this.arrow([rightX+(p.support==='free'?1.12:1.85),rightY,0],[-1,0,0],.83,'P');return}
-  if(dog){let xl=center(left)[0]-(broken?gap/2:0),xr=center(right)[0]+(broken?gap/2:0);if(r.F!==0){const len=.62+.48*Math.min(1,r.stress/(p.material?(p.material.fu??(p.E*p.material.elasticLimit)):(p.mat==='iron'?180:410)));this.arrow([xl-.09,0,0],[-1,0,0],len,'F');this.arrow([xr+.09,0,0],[1,0,0],len,'F')}}
-  if(type==='compression'){let xl=center(left)[0]-(broken?gap/2:0),xr=center(right)[0]+(broken?gap/2:0);this.cylinder(xl-.13,R*1.29,.26,0x647f86);this.cylinder(xr+.13,R*1.29,.26,0x647f86);if(r.F!==0){this.arrow([xl-1.1,0,0],[1,0,0],.8,'F');this.arrow([xr+1.1,0,0],[-1,0,0],.8,'F')}}
-  if(tors){let xL=left*L-(broken?gap/2:0),xR=right*L+(broken?gap/2:0);this.cylinder(xL-.15,R*1.28,.30,0x648b8f);this.cylinder(xR+.15,R*1.28,.30,0x648b8f);if(r.torque!==0){this.torqueArrow(xR+.42,R+.35,1);this.torqueArrow(xL-.42,R+.35,-1)}}
+  if(dog){let xl=center(left)[0]-(broken?gap/2:0),xr=center(right)[0]+(broken?gap/2:0);if(r.F!==0){const len=.62+.48*Math.min(1,r.stress/(p.material?(p.material.fu??(p.E*p.material.elasticLimit)):(p.mat==='iron'?180:410)));this.arrow([xl-.09,0,0],[-1,0,0],len,'N');this.arrow([xr+.09,0,0],[1,0,0],len,'N')}}
+  if(type==='compression'){let xl=center(left)[0]-(broken?gap/2:0),xr=center(right)[0]+(broken?gap/2:0);this.cylinder(xl-.13,R*1.29,.26,0x647f86);this.cylinder(xr+.13,R*1.29,.26,0x647f86);if(r.F!==0){this.arrow([xl-1.1,0,0],[1,0,0],.8,'N');this.arrow([xr+1.1,0,0],[-1,0,0],.8,'N')}}
+  if(tors){let xL=left*L-(broken?gap/2:0),xR=right*L+(broken?gap/2:0);this.cylinder(xL-.15,R*1.28,.30,0x648b8f);this.cylinder(xR+.15,R*1.28,.30,0x648b8f);if(r.torque!==0){this.torqueArrow(xR+.42,R+.35,sign);this.torqueArrow(xL-.42,R+.35,-sign)}}
  }
  torqueArrow(x,rad,sign){let pts=[];for(let i=0;i<=42;i++){let a=sign*(-.5+i*4.5/42);pts.push([x,rad*Math.cos(a),rad*Math.sin(a)])}this.line(pts,C.load);let a=sign*4,b=new T.Vector3(x,rad*Math.cos(a),rad*Math.sin(a));let dir=[0,-sign*Math.sin(a),sign*Math.cos(a)];this.arrow(b.toArray(),dir,.35,'T')}
  // Machined clevis with two rounded ears, a through-pin and retaining collars.
@@ -280,41 +332,49 @@ export class Viewer{
   }
  }
  shear(p,r,opt){ // Lap joint with one or two shear planes; solid rounded lugs and a through-pin.
-  const R=.42,thick=.63,spacing=.74,slip=r.failed?.90:Math.min(.35,r.drive*(r.plastic?1.3:opt.scale*2)),num=p.planes+1;
-  const cx=i=>(i-(num-1)/2)*spacing,ys=[];
-  for(let i=0;i<num;i++){
-   const sign=p.planes===2?i===1?1:-1:i?1:-1,y=sign*slip/2;ys.push(y);
+  const {R,bore,thick,bevel,segments,slip,plates,cuts,start,end,rings}=shearJoint(p,r,opt.scale);
+  for(const [i,{x,y,sign,force}] of plates.entries()){
    const shape=new T.Shape();shape.moveTo(-.84,sign*1.58);shape.lineTo(-.84,0);shape.bezierCurveTo(-.84,-sign*1.01,.84,-sign*1.01,.84,0);shape.lineTo(.84,sign*1.58);shape.closePath();
-   const hole=new T.Path();hole.absarc(0,0,R+.025,0,Math.PI*2,true);shape.holes.push(hole);
-   const g=new T.ExtrudeGeometry(shape,{depth:thick,bevelEnabled:true,bevelThickness:.035,bevelSize:.035,bevelSegments:2,curveSegments:32});
+   // Extrusion normalizes the outer winding clockwise. The bore must remain
+   // counterclockwise on both mirrored plates, or one bevel expands the hole.
+   const hole=new T.Path();hole.absarc(0,0,bore,0,Math.PI*2,false);shape.holes.push(hole);
+   const g=new T.ExtrudeGeometry(shape,{depth:thick,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:2,curveSegments:segments/2});
    const mat=this.metal(i%2?0x9db6bc:0x748f9b);
    if(opt.inspect){mat.transparent=true;mat.opacity=.13;mat.depthWrite=false;}
-   const plate=new T.Mesh(g,mat);plate.rotation.y=Math.PI/2;plate.position.set(cx(i)-thick/2,y,0);this.collection.add(plate);
+   const plate=new T.Mesh(g,mat);plate.rotation.y=Math.PI/2;plate.position.set(x-thick/2,y,0);this.collection.add(plate);
    if(opt.inspect){
     // Faint outline of the original plate and its bore makes the x-ray view spatially readable.
-    for(const xx of [cx(i)-thick/2,cx(i)+thick/2]){
+    for(const xx of [x-thick/2-bevel,x+thick/2+bevel]){
      const outline=shape.getPoints(28);this.line(outline.map(v=>[xx,y+v.y,-v.x]),0x6f8d98,.47);
-     this.line(Array.from({length:57},(_,j)=>{let t=j*2*Math.PI/56;return [xx,y+(R+.025)*Math.sin(t),-(R+.025)*Math.cos(t)]}),0x6f8d98,.38);
+     this.line(Array.from({length:segments+1},(_,j)=>{let t=j*2*Math.PI/segments;return [xx,y+bore*Math.sin(t),-bore*Math.cos(t)]}),0x6f8d98,.38);
     }
    }
    if(r.failed){
-    this.pin(cx(i),y,0,R,thick+.06,C.polished,'x',64);
-    // Each internal end is visibly a shear-fracture face, not a continuous shank.
-    for(const dir of [-1,1])if(i+(dir<0?-1:1)>=0&&i+(dir<0?-1:1)<num){
-     const xx=cx(i)+dir*(thick+.06)/2;
-     const cut=this.cap((f,t)=>{const u=R*f*Math.cos(t),v=R*f*Math.sin(t),grain=.0029*(Math.sin(39*u+21*v)*Math.sin(33*v-17*u)+.45*Math.cos(53*u+31*v));return [xx+dir*(.010+grain),y+u,v];},0x648985,dir>0,true);
-     cut.material.shininess=9;
+    // Adjacent fragments end at the same shear plane. Relief vanishes at the rim.
+    const a=cuts[i-1]??start,b=cuts[i]??end;
+    this.surface((u,t)=>[a+(b-a)*u,y+R*Math.cos(t),R*Math.sin(t)],null,1,segments,C.polished).geometry.userData.polished=true;
+    for(const xx of [a,b])if(xx!==start&&xx!==end){
+     this.cap((f,t)=>{
+      const u=R*f*Math.cos(t),v=R*f*Math.sin(t);
+      const grain=.004*(1-f)*Math.sin(39*u+21*v)*Math.sin(33*v-17*u);
+      return [xx+grain,y+u,v];
+     },0x648985,xx===b,true).material.shininess=9;
     }
    }
-   if(opt.mesh){this.line([[cx(i)-thick/2,y,R],[cx(i)+thick/2,y,R]],C.edge,.6);}
-   if(r.F>0)this.arrow([cx(i),y+sign*1.65,0],[0,sign,0],.8,p.planes===2&&i!==1?'V/2':'V');
+   if(opt.mesh)this.line([[x-thick/2,y,R],[x+thick/2,y,R]],C.edge,.6);
+   if(force)this.arrow([x,y+sign*1.65,0],[0,Math.sign(force),0],.8,p.planes===2&&i!==1?'V/2':'V');
   }
-  const start=cx(0)-thick/2-.18,end=cx(num-1)+thick/2+.18;
   if(!r.failed){
-   const dy=x=>{let f=clamp((x-cx(0))/spacing,0,num-1),i=Math.min(num-2,Math.floor(f)),a=f-i;let q=clamp((a-.26)/.48,0,1),t=q*q*(3-2*q);return ys[i]*(1-t)+ys[i+1]*t};
-   let mesh=this.surface((u,t)=>{let x=start+(end-start)*u;return [x,dy(x)+R*Math.cos(t),R*Math.sin(t)]},opt.stress?()=>this.stressColor(r.tau,opt.stressMax):null,40,72,C.polished);mesh.geometry.userData.polished=true;
+   const mesh=this.surface((u,t)=>{
+    const [x,y]=rings[Math.round(u*(rings.length-1))];
+    return [x,y+R*Math.cos(t),R*Math.sin(t)];
+   },opt.stress?()=>this.stressColor(Math.abs(r.tau),opt.stressMax):null,rings.length-1,segments,C.polished);
+   mesh.geometry.userData.polished=true;
+   if(opt.inspect)for(const x of cuts)this.line(Array.from({length:segments+1},(_,i)=>{
+    const t=i*2*Math.PI/segments;return [x,R*1.008*Math.cos(t),R*1.008*Math.sin(t)];
+   }),C.load,.93);
   }
-  for(let i of [0,num-1]){const sign=i===0?-1:1,x=cx(i)+sign*(thick/2+.095),y=ys[i];if(r.failed)this.pin(x,y,0,R,.20,C.polished,'x',64);this.pin(x,y,0,R+.14,.10,0xc8d7d9,'x',64);this.pin(x+sign*.10,y,0,R+.055,.12,C.polished,'x',64);}
+  for(let i of [0,p.planes]){const sign=i===0?-1:1,x=plates[i].x+sign*(thick/2+.095),y=plates[i].y;this.pin(x,y,0,R+.14,.10,0xc8d7d9,'x',64);this.pin(x+sign*.10,y,0,R+.055,.12,C.polished,'x',64);}
   if(opt.ghost&&slip>0)this.line([[start,0,R],[end,0,R]],C.raw,.8);
  }
  orient(){this.collection.rotation.set(0,0,['tension','compression','torsion','buckling'].includes(this.mode)?Math.PI/2+(this.viewMode==='iso'?.20:0):0);}

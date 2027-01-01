@@ -9,6 +9,7 @@ export const componentTypes={
  guide:{name:'定向支座',category:'support',description:'水平导向的滑动固定支座：允许水平移动，限制竖向位移与转角，可传递竖向力及反力矩。'},
  hinge:{name:'内铰',category:'hinge',description:'梁在此连接两段；水平、竖向位移连续，两侧转角独立，弯矩为零。'},point:{name:'集中力',category:'load',unit:'kN'},udl:{name:'均布荷载',category:'load',unit:'kN/m'},linear:{name:'线性分布荷载',category:'load',unit:'kN/m'},couple:{name:'集中力矩',category:'load',unit:'kN·m'}
 };
+import {extraLessons} from './lesson-extra.mjs';
 export const beamExamples={
  simple:{name:'简支 · 集中力',L:6,E:206,I:8000,components:[{kind:'pin',x:0},{kind:'roller',x:6},{kind:'point',x:3,value:12}]},
  triangular:{name:'简支 · 三角形荷载',L:6,E:206,I:8000,components:[{kind:'pin',x:0},{kind:'roller',x:6},{kind:'linear',x:0,end:6,value:0,endValue:6}]},
@@ -25,7 +26,8 @@ export const beamExamples={
  trapezoid:{name:'简支 · 梯形载荷',L:4,E:206,I:8000,components:[{kind:'pin',x:0},{kind:'roller',x:4},{kind:'linear',x:0,end:4,value:2,endValue:6}]},
  signedLinear:{name:'简支 · 变号线性荷载',L:4,E:206,I:8000,components:[{kind:'pin',x:0},{kind:'roller',x:4},{kind:'linear',x:0,end:4,value:3,endValue:-3}]},
  mixedOverlap:{name:'简支 · 重叠分布荷载',L:4,E:206,I:8000,components:[{kind:'pin',x:0},{kind:'roller',x:4},{kind:'udl',x:0,end:3,value:2},{kind:'udl',x:1,end:4,value:4}]},
- hingePoint:{name:'内铰 · 右跨集中力',L:8,E:206,I:8000,components:[{kind:'fixed',x:0},{kind:'hinge',x:4},{kind:'roller',x:8},{kind:'point',x:6,value:8}]}
+ hingePoint:{name:'内铰 · 右跨集中力',L:8,E:206,I:8000,components:[{kind:'fixed',x:0},{kind:'hinge',x:4},{kind:'roller',x:8},{kind:'point',x:6,value:8}]},
+ ...extraLessons
 };
 export function exampleBeam(id='simple'){const e=beamExamples[id]??beamExamples.simple;return {L:e.L,E:e.E,I:e.I,A:e.A??100,components:e.components.map((c,i)=>({...c,id:i+1}))};}
 const finite=n=>typeof n==='number'&&Number.isFinite(n);
@@ -225,6 +227,10 @@ function rootsOn(e,key,bounds){
  for(let i=0;i<bounds.length-1;i++){let a=bounds[i],b=bounds[i+1],fa=f(a),fb=f(b);
   if(Math.abs(fa)<=tol&&Math.abs(fb)<=tol)continue;
   if(Math.abs(fa)<=tol)put(a);if(Math.abs(fb)<=tol)put(b);
+  // A stationary zero at the element boundary already terminates this
+  // monotone branch. Roundoff there can counterfeit a second root.
+  if(key==='M' && b===e.l && Math.abs(fb)<=16*Number.EPSILON*scale &&
+    Math.abs(valueAt(e,b).V)<=16*Number.EPSILON*(Math.abs(e.V0)+Math.abs(e.q*b)+Math.abs(e.qSlope*b*b/2))) continue;
   if(fa*fb<0){for(let n=0;n<55;n++){const m=(a+b)/2,fm=f(m);if(fa*fm<=0){b=m;fb=fm}else{a=m;fa=fm}}put((a+b)/2);}
  }
  return out.sort((a,b)=>a-b);

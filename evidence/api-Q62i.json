@@ -1,0 +1,7 @@
+{
+  "id": "Q62i",
+  "usage": 1451,
+  "text": "MDL 1.0\nUNITS m kN GPa cm2 cm4\nBEAM L=4 E=? A=? I=?\nSUPPORT PIN X=1\nSUPPORT ROLLER X=3 ANGLE=90\nUDL X=0 END=1 Q=10\nFORCE X=2 FX=0 FY=-20\nUDL X=3 END=4 Q=10\n# CHECK SUPPORT=2 HINGE=0 FORCE=1 MOMENT=0 UDL=2 LINEAR=0",
+  "mode": "statics",
+  "warnings": []
+}

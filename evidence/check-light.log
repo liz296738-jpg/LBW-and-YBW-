@@ -1,0 +1,14 @@
+[
+  [ '#directory summary', 10.17 ],
+  [ '#directory [aria-current=page]', 5.35 ],
+  [ '#addPart', 4.87 ],
+  [ '#props .gb-field span', 6.09 ],
+  [ '#gbShear text[fill="#4e6877"]', 5.88 ],
+  [ '#gbSketch text[fill="#4e6877"]', 5.7 ],
+  [ '#valueM', 5.37 ],
+  [ '#valueV', 4.87 ],
+  [ '#gbSectionMethod .gb-polynomial p', 10.51 ],
+  [ '#topbar #toggleMenu', 7.2 ],
+  [ '#topbar [data-scene-to=learn]', 6.21 ],
+  [ '#insScroll .minor', 12.3 ]
+]

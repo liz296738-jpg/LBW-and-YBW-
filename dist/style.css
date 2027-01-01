@@ -121,3 +121,9 @@ footer{padding-top:12px}
 #viewport>canvas:not(.axis-widget){touch-action:none}
 .section-panel .section-info{margin:10px 14px 12px}
 @media(max-width:680px){.section-panel{order:4}.principle{order:5}}
+/* Local readout for exact material-model landmarks. */
+.curve-features{margin:0 14px 14px;font-size:12px;color:#425e69;line-height:1.65}
+.curve-features summary{color:#08766d;cursor:pointer;font-weight:600}
+.curve-features p{margin:6px 0;color:#5b7480}
+.curve-features #featureList>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;border-top:1px solid #dfebeb;padding:4px 0}
+.curve-features b{font-variant-numeric:tabular-nums}

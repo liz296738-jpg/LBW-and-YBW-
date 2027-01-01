@@ -1,0 +1,161 @@
+{
+  "3": [],
+  "5": [],
+  "8": [],
+  "17": [],
+  "version": "2.7.1-beta",
+  "seed123": {
+    "model": {
+      "L": 5.46,
+      "E": 206,
+      "I": 8000,
+      "A": 100,
+      "components": [
+        {
+          "kind": "pin",
+          "x": 0,
+          "id": 1
+        },
+        {
+          "kind": "roller",
+          "x": 5.46,
+          "id": 2
+        },
+        {
+          "kind": "point",
+          "x": 2.66801673758,
+          "value": 10.68,
+          "id": 3
+        }
+      ]
+    },
+    "V": {
+      "score": 100,
+      "stats": {
+        "sign": {
+          "yes": 4,
+          "n": 4
+        },
+        "value": {
+          "yes": 4,
+          "n": 4
+        },
+        "jump": {
+          "yes": 1,
+          "n": 1
+        },
+        "curve": {
+          "yes": 2,
+          "n": 2
+        }
+      },
+      "issues": [],
+      "hints": [],
+      "summary": "各项通过"
+    },
+    "Vexact": {
+      "score": 100,
+      "stats": {
+        "sign": {
+          "yes": 4,
+          "n": 4
+        },
+        "value": {
+          "yes": 4,
+          "n": 4
+        },
+        "jump": {
+          "yes": 1,
+          "n": 1
+        },
+        "curve": {
+          "yes": 2,
+          "n": 2
+        }
+      },
+      "issues": [],
+      "hints": [],
+      "summary": "各项通过"
+    },
+    "shown": {
+      "score": 100,
+      "stats": {
+        "sign": {
+          "yes": 10,
+          "n": 10
+        },
+        "value": {
+          "yes": 10,
+          "n": 10
+        },
+        "join": {
+          "yes": 2,
+          "n": 2
+        },
+        "curve": {
+          "yes": 6,
+          "n": 6
+        },
+        "jump": {
+          "yes": 1,
+          "n": 1
+        },
+        "side": {
+          "yes": 1,
+          "n": 1
+        },
+        "feature": {
+          "yes": 1,
+          "n": 1
+        }
+      },
+      "issues": [],
+      "hints": [],
+      "summary": "各项通过"
+    },
+    "exact": {
+      "score": 100,
+      "stats": {
+        "sign": {
+          "yes": 10,
+          "n": 10
+        },
+        "value": {
+          "yes": 10,
+          "n": 10
+        },
+        "join": {
+          "yes": 2,
+          "n": 2
+        },
+        "curve": {
+          "yes": 6,
+          "n": 6
+        },
+        "jump": {
+          "yes": 1,
+          "n": 1
+        },
+        "side": {
+          "yes": 1,
+          "n": 1
+        },
+        "feature": {
+          "yes": 1,
+          "n": 1
+        }
+      },
+      "issues": [],
+      "hints": [],
+      "summary": "各项通过"
+    }
+  },
+  "padding": [
+    58,
+    58
+  ],
+  "variants1": 990,
+  "rounded3Full1": 990,
+  "variants2": 990,
+  "rounded3Full2": 990
+}

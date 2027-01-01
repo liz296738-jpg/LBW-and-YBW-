@@ -1,0 +1,42 @@
+✔ 版本 1 兼容历史种子，拒绝未知版本 (12.8089ms)
+✔ 教学参数与几何拓扑 simple (54.7008ms)
+✔ 教学参数与几何拓扑 triangular (46.4452ms)
+✔ 教学参数与几何拓扑 angled (41.7739ms)
+✔ 教学参数与几何拓扑 uniform (42.138ms)
+✔ 教学参数与几何拓扑 cantilever (39.6184ms)
+✔ 教学参数与几何拓扑 overhang (52.9661ms)
+✔ 教学参数与几何拓扑 continuous (64.2917ms)
+✔ 教学参数与几何拓扑 linkDemo (41.3802ms)
+✔ 教学参数与几何拓扑 guideDemo (37.0377ms)
+✔ 教学参数与几何拓扑 gerber (34.8134ms)
+✔ 教学参数与几何拓扑 endMoment (29.0574ms)
+✔ 教学参数与几何拓扑 reverseTriangle (35.5729ms)
+✔ 教学参数与几何拓扑 trapezoid (42.1872ms)
+✔ 教学参数与几何拓扑 signedLinear (54.3492ms)
+✔ 教学参数与几何拓扑 mixedOverlap (53.1978ms)
+✔ 教学参数与几何拓扑 hingePoint (37.7393ms)
+✔ 教学参数与几何拓扑 endPoint (23.8662ms)
+✔ 教学参数与几何拓扑 faceMoment (20.964ms)
+✔ 教学参数与几何拓扑 rightFixed (32.6597ms)
+✔ 教学参数与几何拓扑 innerMoment (39.6773ms)
+✔ 教学参数与几何拓扑 twoMoments (38.628ms)
+✔ 教学参数与几何拓扑 opposite (35.9886ms)
+✔ 教学参数与几何拓扑 doubleOver (34.0396ms)
+✔ 教学参数与几何拓扑 leftOver (41.6206ms)
+✔ 教学参数与几何拓扑 axial (38.8368ms)
+✔ 教学参数与几何拓扑 oblique (21.2527ms)
+✔ 教学参数与几何拓扑 patch (38.082ms)
+✔ 教学参数与几何拓扑 roof (28.7345ms)
+✔ 教学参数与几何拓扑 signedCant (25.5102ms)
+✔ 教学参数与几何拓扑 prop (31.1965ms)
+✔ 教学参数与几何拓扑 twoFixed (34.4038ms)
+✔ 教学参数与几何拓扑 uneven (55.7257ms)
+✔ 教学参数与几何拓扑 tiny (25.4332ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1490.4445

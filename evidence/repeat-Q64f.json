@@ -1,0 +1,12 @@
+{
+  "id": "Q64f",
+  "usage": 1694,
+  "text": "MDL 1.0\nUNITS m kN GPa cm2 cm4\nBEAM L=? E=? A=? I=?\nUNKNOWN 尺寸符号 a 未给数值，未令 a=1；总长 L=5a，C 位置=a，D 位置=4a，均仅记录代数关系\nSUPPORT PIN X=0\nSUPPORT LINK X=? ANGLE=90\nUNKNOWN 右端 B 支座拟为竖向链杆，位置 X=5a，需按 a 数值换算为 m\nUDL X=? END=? Q=?\nUNKNOWN 均布荷载强度 q 未给数值；作用于 C 至 D，即 X=a 至 X=4a，需按 a、q 数值换算\nUNKNOWN 集中力、力偶及内铰未见\n# CHECK SUPPORT=2 HINGE=0 FORCE=0 MOMENT=0 UDL=1 LINEAR=0",
+  "mode": "blocked",
+  "warnings": [
+    "第 4 行 UNKNOWN：尺寸符号 a 未给数值,未令 a=1;总长 L=5a,C 位置=a,D 位置=4a,均仅记录代数关系",
+    "第 7 行 UNKNOWN：右端 B 支座拟为竖向链杆,位置 X=5a,需按 a 数值换算为 m",
+    "第 9 行 UNKNOWN：均布荷载强度 q 未给数值;作用于 C 至 D,即 X=a 至 X=4a,需按 a、q 数值换算",
+    "第 10 行 UNKNOWN：集中力、力偶及内铰未见"
+  ]
+}

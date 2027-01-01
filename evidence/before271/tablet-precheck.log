@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /分/. Input:
+
+'模型已改变或结构不可计算，请重新检查。'
+
+    at C:\Users\ASUA\OneDrive\Desktop\西南科技大学工程力学\力学研习室-虚拟实验室\Mechanics-Virtual-Lab-V2.7.1-beta\scripts\check-tablet271.cjs:15:64 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '模型已改变或结构不可计算，请重新检查。',
+  expected: /分/,
+  operator: 'match',
+  diff: 'simple'
+}

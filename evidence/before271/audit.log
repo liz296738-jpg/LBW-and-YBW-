@@ -1,0 +1,7 @@
+17 0 
+8 2 trapezoid=93,twoFixed=93
+5 4 triangular=93,reverseTriangle=93,trapezoid=87,twoFixed=93
+3 6 triangular=93,guideDemo=95,reverseTriangle=93,trapezoid=87,signedLinear=87,twoFixed=93
+123 { kind: 'point', x: 2.66801673758, value: 10.68, id: 3 } 100 65 V 44
+padding [ 58, 81 ]
+version 1 990 3sig 554

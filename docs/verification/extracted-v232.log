@@ -1,0 +1,293 @@
+Verification after ZIP extraction in a fresh Windows temporary directory.
+2027-01-01T18:30:09.659876
+module scope: package.json type=module, private=true
+
+node --test --test-reporter=spec tests-crosscheck.mjs tests-p0.mjs tests-precision.mjs tests-science.mjs tests-short-span.mjs tests-v22.mjs tests-v23.mjs tests-v231.mjs tests-visual.mjs tests.mjs
+✔ C1 simply supported, oblique force and clockwise couple at one point (22.0887ms)
+ℹ max |mixed-direct| (kN or kN·m) 2.6645e-15, (m or rad) 8.6736e-19
+✔ C2 cantilever, triangle load and zero-slope tip under a couple (8.5724ms)
+ℹ max |mixed-direct| (kN or kN·m) 1.7097e-14, (m or rad) 6.0715e-18
+✔ C3 two continuous equal spans, uniform load on first span only (14.9892ms)
+ℹ max |mixed-direct| (kN or kN·m) 1.4211e-14, (m or rad) 1.7347e-18
+✔ C4 unequal spans, hinged connection and loaded suspended span (5.6078ms)
+ℹ max |mixed-direct| (kN or kN·m) 4.0856e-14, (m or rad) 1.1276e-17
+✔ C5 fixed ends, axial force and couple at center (4.1464ms)
+ℹ max |mixed-direct| (kN or kN·m) 8.8818e-16, (m or rad) 3.2526e-19
+✔ B04 conditioning diagnostic, small downward step beside 20 kN (14.2126ms)
+ℹ x=3.8 m, jump V (kN), theory=-1e-5, mixed=-0.000009999999999621423, statics=-0.000009999999999621423, direct=-0.000009999992023779214
+ℹ x=3.502 m, jump V (kN), theory=-1e-5, mixed=-0.00001000000000139778, statics=-0.000009999999999621423, direct=-0.00003054770785126948
+✔ B01-1 MDL statics rejects unsupported horizontal resultant (18.1731ms)
+✔ B01-3 MDL statics rejects unsupported horizontal resultant (1.7736ms)
+✔ B01 MDL statics horizontal equilibrium is independent of vertical scale and sign (7.4122ms)
+✔ B01 MDL statics self-balanced pair and unloaded axial datum (12.019ms)
+✔ B01 MDL statics detects a small remainder between opposite large forces (16.3952ms)
+✔ B01 MDL statics accepts decimal cancellation without an artificial reaction (11.0847ms)
+✔ B01 MDL statics genuine horizontal restraints retain the applied load (4.2201ms)
+✔ B03 MDL statics rejects original near-coordinate chains in every order (2.678ms)
+✔ B03 MDL statics rejects translated near-coordinate chains in every order (5.0933ms)
+✔ B03 MDL statics rejects mirrored near-coordinate chains in every order (2.5158ms)
+✔ B03 MDL statics detects chains including distributed endpoints and a couple (1.0155ms)
+✔ B03 MDL statics a compact pair uses one position for both cuts and the probe (3.9521ms)
+✔ B03 MDL statics a merged distributed endpoint preserves the physical span (2.3001ms)
+✔ B03 MDL statics exact coincident forces each contribute once (8.4271ms)
+✔ B03 MDL statics coincident couples and a support load preserve jumps (2.4228ms)
+✔ B01-2 MDL elastic rejects unsupported horizontal resultant (2.9924ms)
+✔ B01-4 MDL elastic rejects unsupported horizontal resultant (0.9826ms)
+✔ B01 MDL elastic horizontal equilibrium is independent of vertical scale and sign (5.112ms)
+✔ B01 MDL elastic self-balanced pair and unloaded axial datum (12.3382ms)
+✔ B01 MDL elastic detects a small remainder between opposite large forces (3.4305ms)
+✔ B01 MDL elastic accepts decimal cancellation without an artificial reaction (30.6679ms)
+✔ B01 MDL elastic genuine horizontal restraints retain the applied load (6.8187ms)
+✔ B03 MDL elastic rejects original near-coordinate chains in every order (1.7109ms)
+✔ B03 MDL elastic rejects translated near-coordinate chains in every order (1.6824ms)
+✔ B03 MDL elastic rejects mirrored near-coordinate chains in every order (1.4328ms)
+✔ B03 MDL elastic detects chains including distributed endpoints and a couple (0.4784ms)
+✔ B03 MDL elastic a compact pair uses one position for both cuts and the probe (2.9039ms)
+✔ B03 MDL elastic a merged distributed endpoint preserves the physical span (1.9416ms)
+✔ B03 MDL elastic exact coincident forces each contribute once (9.598ms)
+✔ B03 MDL elastic coincident couples and a support load preserve jumps (1.4812ms)
+✔ B01-1 direct statics rejects unsupported horizontal resultant (0.4242ms)
+✔ B01-3 direct statics rejects unsupported horizontal resultant (0.1764ms)
+✔ B01 direct statics horizontal equilibrium is independent of vertical scale and sign (0.7324ms)
+✔ B01 direct statics self-balanced pair and unloaded axial datum (2.9342ms)
+✔ B01 direct statics detects a small remainder between opposite large forces (0.7649ms)
+✔ B01 direct statics accepts decimal cancellation without an artificial reaction (2.6238ms)
+✔ B01 direct statics genuine horizontal restraints retain the applied load (1.6219ms)
+✔ B03 direct statics rejects original near-coordinate chains in every order (0.4518ms)
+✔ B03 direct statics rejects translated near-coordinate chains in every order (0.3745ms)
+✔ B03 direct statics rejects mirrored near-coordinate chains in every order (0.3534ms)
+✔ B03 direct statics detects chains including distributed endpoints and a couple (0.2273ms)
+✔ B03 direct statics a compact pair uses one position for both cuts and the probe (1.5972ms)
+✔ B03 direct statics a merged distributed endpoint preserves the physical span (0.8794ms)
+✔ B03 direct statics exact coincident forces each contribute once (2.1217ms)
+✔ B03 direct statics coincident couples and a support load preserve jumps (0.5138ms)
+✔ B01-2 direct elastic rejects unsupported horizontal resultant (0.1872ms)
+✔ B01-4 direct elastic rejects unsupported horizontal resultant (0.1445ms)
+✔ B01 direct elastic horizontal equilibrium is independent of vertical scale and sign (0.7855ms)
+✔ B01 direct elastic self-balanced pair and unloaded axial datum (1.8106ms)
+✔ B01 direct elastic detects a small remainder between opposite large forces (1.1874ms)
+✔ B01 direct elastic accepts decimal cancellation without an artificial reaction (6.3837ms)
+✔ B01 direct elastic genuine horizontal restraints retain the applied load (5.7016ms)
+✔ B03 direct elastic rejects original near-coordinate chains in every order (0.5764ms)
+✔ B03 direct elastic rejects translated near-coordinate chains in every order (0.5357ms)
+✔ B03 direct elastic rejects mirrored near-coordinate chains in every order (0.5274ms)
+✔ B03 direct elastic detects chains including distributed endpoints and a couple (0.2409ms)
+✔ B03 direct elastic a compact pair uses one position for both cuts and the probe (1.313ms)
+✔ B03 direct elastic a merged distributed endpoint preserves the physical span (0.8273ms)
+✔ B03 direct elastic exact coincident forces each contribute once (4.5348ms)
+✔ B03 direct elastic coincident couples and a support load preserve jumps (0.9167ms)
+✔ solveGeneralBeam · midspan P, RA=RB=P/2, M=PL/4, V jumps by -P (41.5593ms)
+✔ solveGeneralBeam · simultaneous events, N+−N−=−Fx, V+−V−=−P, M+−M−=−C (4.3149ms)
+✔ solveGeneralBeam · linearly increasing tiny q: V=0 at L/√3, M=q1 L²/(9√3) (5.3753ms)
+✔ solveGeneralBeam · V touches zero without a sign change, M has no extremum (3.0467ms)
+✔ solveGeneralBeam · point load at internal hinge, no jump of M (1.7464ms)
+✔ solveGeneralBeam · close opposing actions, balanced point loads and true residuals (7.0316ms)
+✔ solveGeneralBeam · tiny jump on large ordinates has explicit sign and survives CSV (6.0021ms)
+✔ solveGeneralBeam · lost resultant is detected, never silently accepted (1.9389ms)
+✔ solveBeamStatics · midspan P, RA=RB=P/2, M=PL/4, V jumps by -P (16.2029ms)
+✔ solveBeamStatics · simultaneous events, N+−N−=−Fx, V+−V−=−P, M+−M−=−C (2.9653ms)
+✔ solveBeamStatics · linearly increasing tiny q: V=0 at L/√3, M=q1 L²/(9√3) (1.8046ms)
+✔ solveBeamStatics · V touches zero without a sign change, M has no extremum (1.9735ms)
+✔ solveBeamStatics · point load at internal hinge, no jump of M (2.9058ms)
+✔ solveBeamStatics · close opposing actions, balanced point loads and true residuals (5.3949ms)
+✔ solveBeamStatics · tiny jump on large ordinates has explicit sign and survives CSV (3.3484ms)
+✔ solveBeamStatics · lost resultant is detected, never silently accepted (1.1704ms)
+✔ Continuous spans L=4, q=5, Rmid=5qL/4, Mmid=−qL²/8 (6.4942ms)
+✔ Distributed boundaries and an interior probe stay continuous (9.2605ms)
+✔ Beam end: one interior limit, positive applied end couple, no fictitious zero side (1.6915ms)
+✔ Three-significant-digit rounding, signed values, scientific notation and missing inputs (1.4566ms)
+✔ All built-in examples: no spurious warning, no mutation of calculation records (41.3239ms)
+✔ Scale regression on built-in examples, all nonzero loads reduced together (46.0059ms)
+Ty, T(gy*(1+1e-9)), reference N.mm 46034.22786426445 46034.227910298694 46034.22791029868
+✔ Equal geometry and strain magnitude: signed load, elongation, Poisson effect, plot (12.2881ms)
+✔ Compression failure retains the signed limiting stress on the same abscissa (4.576ms)
+✔ Tensile material knots survive a single uniform interval and a one-step load (2.3745ms)
+✔ Only user-provided knots on custom curves, no fictitious yield or necking (3.402ms)
+✔ Solid shaft signed elastic solution and two cross-section shear planes (1.2317ms)
+✔ Torque at first yield and partial yield agrees with closed elastic-core integral (2.2474ms)
+✔ Signed torque symmetry on hardening and at failure; side-by-side with custom shear law (1.1554ms)
+✔ Double shear halves mean stress for a prescribed shear force (0.4035ms)
+✔ Cantilever moment, reaction couple, edge stresses and deflection use one sign convention (4.1997ms)
+✔ Buckling load magnitude versus signed force and axial strain (0.8211ms)
+✔ Mohr: pure shear, repeated principal directions and real small components (0.911ms)
+✔ Combined end actions: signed moments and opposite local torsion directions (4.5021ms)
+✔ Symmetric channel has zero product of inertia with noninteger flange dimensions (0.6251ms)
+✔ Do not hide very small numbers or print a negative zero (0.4625ms)
+✔ B02 direct static points 0.5 mm (8.8125ms)
+✔ B02 direct static points 0.999 mm (2.1144ms)
+✔ B02 direct static points 1 mm (17.0548ms)
+✔ B02 direct static points 1.001 mm (6.7344ms)
+✔ B02 direct static uniform 0.5 mm (1.0495ms)
+✔ B02 direct static uniform 0.999 mm (0.5786ms)
+✔ B02 direct static uniform 1 mm (5.4743ms)
+✔ B02 direct static uniform 1.001 mm (6.4662ms)
+✔ B02 direct static trapezoid 0.5 mm (1.0229ms)
+✔ B02 direct static trapezoid 0.999 mm (0.8398ms)
+✔ B02 direct static trapezoid 1 mm (1.8802ms)
+✔ B02 direct static trapezoid 1.001 mm (1.353ms)
+✔ B02 direct elastic points 0.5 mm (1.5213ms)
+✔ B02 direct elastic points 0.999 mm (0.6518ms)
+✔ B02 direct elastic points 1 mm (13.8101ms)
+✔ B02 direct elastic points 1.001 mm (5.9393ms)
+✔ B02 direct elastic uniform 0.5 mm (1.0195ms)
+✔ B02 direct elastic uniform 0.999 mm (0.2414ms)
+✔ B02 direct elastic uniform 1 mm (8.3835ms)
+✔ B02 direct elastic uniform 1.001 mm (8.4198ms)
+✔ B02 direct elastic trapezoid 0.5 mm (0.6084ms)
+✔ B02 direct elastic trapezoid 0.999 mm (0.3298ms)
+✔ B02 direct elastic trapezoid 1 mm (4.1686ms)
+✔ B02 direct elastic trapezoid 1.001 mm (2.8794ms)
+✔ B04-1 direct local jump, equilibrium and two free bodies (3.838ms)
+✔ B04-2 direct local jump, equilibrium and two free bodies (3.2463ms)
+✔ B04-3 direct local jump, equilibrium and two free bodies (2.4199ms)
+✔ 20b direct 1.1 mm short element preserves actions, deflection and rotation (3.6864ms)
+✔ Indeterminate direct propped cantilever with two forces 1.1 mm apart (5.3416ms)
+✔ Indeterminate direct equal continuous spans, full UDL split at a 1.1 mm patch (6.9624ms)
+✔ B02 MDL static points 0.5 mm (14.4913ms)
+✔ B02 MDL static points 0.999 mm (2.7835ms)
+✔ B02 MDL static points 1 mm (3.9275ms)
+✔ B02 MDL static points 1.001 mm (3.342ms)
+✔ B02 MDL static uniform 0.5 mm (3.7969ms)
+✔ B02 MDL static uniform 0.999 mm (1.2219ms)
+✔ B02 MDL static uniform 1 mm (3.0152ms)
+✔ B02 MDL static uniform 1.001 mm (1.9471ms)
+✔ B02 MDL static trapezoid 0.5 mm (0.783ms)
+✔ B02 MDL static trapezoid 0.999 mm (1.6384ms)
+✔ B02 MDL static trapezoid 1 mm (2.9471ms)
+✔ B02 MDL static trapezoid 1.001 mm (2.4653ms)
+✔ B02 MDL elastic points 0.5 mm (3.2753ms)
+✔ B02 MDL elastic points 0.999 mm (2.5813ms)
+✔ B02 MDL elastic points 1 mm (3.8226ms)
+✔ B02 MDL elastic points 1.001 mm (4.7988ms)
+✔ B02 MDL elastic uniform 0.5 mm (1.3211ms)
+✔ B02 MDL elastic uniform 0.999 mm (1.1984ms)
+✔ B02 MDL elastic uniform 1 mm (3.7306ms)
+✔ B02 MDL elastic uniform 1.001 mm (4.341ms)
+✔ B02 MDL elastic trapezoid 0.5 mm (1.212ms)
+✔ B02 MDL elastic trapezoid 0.999 mm (0.7378ms)
+✔ B02 MDL elastic trapezoid 1 mm (4.315ms)
+✔ B02 MDL elastic trapezoid 1.001 mm (2.5812ms)
+✔ B04-1 MDL local jump, equilibrium and two free bodies (3.3545ms)
+✔ B04-2 MDL local jump, equilibrium and two free bodies (2.6008ms)
+✔ B04-3 MDL local jump, equilibrium and two free bodies (4.1848ms)
+✔ 20b MDL 1.1 mm short element preserves actions, deflection and rotation (2.4928ms)
+✔ Indeterminate MDL propped cantilever with two forces 1.1 mm apart (1.9624ms)
+✔ Indeterminate MDL equal continuous spans, full UDL split at a 1.1 mm patch (2.4663ms)
+✔ B02 JSON static points 0.5 mm (1.7676ms)
+✔ B02 JSON static points 0.999 mm (0.9395ms)
+✔ B02 JSON static points 1 mm (1.5673ms)
+✔ B02 JSON static points 1.001 mm (2.1228ms)
+✔ B02 JSON static uniform 0.5 mm (0.829ms)
+✔ B02 JSON static uniform 0.999 mm (0.7167ms)
+✔ B02 JSON static uniform 1 mm (2.3421ms)
+✔ B02 JSON static uniform 1.001 mm (1.4274ms)
+✔ B02 JSON static trapezoid 0.5 mm (0.9936ms)
+✔ B02 JSON static trapezoid 0.999 mm (0.5732ms)
+✔ B02 JSON static trapezoid 1 mm (2.5272ms)
+✔ B02 JSON static trapezoid 1.001 mm (1.6992ms)
+✔ B02 JSON elastic points 0.5 mm (1.6504ms)
+✔ B02 JSON elastic points 0.999 mm (0.8323ms)
+✔ B02 JSON elastic points 1 mm (2.4695ms)
+✔ B02 JSON elastic points 1.001 mm (3.3187ms)
+✔ B02 JSON elastic uniform 0.5 mm (0.5756ms)
+✔ B02 JSON elastic uniform 0.999 mm (0.5578ms)
+✔ B02 JSON elastic uniform 1 mm (2.0202ms)
+✔ B02 JSON elastic uniform 1.001 mm (2.4877ms)
+✔ B02 JSON elastic trapezoid 0.5 mm (0.5789ms)
+✔ B02 JSON elastic trapezoid 0.999 mm (0.4069ms)
+✔ B02 JSON elastic trapezoid 1 mm (2.3551ms)
+✔ B02 JSON elastic trapezoid 1.001 mm (2.9073ms)
+✔ B04-1 JSON local jump, equilibrium and two free bodies (2.2217ms)
+✔ B04-2 JSON local jump, equilibrium and two free bodies (1.4534ms)
+✔ B04-3 JSON local jump, equilibrium and two free bodies (1.5376ms)
+✔ 20b JSON 1.1 mm short element preserves actions, deflection and rotation (0.996ms)
+✔ Indeterminate JSON propped cantilever with two forces 1.1 mm apart (2.6629ms)
+✔ Indeterminate JSON equal continuous spans, full UDL split at a 1.1 mm patch (1.6791ms)
+✔ B04 inclined propped cantilever, support normal at 0.5 degrees (1.3306ms)
+✔ B04 inclined propped cantilever, support normal at 30 degrees (0.7604ms)
+✔ B04 inclined propped cantilever, support normal at 90 degrees (0.9617ms)
+✔ B04 inclined propped cantilever, support normal at 120 degrees (1.0606ms)
+✔ B04 hinge with a short segment on each side (1.7274ms)
+✔ B02 1 mm end span of a 50 m continuous beam, mirrored=false (0.92ms)
+✔ B02 1 mm end span of a 50 m continuous beam, mirrored=true (0.6937ms)
+✔ A short element cannot stabilize an internal mechanism (0.6899ms)
+✔ Large opposing load terms may cancel at a moment-free support (1.0307ms)
+✔ B02 checks the final millimetre against the exact beam endpoint (1.4184ms)
+✔ Three sliding supports 1 mm apart with a stiff axial response (2.0889ms)
+PASS: 46 independently derived beam reference cases; 32 MDL/JSON round trips; 18 invalid tests; exact critical points.
+✔ tests-v22.mjs (371.5014ms)
+PASS: 35 new distinct analytic equilibrium cases, elastic/static cross-check, left/right FBD checks; draft round trips + invalid inputs; all existing model examples.
+PASS: independent plane stress pure shear, equibiaxial, compression and principal rotation; section rectangle, circle tube, channel and 7 section invariant tests.
+PASS: 4 numerical-scale regression configurations, tiny-load critical root, near-singular rejection, extra unknown-command rejection.
+✔ tests-v23.mjs (485.0419ms)
+PASS: mocked DeepSeek vision/model-list, payload + key handling, 5 HTTP errors, cancellations, timeout, malformed output, image validation, draft → determinate beam solution; no live API calls.
+✔ tests-v231.mjs (430.1231ms)
+PASS 1 轴向弹性泊松方向、标距伸缩与 N 箭头
+PASS 2 tension 屈服左右极限与全程单调性
+PASS 3 compression 屈服左右极限与全程单调性
+PASS 4 torsion 屈服左右极限与全程单调性
+PASS 5 shear 屈服左右极限与全程单调性
+PASS 6 颈缩起点、压缩鼓形、脆断前后不清零、标签与倍率
+PASS 7 扭矩右手定则、端部反力矩、扭角和反向应力色标
+PASS 8 灰铁螺旋断面主迹线、主拉方向正交与钢横截面剪断
+PASS 9 灰铁正负扭断后，默认立体与正视投影的两个断口可分辨
+PASS 10 极端尺寸断面无轴向反折，裂面边界与外表面共顶点
+PASS 11 1 个实际剪切面、板孔接触、力平衡及断片
+PASS 12 2 个实际剪切面、板孔接触、力平衡及断片
+PASS 13 加载接近上限与断裂时，默认立体和正投影视野容纳试件及载荷
+PASS 14 软件回退使用同一网格，透视板后绘制且与场景加入顺序无关
+三维几何与显示专项通过 14 项
+✔ tests-visual.mjs (3250.3036ms)
+PASS: 6 experiments × 2 materials × 101 loading points; axial reference 90 MPa / 10.179 kN; compression sign; torsion identities; double shear; beam solutions; Euler K; rupture and zero-load.
+PASS: seven section properties, centroid, signed edge stress and deflection limits (2 materials × 2 supports × 101 points); continuous free-camera rotation without polar limits.
+PASS: V1.7 validation, 6 custom definitions × 6 experiments × 101 loading points, failure/elastic limits, asymmetric bending caps, persistence and corrupt-data rejection.
+PASS: combined 8 load cases × 2 presets × 4 probes × 101 points; 6 custom models; strength theory, displacement, sign, fixed scale, nice ticks, beam jumps, JSON atomic validation.
+PASS: V1.9 210 beam cases, static equilibrium, load jumps, boundary conditions, displacement and moment extrema; 8 combination presets × 2 materials, signed loading, compression applicability limit.
+PASS: explicit custom load definition, zero inactive components, direction, magnitude bounds, signed calculation.
+PASS: general beam analytic point/UDL/couple, cantilever, continuous and internal hinge; 160 mixed load cases, equilibrium, V/M derivatives, hinge release, mechanism and invalid input rejection.
+PASS: support replacement across 9 pairings, same-position loads preserved, fixed/roller reaction check, movement preview immutability, inner hinge preservation.
+PASS: 18 inclined link/roller cases, horizontal-only constraint, guide, axial force, equilibrium, continuity vs hinge, 25 support replacement combinations.
+✔ tests.mjs (881.3977ms)
+ℹ tests 208
+ℹ suites 0
+ℹ pass 208
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3496.9778
+
+
+exit=0
+
+python.exe -B scripts/test-ai-bridge.py
+PASS: loopback bridge local static serving, Host/Origin/header/auth rejection, fixed upstream paths, model shape, filtered response; mocked upstream only.
+
+
+exit=0
+
+node scripts/compare-archive.mjs
+Archive version 2.2-beta cases 46 cases with changes in actual 40 scalar comparisons 147
+Maximum absolute deltas by original field: {
+  RA: 3.552713678800501e-14,
+  RB: 5.684341886080802e-14,
+  M: 2.842170943040401e-14,
+  w: 8.326672684688674e-17,
+  R: 7.105427357601002e-15,
+  C: 4.263256414560601e-14,
+  Mend: 2.842170943040401e-14,
+  Rx: 7.105427357601002e-15,
+  Nleft: 3.552713678800501e-15,
+  Nright: 1.7448878713438587e-15,
+  Rmid: 0,
+  Mmid: 0,
+  Mleft: 0,
+  Mright: 0,
+  Ry: 3.552713678800501e-15,
+  S: 7.105427357601002e-15,
+  jump: 2.842170943040401e-14
+}
+PASS same inputs, theory and limits, both result sets within their original reference bounds.
+
+
+exit=0

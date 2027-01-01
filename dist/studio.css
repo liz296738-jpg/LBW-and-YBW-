@@ -1,0 +1,445 @@
+/* Mechanics workbench · adaptive layout and scope for the original lab controls */
+body[data-layout]{
+ --rail:clamp(198px,15vw,246px);--inspect:clamp(318px,24vw,450px);--hh:60px;
+ --rail-bg:#f9fbfc;--ink:#193844;--teal:#087f77;--soft:#edf7f5;--line:#d4e0e3;--muted:#627985;
+ height:100dvh;overflow:hidden;background:#edf2f5;color:var(--ink);font:14px/1.5 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+ font-variant-numeric:tabular-nums;accent-color:var(--teal)
+}
+
+body[data-layout] :is(header,.side,.intro,footer,.legacy),[hidden]{display:none!important}
+body[data-layout] .shell{display:flex;align-items:stretch;height:calc(100dvh - var(--hh));min-height:0;width:100%;position:relative;overflow:hidden}
+body[data-layout] main{min-width:0;overflow:auto;flex:1;margin:0;padding:0;height:100%;max-width:none;width:auto}
+body[data-layout] :is(#topbar,#generalBeam,#directory,#explain) button{font-family:inherit}
+:is(#topbar,#generalBeam,#directory,#explain) button svg{flex:none}
+body :where(.identity,.switches,.modes,.rig,.actionTools,.editTools,.extra,.walk,#drawingTools,#cursorBar,#scrubber,#plotsSwitch,#exports,#markings,.dirHead,.dirEnd,.partsTitle,.minor,#drawFooter,#pages),
+body :is(#topbar,#directory,.ribbon,#drawingTools,#cursorBar,.minor,#sideNav,#pages) button,button.ic{
+ display:flex;align-items:center;gap:8px
+}
+body :is(#topbar,#directory,.ribbon,#drawingTools,#cursorBar,.minor,#sideNav,#pages) button,button.ic{
+ border:1px solid transparent;padding:6px 10px;color:inherit;background:none;font-weight:550;
+ min-height:32px;justify-content:center;font-size:13px;border-radius:6px;transition:background .14s,color .14s
+}
+body :is(#topbar,#directory,.ribbon,#drawingTools,#cursorBar,.minor,#sideNav,#pages) button.ic,button.ic{width:32px;padding:0;flex:none}
+body :is(#topbar,.ribbon,#drawingTools,#cursorBar,.minor,#sideNav,#pages) button:hover:not(:disabled),button.ic:hover{background:#e7f2f1;color:#076d66}
+#topbar{height:var(--hh);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 18px 0 14px;background:white;gap:12px;border-bottom:1px solid var(--line);position:relative;z-index:10}
+.identity{gap:10px;white-space:nowrap}
+.identity strong{font-size:18px;color:#16323a;font-weight:720;letter-spacing:.04em}
+.identity i{width:1px;height:18px;background:#cddcde;margin:0 3px}
+.emblem{display:grid;place-items:center;background:var(--teal);color:white;width:32px;height:32px;border-radius:8px}
+.emblem svg{width:28px}
+#moduleName{color:#617681;font-size:13px}
+.modes{align-self:stretch;gap:7px}
+body #topbar .modes button{font-size:14px;font-weight:600;position:relative;padding:8px 16px;color:#526b74}
+body #topbar .modes [aria-pressed=true]{background:#e4f3f0;color:#046e66}
+
+.switches{justify-self:end;gap:9px}
+body #topbar #instructions{font-weight:500;color:#536974;gap:5px;padding:5px}
+#explain{max-height:80dvh;overflow:auto;line-height:1.65}
+#explain h3{font-size:16px;color:var(--teal);margin:20px 0 5px}
+#explain h2{margin:0 0 8px;font-size:19px}
+#explain p{margin:5px 0}
+#closeExplain{float:right}
+#directory{flex:none;width:var(--rail);height:100%;position:relative;background:var(--rail-bg);border-right:1px solid var(--line);color:#234350;display:flex;flex-direction:column;z-index:5;font-size:14px;scrollbar-color:#b8cdd2 transparent;scrollbar-width:thin}
+body[data-nav=hide] #directory,#shade{display:none}
+body.overlayNav #directory{position:absolute;inset:0 auto 0 0;width:min(290px,90vw);box-shadow:12px 0 24px #11283521}
+body.overlayNav[data-nav=show] #shade{display:block;background:#27495a30;position:absolute;inset:0;z-index:4}
+body.overlayNav #leftGrip{display:none}
+.dirHead,.partsTitle{min-height:52px;justify-content:space-between;padding:0 14px 0 22px;font-size:12px;color:#546f7c;font-weight:600;letter-spacing:.08em}
+.dirItems{padding:0 10px;overflow:auto;flex:0 1 auto;min-height:125px}
+.dirItems details{margin-bottom:3px}
+.dirItems summary{display:flex;align-items:center;gap:11px;list-style:none;border-radius:6px;padding:10px 9px;white-space:nowrap;cursor:pointer;font-size:14px;font-weight:550}
+.dirItems summary::-webkit-details-marker{display:none}
+.dirItems summary span{flex:1}
+.dirItems summary svg{color:#5b7884}
+.dirItems summary svg:last-child{width:13px}
+.dirItems details[open] summary svg:last-child{transform:rotate(90deg)}
+.dirItems details[open] summary svg{color:#087e73}
+body #directory button[data-go]{border-radius:5px;color:#3e5e6b;justify-content:flex-start;text-align:left;padding:8px 8px 8px 39px;width:100%;white-space:normal;position:relative;font-weight:500}
+body #directory button:hover,#directory summary:hover{background:#e8f1f3;color:#143e49}
+body #directory button[aria-current=page]{background:#ddf2ee;border-color:#c3e7de;color:#006d62;font-weight:650}
+body #directory button[aria-current=page]::before{content:"";width:3px;height:19px;position:absolute;left:0;background:#087e73;border-radius:4px}
+#selection{border-top:1px solid #d8e4e7;margin:18px 12px 0;min-height:0;display:flex;flex-direction:column;flex:1}
+.partsTitle{padding:0 9px;min-height:47px}
+#partCount{font-size:11px;color:#526d78}
+#parts{overflow:auto}
+body #parts button.gb-component{gap:10px;white-space:normal;padding:8px;justify-content:start;margin:0 0 4px;color:#284956;min-height:43px}
+body #parts button.active{background:#e9f6f3;border-color:#c9e5de}
+#parts .gb-component-icon{width:27px;background:none;color:#426777}
+#parts .gb-component-icon.load{color:#bd5621}
+#parts .gb-component-info strong{font-weight:500;font-size:13px}
+#parts .gb-component-info small,#parts .gb-component-info>span{font-size:11px;color:#546f7c;line-height:1.5}
+#parts .gb-select-mark{font-size:9px;color:#087e73}
+.dirEnd{margin-top:auto;border-top:1px solid #d8e3e5;min-height:42px;color:#526e78;font-size:12px;padding:0 16px}
+body #directory #ver{font-size:11px;padding:0;color:#526e78;margin-left:auto}
+body:not([data-module=general]) #selection{display:none}
+#grip,#leftGrip{touch-action:none;cursor:col-resize;z-index:3}
+#leftGrip{position:absolute;right:-3px;top:0;bottom:0;width:6px}
+#grip{width:9px;flex:none;position:relative;background:transparent}
+#grip::after{content:"";position:absolute;left:3px;top:47%;height:34px;width:3px;border-radius:3px;background:#cbd9dc}
+#grip:hover::after,#leftGrip:hover{background:var(--teal)}
+body.sizing{cursor:col-resize;user-select:none}
+body #generalBeam{height:100%;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+body #generalBeam>*{flex:none;min-width:0}
+body #generalBeam #studio{flex:1;min-height:0;display:flex;align-items:stretch;min-width:0;padding:10px 12px 12px}
+#generalBeam .walk,#generalBeam #pages,#generalBeam #lock,#generalBeam #exercise{display:none}
+.ribbon{height:52px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px}
+.rig{min-width:0;gap:12px}
+#exampleHolder{min-width:0;display:flex;align-items:center}
+#exampleHolder select{font:inherit;font-size:13px;font-weight:600;padding:6px 24px 6px 10px;height:33px;border:1px solid #cddcde;color:var(--ink);border-radius:6px;background:white;width:clamp(178px,16vw,290px);max-width:100%;text-overflow:ellipsis}
+.editTools{gap:1px;border-right:1px solid var(--line);padding-right:11px;color:#526972}
+.actionTools{gap:4px}
+body .ribbon #addPart,body .ribbon #sweep{background:var(--teal);color:white;gap:4px}
+body .ribbon #addPart:hover,body .ribbon #sweep:hover{background:#086c66;color:#fff}
+body .ribbon #training{border-color:var(--line);background:white}
+body .ribbon #training[aria-pressed=true]{background:#fff2e4;border-color:#dfb896;color:#924c1d}
+.rig.extra{flex:none;gap:8px}
+#paper,#inspector{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:auto;min-width:0;scrollbar-width:thin;scrollbar-color:#bfd1d5 transparent}
+#paper{flex:1;display:flex;flex-direction:column;position:relative}
+#drawing{flex:none;display:flex;flex-direction:column;background:radial-gradient(circle at 1px 1px,#ccdddd .75px,transparent .9px) 0 0 / 14px 14px,#f9fcfc;position:relative;min-height:248px}
+#stage{width:100%;margin:auto 0}
+#gbSketch{height:248px;display:block;width:100%;outline:none}
+#drawingTools,#drawFooter{position:absolute;left:0;right:0;z-index:1;justify-content:space-between;gap:12px;pointer-events:none;padding:0 16px}
+#drawingTools{top:10px;align-items:flex-start}
+#drawingTools strong{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);background:#f9fcfce8;line-height:26px}
+#drawingTools strong svg{color:var(--teal)}
+#drawingTools .gb-sketch-toolbar{pointer-events:auto;border:0;padding:0;background:#f9fcfcf5;flex-wrap:nowrap}
+#drawingTools .gb-sketch-toolbar select{background:#fff;font-family:inherit;font-size:12px;height:26px;padding:0 4px}
+#drawingTools .gb-sketch-toolbar span{font-size:11px;margin-left:2px}
+#drawFooter{bottom:5px;font-size:12px;color:var(--muted);pointer-events:none}
+#tips{min-width:0}
+#solverState{margin-left:auto;flex-shrink:0;max-width:66%}
+#gbStatus{padding:0;background:#f9fcfcf5;font-size:12px;border-radius:0}
+#gbStatus:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;vertical-align:middle;margin:0 6px 2px 0}
+#gbStatus.gb-error{background:#fff0df;color:#994c17;padding:2px 7px;border-radius:4px}
+#generalBeam:not([data-tool=""]) #gbInstruction{font-weight:600;color:#905019;background:#fff3e6}
+#cursorBar{flex:none;min-height:44px;border-block:1px solid var(--line);background:#f6f9f9;padding:5px 15px;gap:12px}
+#cursorBar b{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+#cursorBar b svg{color:#cf6626}
+#scrubber{flex:1;min-width:0}
+#gbProbePosition{color:#af551f;font:600 13px "Segoe UI",sans-serif;white-space:nowrap}
+#gbProbe{flex:1;min-width:40px;max-width:280px;width:90px;accent-color:#d87839;cursor:pointer;margin:0}
+#plotsSwitch{margin-left:auto;gap:2px;background:#e7eeee;padding:2px;border-radius:6px}
+body #plotsSwitch button,body #exports button{padding:4px 9px;min-height:26px;color:#526974;font-size:12px}
+body #plotsSwitch [aria-pressed=true]{box-shadow:0 1px 3px #11373d1f;background:#fff;color:#086f66}
+#markings label{display:flex;align-items:center;white-space:nowrap;font-size:12px;gap:5px;color:#536c77}
+#markings input,#drawingTools input{margin:0}
+#exports{gap:2px}
+body #exports button{font-size:11px;padding:4px 5px;color:#43626e;border-color:#d5e0e2;background:white}
+#plots{display:grid;grid-template-rows:repeat(2,minmax(137px,1fr));min-height:274px;flex:1}
+#plots .gb-diagram{display:flex;flex-direction:column;padding:0;min-width:0;min-height:0;overflow:hidden;border-bottom:1px solid #e0eaea;--plot:#087f77}
+#plots [data-chart=M],#plots [data-chart=w]{--plot:#3769bc;border-bottom:0}
+#plots .gb-diagram h3{flex:none;font-size:14px;color:var(--plot);margin:0;padding:7px 16px 2px;display:flex;align-items:center;line-height:1.3;gap:12px;min-height:32px}
+#plots h3 span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#plots h3 span i{font:italic 600 19px/1 Georgia,serif;margin-right:1px}
+#plots h3 small,#plots h3 em{font-size:12px;font-style:normal;color:#536f7c;font-weight:400}
+#plots h3 output{font-size:14px;font-weight:650;overflow-wrap:anywhere;margin-left:auto;text-align:right}
+#plots .gb-diagram svg{width:100%;height:0;min-height:102px;flex:1;touch-action:pan-y}
+#generalBeam[data-plots=vm] :is([data-chart=N],[data-chart=w]),#generalBeam[data-plots=nw] :is([data-chart=V],[data-chart=M]){display:none}
+#generalBeam[data-plots=nw] .noDeflect{grid-template-rows:1fr;grid-template-columns:1fr}
+#inspector{flex:none;width:min(var(--inspect),44%);min-width:0;display:flex;flex-direction:column;overflow:hidden}
+#insScroll{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#c4d5d8 transparent}
+#generalBeam[data-inspector=hide] :is(#inspector,#grip){display:none}
+#sideNav{display:flex;flex:none;min-height:45px;border-bottom:1px solid var(--line);background:#fbfcfc;justify-content:space-evenly}
+body #sideNav button{color:#617884;position:relative;flex:1;border-radius:0;font-size:14px}
+body #sideNav button[aria-pressed=true]{color:#06786f}
+#sideNav button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:13%;right:13%;height:3px;background:var(--teal);border-radius:2px 2px 0 0}
+#insScroll>section,#insScroll>#theory{display:none;padding:14px 17px 16px;border-bottom:1px solid #e0e9e9;color:#284853;font-size:13px;overflow-wrap:anywhere}
+#insScroll .minor{display:flex;justify-content:space-between;min-height:25px;margin-bottom:11px;font-size:14px;font-weight:650;color:#173945}
+body .minor button{font-size:12px;color:var(--teal);padding:2px 0;min-height:23px;gap:4px}
+.minor>span{font-weight:400;font-size:11px;color:#536d79}
+#insScroll :is(#gbEditor,#gbPlacement){padding:0;background:transparent;border:none}
+#insScroll .gb-edit-head strong{color:#a75623;font-size:13px;font-weight:600}
+#insScroll .gb-edit-head{display:flex;align-items:center;justify-content:space-between}
+#insScroll .gb-danger,#insScroll #gbClear{font-size:12px;color:#ad4d38;background:transparent;border:0;padding:0 3px}
+#generalBeam .gb-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+#generalBeam .gb-field{display:grid;gap:5px;min-width:0;font-size:12px;color:#536d77}
+#generalBeam .gb-field input,#generalBeam .gb-field select{font-size:14px;color:#173743;font-weight:500;padding:6px 9px;background:#fbfcfd;height:34px;border:1px solid #ccdadd;border-radius:5px;min-width:0;width:100%}
+#generalBeam .gb-field input:hover{border-color:#7fada9}
+#insScroll .gb-hint,#insScroll #keys p{font-size:12px;color:#506b76;margin:0;line-height:1.6}
+#insScroll #modelNote{margin-top:9px;font-size:12px;color:#617b85}
+#insScroll summary{color:#315e65;cursor:pointer;line-height:1.7}
+#insScroll details[open] summary{margin-bottom:6px}
+#insScroll #gbComponents{display:grid;gap:6px}
+#insScroll .gb-component{white-space:normal;text-align:left;justify-content:start}
+#insScroll #gbMetrics{padding:0}
+#insScroll #gbResultNote,#insScroll #gbEquilibrium{font-size:12px;margin-top:10px;padding:8px;border-radius:5px;overflow-wrap:anywhere}
+#gbReactions .gb-reaction{padding:8px 0}
+#gbReactions strong,#gbProbeValues>div{font-size:13px}
+#gbReactions .gb-reaction div:last-child strong,#gbProbeValues strong{color:#076f69}
+#gbProbeValues div{border-bottom:1px solid #e6efef;line-height:2}
+#generalBeam[data-tab=edit] :is(#modelProps,#componentEdit),
+#generalBeam[data-tab=results] :is(#numbers,#maxima,#reactions,#theory),
+#generalBeam[data-tab=keys] #keys,#generalBeam[data-tab=method] :is(#method,#theory),
+body[data-layout] #generalBeam[data-tab=edit] #reactions,#generalBeam.adding #palette,#generalBeam.listOpen #partList{display:block}
+#generalBeam:is(.adding,.listOpen) :is(#componentEdit,#modelProps,#reactions){display:none}
+#generalBeam.adding #paletteBody{display:grid;gap:8px}
+#generalBeam.adding #place:not(:has(.hidden)){padding-bottom:14px}
+#insScroll #gbPalette{display:grid;gap:10px}
+#gbPalette h3{margin:4px 0}
+#studyBody .gb-section-method{padding:0;margin-top:10px}
+#studyBody details{margin:9px 0;border-top:1px solid var(--line);padding-top:9px}
+#studyBody .gb-cut-svg{display:block;margin:10px 0}
+#studyBody summary,#theory summary{font-weight:650}
+#studyBody td,#studyBody th{font-size:12px}
+#studyBody .gb-scroll-table{max-height:260px}
+#studyBody .gb-polynomial{font-size:13px;line-height:1.75}
+#theory{line-height:1.75}
+#generalBeam :is(#studyFields,#practiceFields) .gb-field-grid{grid-template-columns:1.3fr 1fr 1fr;gap:7px}
+#studyFields label span,#practiceFields label span{font-size:11px}
+#keyList{margin:15px 0 0}
+#gbKeyPoints{max-height:58vh}
+#gbKeyPoints td:first-child{white-space:normal;min-width:96px;text-align:left}
+#gbKeyPoints td:last-child{padding-right:12px}
+#gbKeyPoints button{text-decoration:none}
+#generalBeam #gbReplacementNotice{order:0}
+/* Leave the full drawing and its coordinate annotations unobstructed. */
+#drawingTools,#drawFooter{position:static;flex:none}
+#drawingTools{min-height:34px;padding-top:5px;align-items:center}
+#drawFooter{min-height:26px;padding-bottom:5px}
+#gbInstruction{background:#f9fcfcf0}
+#generalBeam[data-tool=""] #tips{position:relative}
+#generalBeam[data-tool=""] #gbInstruction{display:none}
+#generalBeam[data-tool=""] #tips:before{content:'拖动构件调整位置，点击图形移动探针'}
+#generalBeam[data-empty][data-tool=""] #tips:before{content:'点击梁可移动截面探针'}
+#drawingTools .gb-sketch-toolbar select{height:25px}
+#drawing{flex:0 0 auto}
+#studio{container-type:inline-size}
+#paper{container-type:inline-size}
+#inspector{container-type:inline-size}
+#generalBeam[data-learning=practice] :is(#plots,#plotsSwitch,#markings,#exports,.answer,#theory),
+#generalBeam:not([data-learning=practice]) #lock{display:none!important}
+#generalBeam[data-learning=practice] #exercise{display:block;max-width:800px;padding:14px 24px;margin:auto;width:100%;background:white;font-size:13px}
+#exercise h3,#exercise p{margin:0 0 6px}
+#exercise p{color:#506b77}
+#generalBeam[data-learning=practice] #gbPractice:not(.hidden){display:block}
+#exercise #gbPractice .gb-field-grid{margin:9px 0}
+#exercise #gbCheckAnswer{background:var(--teal);border-color:var(--teal);color:white}
+#exercise #gbAnswerStatus{display:inline-block;margin-left:10px}
+#exercise #gbRevealAnswer{float:right}
+#generalBeam[data-learning=practice]:not([data-tab=edit]) #lock{display:block;padding:24px}
+#lock h3{margin:8px 0}
+#generalBeam[data-learning=practice] #gbProbe{max-width:450px}
+
+body[data-scene=teach] #generalBeam :is(.editTools,.actionTools,#toggleSide,#tips,#exports,#markings,#training){display:none}
+body[data-scene=teach] #generalBeam .walk{display:flex;margin-left:auto}
+body[data-scene=teach] #generalBeam .rig.extra{display:none}
+body[data-scene=teach] #generalBeam #studio{padding:0 12px 10px}
+body[data-scene=teach] #generalBeam .ribbon{background:#fff;margin-bottom:7px}
+body[data-scene=teach] #drawingTools strong,body[data-scene=teach] #cursorBar b,body[data-scene=teach] #gbProbePosition{font-size:16px}
+body[data-scene=teach] #plots :is(h3,output){font-size:18px}
+body[data-scene=teach] #plots h3 i{font-size:22px}
+body[data-scene=teach] #plots h3 :is(small,em){font-size:14px}
+body[data-scene=teach] #gbProbe{max-width:620px}
+body[data-scene=teach] #gbSketch .gb-sketch-part{cursor:crosshair}
+body[data-scene=teach] #drawing{min-height:0}
+@media(min-height:910px) and (min-width:1000px){
+ #drawing{min-height:36vh}
+
+ body #generalBeam #studio{padding:16px}
+ #generalBeam #cursorBar{min-height:52px;padding:7px 23px}
+ #generalBeam #plots h3,#generalBeam #drawFooter,#generalBeam #drawingTools{padding-inline:24px}
+ #plots h3{padding-top:14px}
+ #plots .gb-diagram h3,#plots h3 output{font-size:16px}
+ #drawingTools{padding-top:11px}
+ #drawFooter{padding-bottom:10px}
+ #insScroll>section,#insScroll>#theory{padding:18px 21px}
+ #insScroll .gb-field{font-size:13px}
+ #insScroll .gb-field input{height:37px;font-size:15px}
+ #gbReactions .gb-reaction{padding:11px 0}
+ #gbReactions strong,#gbProbeValues>div{font-size:14px}
+ #insScroll .minor{font-size:15px}
+ #insScroll .gb-field-grid{gap:14px}
+ #cursorBar :is(b,button,label),#gbProbePosition,#drawFooter,#gbStatus{font-size:14px}
+ .dirHead{min-height:62px}
+ .dirItems summary{padding-block:13px}
+ #gbProbe{max-width:460px}
+ #drawingTools strong{font-size:16px}
+}
+@container (max-width:725px){
+ #plots h3 em,#markings,#drawFooter #tips:before,#drawingTools #gbScaleText{display:none}
+ #cursorBar{gap:8px;padding-inline:12px}
+ #drawFooter,#drawingTools{padding-inline:12px}
+ #gbProbe{width:60px}
+ #solverState{max-width:100%}
+ #cursorBar b span{display:none}
+}
+@container (max-width:555px){
+ #cursorBar #exports{display:none}
+ #cursorBar #plotsSwitch button{font-size:12px;padding:4px 6px}
+ #cursorBar b span,#drawFooter #tips:before,#markings{display:none}
+ #plots h3 em{display:none}
+ #cursorBar,#drawingTools,#drawFooter{padding-inline:10px}
+ #cursorBar{gap:6px}
+ #gbProbe{width:42px}
+ #drawingTools strong{font-size:13px;gap:5px}
+ #plots .gb-diagram h3{padding-inline:10px;font-size:13px;min-height:32px;gap:4px}
+ #plots h3 output{font-size:13px}
+ #plots h3 small{font-size:11px}
+ #drawingTools .gb-sketch-toolbar{gap:5px}
+ #generalBeam:not([data-tool=""]) #drawFooter{display:block}
+ #generalBeam:not([data-tool=""]) #solverState:not(:has(.gb-error)){display:none}
+}
+
+@media(max-width:1199px){
+ body #topbar .modes button{font-size:13px;padding-inline:12px}
+ #topbar .identity{gap:7px}
+ #topbar .identity i,#moduleName{display:none}
+ #topbar{padding-inline:10px}
+ #topbar .switches{gap:6px}
+ #topbar .modes{gap:2px}
+ #generalBeam #sideNav button{padding-inline:6px}
+}
+@media(min-width:760px) and (max-width:965px){
+ body #topbar #instructions{font-size:0;gap:0;padding:5px}
+ #topbar .identity strong{font-size:15px}
+ body #topbar .modes button{font-size:13px;gap:6px;padding-inline:9px}
+ body #generalBeam #studio{padding-inline:7px}
+ body #generalBeam #inspector{width:clamp(290px,var(--inspect),38vw)}
+
+}
+@media(max-width:759px){
+ body[data-layout]{--hh:96px}
+ body #topbar{height:var(--hh);padding:0 10px;grid-template-columns:1fr auto;grid-template-rows:50px 46px;gap:0}
+ #topbar .identity{gap:6px}
+ #topbar .identity strong{font-size:16px}
+ #topbar .emblem{width:26px;height:26px;border-radius:7px}
+ .emblem svg{width:24px}
+ #topbar .switches{gap:4px}
+ #topbar .modes{grid-row:2;grid-column:1/-1;justify-content:space-evenly;align-items:center;padding-bottom:6px}
+ body #topbar .modes button{flex:1;font-size:13px;gap:6px;min-height:37px;padding:6px 4px}
+ body #topbar #instructions{padding:0 4px;margin:0;min-width:auto;gap:0;font-size:0}
+ body #topbar button#toggleMenu{width:27px}
+ body #topbar #full{width:28px}
+ body #generalBeam .ribbon{height:50px;padding:0 9px;gap:6px;background:white;margin:0}
+ #generalBeam .rig{gap:3px;min-width:0}
+ body #generalBeam .ribbon button{gap:2px;min-height:34px;min-width:30px;padding:4px;font-size:12px}
+ body #generalBeam .ribbon button.ic{width:30px}
+ #exampleHolder{flex:1}
+ #exampleHolder select{min-width:0;font-size:12px;width:160px;padding:5px 1px 5px 4px}
+ .editTools{padding:0;border:0;gap:0}
+ #ioBtn span,#toggleSide,.rig.extra #toggleSide,#generalBeam #grip,.ribbon #training svg,#sideNav,#addPart svg{display:none}
+ .actionTools{gap:2px}
+ body #generalBeam #studio,body[data-scene=teach] #generalBeam #studio{padding:7px 7px 5px}
+ body #generalBeam #pages{background:white;padding:3px 5px max(3px,env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:3px}
+ body #generalBeam #pages button{flex:1;flex-direction:column;gap:2px;padding:5px 3px;font-size:12px;min-height:47px;color:#5b737c}
+ body #generalBeam #pages button[aria-pressed=true]{color:#06766c;background:#e9f5f2}
+ #generalBeam[data-page=model] #inspector,#generalBeam:not([data-page=model]) #paper{display:none}
+ body #generalBeam #inspector{flex:1;width:100%}
+ #generalBeam[data-layout] #sideNav{display:none}
+ body[data-scene=teach] #generalBeam #pages{display:none}
+ body[data-scene=teach] #generalBeam #paper{display:flex}
+ #generalBeam[data-learning=practice] #exercise{padding:15px}
+ #exercise #gbRevealAnswer{float:none}
+ #exercise button{font-size:13px}
+ #exercise #gbAnswerStatus{margin-left:3px}
+ body #generalBeam #plots .gb-diagram h3,body[data-scene=teach] #plots .gb-diagram h3 output{font-size:14px;gap:6px}
+ body #generalBeam #cursorBar{gap:6px;flex-wrap:wrap}
+ body #generalBeam #gbProbePosition{font-size:12px}
+ body #generalBeam #plotsSwitch button{padding:4px 6px}
+ #generalBeam #cursorBar #scrubber{min-width:90px}
+ #generalBeam #cursorBar b span{display:none}
+ #generalBeam #drawFooter{font-size:11px;min-height:23px}
+ #generalBeam #drawFooter #gbStatus{font-size:11px}
+ body[data-scene=teach] .walk{gap:2px;flex:none}
+ body[data-scene=teach] .ribbon #sweep svg{display:none}
+ #generalBeam .gb-field input,#generalBeam .gb-field select{height:38px;font-size:16px}
+ #generalBeam .gb-component{white-space:normal}
+ #insScroll{padding-bottom:20px}
+ #directory .dirItems summary{min-height:44px}
+ #full svg{width:17px}
+}
+@media(max-width:370px){
+ #topbar .modes button svg,#topbar .emblem,#topbar #full,#cursorBar b svg{display:none}
+ #cursorBar b{width:0}
+ body #generalBeam .ribbon button{min-width:25px;padding-inline:2px}
+ body #generalBeam .ribbon button.ic{width:25px}
+ body #generalBeam #cursorBar{padding-inline:7px;gap:4px}
+ #generalBeam #cursorBar #scrubber{min-width:72px;gap:4px}
+ body #generalBeam #plotsSwitch button{font-size:11px;padding-inline:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-height:910px) and (min-width:1000px){#gbSketch{height:clamp(248px,29vh,430px)}}
+
+#topbar .modes button[aria-pressed=true]:hover:not(:disabled){color:#03665c;background:#e4f3f0}
+
+#generalBeam :is(#studyFields,#practiceFields,#gbPractice) .gb-field-grid .gb-field{grid-column:auto}
+#generalBeam #gbPractice .gb-field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body #generalBeam #exercise p,#exercise #gbPractice p{line-height:1.6}
+#studyBody .gb-cut-svg{cursor:zoom-in;max-height:218px}
+#studyBody .gb-cut-svg:focus-visible{outline:2px solid #087f77}
+#explain:has(.gb-cut-svg){max-width:min(90vw,920px)}
+#insScroll #lock{line-height:1.7}
+@media(max-height:850px) and (min-width:760px){
+ body[data-layout] #insScroll>section{padding:10px 15px}
+ body[data-layout] #insScroll .minor{margin-bottom:6px}
+ #insScroll .gb-edit-head{min-height:21px}
+ #insScroll #gbEditor{gap:6px}
+ #insScroll #gbReactions .gb-reaction{padding:5px 0}
+ #insScroll #gbReactions .gb-reaction div{gap:0}
+ #insScroll #gbReactions strong{font-size:13px}
+ #insScroll #gbReactions span{font-size:12px}
+ body[data-layout] #modelNote{margin-top:5px}
+ body[data-layout] #insScroll .gb-field-grid{row-gap:7px}
+
+}
+
+@media(max-width:759px){
+
+ body #generalBeam #plots:not(.noDeflect),body #generalBeam[data-plots=vm] #plots{grid-template-rows:repeat(2,minmax(136px,1fr));min-height:272px}
+ #generalBeam #drawFooter{min-height:20px;padding-bottom:1px}
+ body #generalBeam #cursorBar{min-height:40px;padding-block:3px}
+ #generalBeam #drawingTools{min-height:32px;padding-top:4px}
+ body #generalBeam #cursorBar #markings{display:none}
+ #generalBeam .ribbon button{font-size:12px}
+ #exercise #gbAnswerStatus{display:block}
+}
+
+#narrowPlots{display:none;padding:14px 18px;font-size:13px}
+#narrowPlots label{margin-right:15px}
+#narrowPlots button{padding:5px 10px;font-size:12px}
+@media(max-width:1199px){#generalBeam[data-tab=results] #narrowPlots{display:block}}
+@container (max-width:365px){#generalBeam[data-tab=results] #narrowPlots{display:block}}
+/* Surface hierarchy and text contrast. */
+#directory .dirItems details[open]>summary{color:#076f66}
+#directory .dirItems button[aria-current=page]:hover{background:#d3ede7}
+#directory .dirHead{border-bottom:1px solid #e1eaed;margin-bottom:8px}
+#selection .gb-component-info>span{font-size:12px}
+#directory #partCount{min-width:22px;text-align:center;background:#e8eff2;border-radius:5px;font-size:12px}
+#directory #parts button.active{color:#00695f}
+#directory .dirEnd{background:#f3f7f9}
+#generalBeam #drawingTools .gb-sketch-toolbar,#generalBeam #modelNote,#generalBeam .gb-hint{color:#526d78}
+#generalBeam .gb-reaction span,#generalBeam .gb-metric span,#generalBeam .gb-metric small,#generalBeam .gb-key-event{color:#516b77}
+#generalBeam .gb-polynomial,#generalBeam .gb-cut-values{color:#153f48;background:#eff7f5}
+#generalBeam #inspector #sideNav{background:#f6f9fb}
+
+#generalBeam #gbProbe{appearance:none;background:transparent;border:0;height:21px;outline-offset:3px}
+#gbProbe::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,#dc7432 0 var(--progress,50%),#d2e0e4 var(--progress,50%) 100%);border-radius:5px}
+#gbProbe::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;margin-top:-5px;background:#cc601f;border:2px solid white;box-shadow:0 0 0 1px #c35c1f}
+#gbProbe::-moz-range-track{background:#d2e0e4;height:5px;border-radius:4px}
+#gbProbe::-moz-range-progress{background:#d66e2b;height:5px}
+#gbProbe::-moz-range-thumb{border:2px solid white;background:#cc601f;border-radius:50%}
+#generalBeam #insScroll .minor #closeParts{margin-left:auto;margin-right:10px}
+#generalBeam .gb-field>span,#generalBeam #sideNav button:not([aria-pressed=true]),#generalBeam .gb-key-event{color:#4b6673}
+#generalBeam .gb-field>span{font-size:12px}
+#generalBeam #gbScaleText,#generalBeam #gbStatus:not(.gb-error){color:#086e65}
+#generalBeam #gbProbePosition{color:#984316}
+#generalBeam .gb-equilibrium{color:#07675f;background:#eef8f6}
+#generalBeam .gb-result-note{color:#425e6c;background:#f1f6f8}
+#generalBeam #gbResultNote:empty{display:none}
+body[data-layout] .workspace .view-instruction,body[data-layout] .workspace .chart-legend,body[data-layout] .workspace .hint{color:#4b6673}
+
+#topbar #toggleMenu{width:auto;padding-inline:7px;gap:5px;color:#3b5c68;border:1px solid #d5e1e3;font-size:13px}
+#topbar #toggleMenu[aria-expanded=false]{color:#076e65;border-color:#bbded8;background:#ecf8f5}
+#topbar #instructions{color:#43616e;gap:6px}
+body[data-nav=hide]:not(.overlayNav) main{width:100%}
+#directory #ver{font-weight:550}
+#grip,#leftGrip{outline-offset:-2px}
+#grip:focus-visible,#leftGrip:focus-visible,summary:focus-visible{outline:2px solid #087e73}
+#directory .dirItems{overscroll-behavior:contain}
+@media(max-width:1199px){#topbar #instructions span{display:none}}
+@media(max-width:890px){#topbar #toggleMenu span{display:none}#topbar #toggleMenu{width:31px;padding:0}}
+@media(max-width:380px){#topbar .switches{gap:1px}#topbar #instructions{padding:3px}}
+#editAlert{display:none}
+@media(max-width:759px){
+ #generalBeam:not([data-page=model]) #editAlert:not(:empty){display:block;max-height:20dvh;overflow:auto;padding:8px 12px;font-size:13px;background:#fff2e4;color:#934211}
+}

@@ -1,0 +1,195 @@
+<!doctype html><meta charset=utf-8><title>题图与参考草稿</title><style>body{font:16px/1.6 system-ui;max-width:1100px;margin:auto;color:#173844}section{display:flex;gap:1em;border-top:1px solid #cdd;margin:16px 0}img{width:60%;object-fit:contain}pre{white-space:pre-wrap}@media(max-width:800px){section{display:block}img{width:100%}}</style><h1>题图与参考草稿</h1><p>32 张自编题图供离线盲测。另附 7 道教材题的人工核对参考，原书截图仅留本机。请核对题图及参考值，再独立复核模型。</p><section><img src="B01.png" alt="B01"><div><h3>B01　跨中集中力</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=6 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=6 ANGLE=90
+FORCE X=3 FX=0 FY=-12</pre></div></section><section><img src="B02.png" alt="B02"><div><h3>B02　偏心向上力</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=5 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=5 ANGLE=90
+FORCE X=1 FX=0 FY=7</pre></div></section><section><img src="B03.png" alt="B03"><div><h3>B03　三处集中力</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=8 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=8 ANGLE=90
+FORCE X=2 FX=0 FY=-8
+FORCE X=4 FX=0 FY=-16
+FORCE X=6 FX=0 FY=-8</pre></div></section><section><img src="B04.png" alt="B04"><div><h3>B04　左端固定</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=4 E=? A=? I=?
+SUPPORT FIXED X=0
+FORCE X=4 FX=0 FY=-14</pre></div></section><section><img src="B05.png" alt="B05"><div><h3>B05　右端固定</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=3 E=? A=? I=?
+SUPPORT FIXED X=3
+FORCE X=0 FX=0 FY=9</pre></div></section><section><img src="B06.png" alt="B06"><div><h3>B06　右外伸</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=7 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=5 ANGLE=90
+FORCE X=7 FX=0 FY=-8</pre></div></section><section><img src="B07.png" alt="B07"><div><h3>B07　左外伸</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=8 E=? A=? I=?
+SUPPORT PIN X=2
+SUPPORT ROLLER X=8 ANGLE=90
+FORCE X=0 FX=0 FY=-11</pre></div></section><section><img src="B08.png" alt="B08"><div><h3>B08　双外伸</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=8 E=? A=? I=?
+SUPPORT PIN X=2
+SUPPORT ROLLER X=6 ANGLE=90
+FORCE X=0 FX=0 FY=-5
+FORCE X=8 FX=0 FY=-7</pre></div></section><section><img src="B09.png" alt="B09"><div><h3>B09　两跨连续梁</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=8 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=4 ANGLE=90
+SUPPORT ROLLER X=8 ANGLE=90
+UDL X=0 END=8 Q=5</pre></div></section><section><img src="B10.png" alt="B10"><div><h3>B10　三跨连续梁</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=9 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=3 ANGLE=90
+SUPPORT ROLLER X=6 ANGLE=90
+SUPPORT ROLLER X=9 ANGLE=90
+FORCE X=4.5 FX=0 FY=-12</pre></div></section><section><img src="B11.png" alt="B11"><div><h3>B11　带内铰悬臂与简支段</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=6 E=? A=? I=?
+SUPPORT FIXED X=0
+HINGE X=2
+SUPPORT ROLLER X=6 ANGLE=90
+FORCE X=4 FX=0 FY=-10</pre></div></section><section><img src="B12.png" alt="B12"><div><h3>B12　内铰静定多跨梁</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=9 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=3 ANGLE=90
+HINGE X=5
+SUPPORT ROLLER X=9 ANGLE=90
+FORCE X=7 FX=0 FY=-12</pre></div></section><section><img src="B13.png" alt="B13"><div><h3>B13　右下斜向力</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=6 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=6 ANGLE=90
+FORCE X=2 FX=6 FY=-8</pre></div></section><section><img src="B14.png" alt="B14"><div><h3>B14　左上斜向力</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=5 E=? A=? I=?
+SUPPORT FIXED X=0
+FORCE X=5 FX=-3 FY=4</pre></div></section><section><img src="B15.png" alt="B15"><div><h3>B15　水平向右</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=4 E=? A=? I=?
+SUPPORT FIXED X=0
+FORCE X=4 FX=9 FY=0</pre></div></section><section><img src="B16.png" alt="B16"><div><h3>B16　跨中顺时针力偶</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=6 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=6 ANGLE=90
+MOMENT X=3 M=-12</pre></div></section><section><img src="B17.png" alt="B17"><div><h3>B17　自由端逆时针力偶</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=4 E=? A=? I=?
+SUPPORT FIXED X=0
+MOMENT X=4 M=14</pre></div></section><section><img src="B18.png" alt="B18"><div><h3>B18　相反力偶</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=6 E=? A=? I=?
+SUPPORT FIXED X=0
+MOMENT X=2 M=-5
+MOMENT X=6 M=5</pre></div></section><section><img src="B19.png" alt="B19"><div><h3>B19　全跨均布</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=6 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=6 ANGLE=90
+UDL X=0 END=6 Q=4</pre></div></section><section><img src="B20.png" alt="B20"><div><h3>B20　局部向上均布</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=6 E=? A=? I=?
+SUPPORT FIXED X=0
+UDL X=2 END=5 Q=-6</pre></div></section><section><img src="B21.png" alt="B21"><div><h3>B21　端部均布</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=8 E=? A=? I=?
+SUPPORT PIN X=1
+SUPPORT ROLLER X=7 ANGLE=90
+UDL X=0 END=1 Q=8
+UDL X=7 END=8 Q=8</pre></div></section><section><img src="B22.png" alt="B22"><div><h3>B22　递增三角形</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=5 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=5 ANGLE=90
+LINEAR X=0 END=5 Q0=0 Q1=8</pre></div></section><section><img src="B23.png" alt="B23"><div><h3>B23　递减三角形</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=6 E=? A=? I=?
+SUPPORT FIXED X=6
+LINEAR X=1 END=5 Q0=7 Q1=0</pre></div></section><section><img src="B24.png" alt="B24"><div><h3>B24　梯形载荷</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=6 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=6 ANGLE=90
+LINEAR X=0 END=6 Q0=3 Q1=7</pre></div></section><section><img src="B25.png" alt="B25"><div><h3>B25　向上梯形</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=8 E=? A=? I=?
+SUPPORT FIXED X=0
+LINEAR X=2 END=8 Q0=-4 Q1=-7</pre></div></section><section><img src="B26.png" alt="B26"><div><h3>B26　变号分布</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=6 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=6 ANGLE=90
+LINEAR X=0 END=6 Q0=6 Q1=-6</pre></div></section><section><img src="B27.png" alt="B27"><div><h3>B27　重叠均布</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=8 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=8 ANGLE=90
+UDL X=0 END=5 Q=4
+UDL X=3 END=8 Q=3</pre></div></section><section><img src="B28.png" alt="B28"><div><h3>B28　未知竖向力</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=5 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=5 ANGLE=90
+FORCE X=2 FX=0 FY=?</pre></div></section><section><img src="B29.png" alt="B29"><div><h3>B29　强度待定</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=4 E=? A=? I=?
+SUPPORT FIXED X=0
+UDL X=1 END=4 Q=?</pre></div></section><section><img src="B30.png" alt="B30"><div><h3>B30　力偶方向待定</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=6 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=6 ANGLE=90
+MOMENT X=3 M=?</pre></div></section><section><img src="B31.png" alt="B31"><div><h3>B31　三角桁架</h3><pre>UNKNOWN 超出范围 TRUSS</pre></div></section><section><img src="B32.png" alt="B32"><div><h3>B32　门式刚架</h3><pre>UNKNOWN 超出范围 FRAME</pre></div></section><section><div><h3>Q64g　6-4(g)</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=4 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=4 ANGLE=90
+FORCE X=1 FX=0 FY=-10
+FORCE X=2 FX=0 FY=-20
+FORCE X=3 FX=0 FY=-10</pre></div></section><section><div><h3>Q62i　6-2(i)</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=4 E=? A=? I=?
+SUPPORT PIN X=1
+SUPPORT ROLLER X=3 ANGLE=90
+UDL X=0 END=1 Q=10
+FORCE X=2 FX=0 FY=-20
+UDL X=3 END=4 Q=10</pre></div></section><section><div><h3>Q65a　6-5(a)</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=3 E=? A=? I=?
+SUPPORT FIXED X=3
+FORCE X=0 FX=0 FY=6
+UDL X=1 END=3 Q=9</pre></div></section><section><div><h3>Q64c　6-4(c)</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=3 E=? A=? I=?
+SUPPORT FIXED X=0
+MOMENT X=1 M=-10
+MOMENT X=3 M=10</pre></div></section><section><div><h3>Q64j　6-4(j)</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=3 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=3 ANGLE=90
+MOMENT X=0 M=-6
+MOMENT X=3 M=-15
+UDL X=0 END=3 Q=4</pre></div></section><section><div><h3>Q65d　6-5(d)</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=5 E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=4 ANGLE=90
+MOMENT X=0 M=-20
+FORCE X=5 FX=0 FY=-20</pre></div></section><section><div><h3>Q64f　6-4(f) · L=5a，均布 q 从 a 到 4a</h3><pre>MDL 1.0
+UNITS m kN GPa cm2 cm4
+BEAM L=? E=? A=? I=?
+SUPPORT PIN X=0
+SUPPORT ROLLER X=? ANGLE=90
+UDL X=? END=? Q=?</pre></div></section>

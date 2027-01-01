@@ -1,0 +1,18 @@
+before Chromium 149.0.7827.55 WebGL 力学研习室 · 虚拟实验室 V2.3.1 β 教学模型 / 本地计算
+Graphics path ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+physics comparison {
+  Ty: 46034.22786426444,
+  Tnext: 46033.32880428482,
+  TyNegative: 46034.22786426444,
+  firstUniform: 235,
+  atYield: 235.00000000000003
+}
+yield 0.114 变形 ×100（必要时限幅） 弹性阶段 轴向力 F 26.56 kN 名义正应力 σ 234.84 MPa 工程应变 ε 0.114 % 标距变化 ΔL 0.068 mm
+yield 0.115 塑性形态 1× 屈服阶段 轴向力 F 26.578 kN 名义正应力 σ 235 MPa 工程应变 ε 0.115 % 标距变化 ΔL 0.069 mm
+compression 𝜎 = − 𝐹 𝐴 0 𝜀 = − 𝛥 𝐿 𝐿 0 𝜀 横 = − 𝜈 𝜀 轴向力 F -20.968 kN 名义正应力 σ -185.4 MPa 工程应变 ε -0.09 % 标距变化 ΔL -0.022 mm 初始面积 A0 = 113.097 mm²。线弹性段横向应变 ε横 = −νε。
+small beam 最大 |V| 0.001 kN x = 0 m 最大 |M| 0.003 kN·m x = 3 m 最大 |w| 5.46e-4 mm x = 3 m 抗弯刚度 EI 16,480 kN·m²
+V=0 N：未填写 · V：正确 · M：未填写
+V=-0.001 N：未填写 · V：正确 · M：未填写
+V=0.001 N：未填写 · V：正确 · M：未填写
+U01 cleared
+PASS browser checks before

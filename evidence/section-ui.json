@@ -1,0 +1,40 @@
+{
+  "browser": "149.0.7827.55",
+  "checks": [
+    "12 standard sections",
+    "separate size ranges",
+    "section JSON export",
+    "hole outside rejected",
+    "SVG drag",
+    "section JSON import",
+    "non-round torsion rejected",
+    "eccentric mode",
+    "observation in hole rejected",
+    "Mohr exact tangential transfer",
+    "3D bending",
+    "3D buckling",
+    "beam context and units",
+    "beam association invalidated",
+    "combined seed",
+    "layout 1366x768",
+    "layout 1920x1080",
+    "layout 2560x1440",
+    "layout 1024x768",
+    "layout 390x844",
+    "layout 320x680"
+  ],
+  "screens": [
+    "angle",
+    "angle-stress",
+    "custom",
+    "eccentric",
+    "resultant",
+    "tube",
+    "stress-1920",
+    "stress-2560",
+    "geometry-1024",
+    "geometry-390",
+    "stress-390"
+  ],
+  "errors": []
+}

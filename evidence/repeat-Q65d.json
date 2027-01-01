@@ -1,0 +1,9 @@
+{
+  "id": "Q65d",
+  "usage": 1657,
+  "text": "MDL 1.0\nUNITS m kN GPa cm2 cm4\nBEAM L=5 E=? A=? I=?\nSUPPORT PIN X=0\nSUPPORT LINK X=4 ANGLE=90\nMOMENT X=0 M=-20\nFORCE X=5 FX=0 FY=-20\nUNKNOWN 力偶大小或旋向不确定：A处水平成对箭头方向无法从图中完全辨识，标注为20 kN·m，暂按上右下左记为顺时针M=-20\n# CHECK SUPPORT=2 HINGE=0 FORCE=1 MOMENT=1 UDL=0 LINEAR=0",
+  "mode": "blocked",
+  "warnings": [
+    "第 8 行 UNKNOWN：力偶大小或旋向不确定:A处水平成对箭头方向无法从图中完全辨识,标注为20 kN·m,暂按上右下左记为顺时针M=-20"
+  ]
+}

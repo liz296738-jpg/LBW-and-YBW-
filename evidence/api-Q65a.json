@@ -1,0 +1,7 @@
+{
+  "id": "Q65a",
+  "usage": 1456,
+  "text": "MDL 1.0\nUNITS m kN GPa cm2 cm4\nBEAM L=3 E=? A=? I=?\nSUPPORT FIXED X=3\nFORCE X=0 FX=0 FY=6\nUDL X=1 END=3 Q=9\n# CHECK SUPPORT=1 HINGE=0 FORCE=1 MOMENT=0 UDL=1 LINEAR=0",
+  "mode": "statics",
+  "warnings": []
+}

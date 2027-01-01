@@ -1,0 +1,79 @@
+2027-01-01T18:22:55.4051064+08:00
+Microsoft Windows NT 10.0.26300.0
+v24.24.0 win32 x64
+node --test --test-reporter=spec tests-science.mjs tests-visual.mjs tests-crosscheck.mjs tests-precision.mjs
+✔ C1 simply supported, oblique force and clockwise couple at one point (16.4537ms)
+ℹ max |mixed-direct| (kN or kN·m) 2.6645e-15, (m or rad) 8.6736e-19
+✔ C2 cantilever, triangle load and zero-slope tip under a couple (3.6147ms)
+ℹ max |mixed-direct| (kN or kN·m) 1.7097e-14, (m or rad) 6.0715e-18
+✔ C3 two continuous equal spans, uniform load on first span only (5.1604ms)
+ℹ max |mixed-direct| (kN or kN·m) 1.4211e-14, (m or rad) 1.7347e-18
+✔ C4 unequal spans, hinged connection and loaded suspended span (1.9705ms)
+ℹ max |mixed-direct| (kN or kN·m) 4.0856e-14, (m or rad) 1.1276e-17
+✔ C5 fixed ends, axial force and couple at center (2.1175ms)
+ℹ max |mixed-direct| (kN or kN·m) 8.8818e-16, (m or rad) 3.2526e-19
+✔ B04 conditioning diagnostic, small downward step beside 20 kN (8.602ms)
+ℹ x=3.8 m, jump V (kN), theory=-1e-5, mixed=-0.000009999999999621423, statics=-0.000009999999999621423, direct=-0.000009999992023779214
+ℹ x=3.502 m, jump V (kN), theory=-1e-5, mixed=-0.00001000000000139778, statics=-0.000009999999999621423, direct=-0.00003054770785126948
+✔ solveGeneralBeam · midspan P, RA=RB=P/2, M=PL/4, V jumps by -P (30.8658ms)
+✔ solveGeneralBeam · simultaneous events, N+−N−=−Fx, V+−V−=−P, M+−M−=−C (3.9538ms)
+✔ solveGeneralBeam · linearly increasing tiny q: V=0 at L/√3, M=q1 L²/(9√3) (5.2291ms)
+✔ solveGeneralBeam · V touches zero without a sign change, M has no extremum (1.5204ms)
+✔ solveGeneralBeam · point load at internal hinge, no jump of M (1.4879ms)
+✔ solveGeneralBeam · close opposing actions, balanced point loads and true residuals (3.6322ms)
+✔ solveGeneralBeam · tiny jump on large ordinates has explicit sign and survives CSV (3.1974ms)
+✔ solveGeneralBeam · lost resultant is detected, never silently accepted (1.383ms)
+✔ solveBeamStatics · midspan P, RA=RB=P/2, M=PL/4, V jumps by -P (7.4707ms)
+✔ solveBeamStatics · simultaneous events, N+−N−=−Fx, V+−V−=−P, M+−M−=−C (1.6212ms)
+✔ solveBeamStatics · linearly increasing tiny q: V=0 at L/√3, M=q1 L²/(9√3) (1.2065ms)
+✔ solveBeamStatics · V touches zero without a sign change, M has no extremum (0.9041ms)
+✔ solveBeamStatics · point load at internal hinge, no jump of M (1.2405ms)
+✔ solveBeamStatics · close opposing actions, balanced point loads and true residuals (2.2985ms)
+✔ solveBeamStatics · tiny jump on large ordinates has explicit sign and survives CSV (1.8856ms)
+✔ solveBeamStatics · lost resultant is detected, never silently accepted (1.0906ms)
+✔ Continuous spans L=4, q=5, Rmid=5qL/4, Mmid=−qL²/8 (3.3457ms)
+✔ Distributed boundaries and an interior probe stay continuous (2.3184ms)
+✔ Beam end: one interior limit, positive applied end couple, no fictitious zero side (1.173ms)
+✔ Three-significant-digit rounding, signed values, scientific notation and missing inputs (0.7279ms)
+✔ All built-in examples: no spurious warning, no mutation of calculation records (23.8162ms)
+✔ Scale regression on built-in examples, all nonzero loads reduced together (34.2866ms)
+Ty, T(gy*(1+1e-9)), reference N.mm 46034.22786426445 46034.227910298694 46034.22791029868
+✔ Equal geometry and strain magnitude: signed load, elongation, Poisson effect, plot (5.52ms)
+✔ Compression failure retains the signed limiting stress on the same abscissa (1.4712ms)
+✔ Tensile material knots survive a single uniform interval and a one-step load (2.8474ms)
+✔ Only user-provided knots on custom curves, no fictitious yield or necking (2.4639ms)
+✔ Solid shaft signed elastic solution and two cross-section shear planes (1.1524ms)
+✔ Torque at first yield and partial yield agrees with closed elastic-core integral (1.9335ms)
+✔ Signed torque symmetry on hardening and at failure; side-by-side with custom shear law (1.032ms)
+✔ Double shear halves mean stress for a prescribed shear force (0.3355ms)
+✔ Cantilever moment, reaction couple, edge stresses and deflection use one sign convention (1.909ms)
+✔ Buckling load magnitude versus signed force and axial strain (0.473ms)
+✔ Mohr: pure shear, repeated principal directions and real small components (0.461ms)
+✔ Combined end actions: signed moments and opposite local torsion directions (1.1637ms)
+✔ Symmetric channel has zero product of inertia with noninteger flange dimensions (0.3379ms)
+✔ Do not hide very small numbers or print a negative zero (0.5577ms)
+PASS 1 轴向弹性泊松方向、标距伸缩与 N 箭头
+PASS 2 tension 屈服左右极限与全程单调性
+PASS 3 compression 屈服左右极限与全程单调性
+PASS 4 torsion 屈服左右极限与全程单调性
+PASS 5 shear 屈服左右极限与全程单调性
+PASS 6 颈缩起点、压缩鼓形、脆断前后不清零、标签与倍率
+PASS 7 扭矩右手定则、端部反力矩、扭角和反向应力色标
+PASS 8 灰铁螺旋断面主迹线、主拉方向正交与钢横截面剪断
+PASS 9 灰铁正负扭断后，默认立体与正视投影的两个断口可分辨
+PASS 10 极端尺寸断面无轴向反折，裂面边界与外表面共顶点
+PASS 11 1 个实际剪切面、板孔接触、力平衡及断片
+PASS 12 2 个实际剪切面、板孔接触、力平衡及断片
+PASS 13 加载接近上限与断裂时，默认立体和正投影视野容纳试件及载荷
+PASS 14 软件回退使用同一网格，透视板后绘制且与场景加入顺序无关
+三维几何与显示专项通过 14 项
+✔ tests-visual.mjs (4322.5417ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4405.1801
+exit=0
