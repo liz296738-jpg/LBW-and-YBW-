@@ -1,10 +1,21 @@
 import {visionPanelHTML,mountVisionPanel} from './deepseek-vision-ui.mjs';
 import {normalizeBeamModel,encodeMDL,encodeBeamJSON,decodeBeamDraft,confirmBeamDraft,encodeDraftMDL,encodeDraftJSON,AI_MDL_PROMPT} from './beam-model.mjs';
-import {componentTypes,beamExamples,exampleBeam,solveGeneralBeam,placeBeamComponent,supportDirection,isDistributed,beamKeyPoints,beamSegmentAt} from './general-beam.mjs';
+import {componentTypes,beamExamples,exampleBeam,solveGeneralBeam,placeBeamComponent,supportDirection,isDistributed,beamSpanTooShort,beamKeyPoints,beamSegmentAt} from './general-beam.mjs';
 import {solveBeamForAvailableData} from './beam-statics.mjs';
 import {cutFreeBody} from './beam-teaching.mjs';
 const byId=id=>document.getElementById(id);
 const fmt=(v,d=3)=>Number.isFinite(v)?(Math.abs(v)<1e-9?'0':Math.abs(v)<.001?v.toExponential(2):Number(v.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d})):'—';
+// Keep the two limits distinguishable when their jump is smaller than 0.001 kN.
+function limitDigits(pair,key){
+ const delta=Math.abs(pair.right[key]-pair.left[key]);
+ return delta>=1e-9&&delta<.001?Math.min(10,2-Math.floor(Math.log10(delta))):6;
+}
+function formatLimits(pair,key,scale=1){
+ const a=pair.left[key],b=pair.right[key];
+ if(a===null)return '未计算';
+ const digits=limitDigits(pair,key);
+ return Math.abs(a-b)<1e-9?fmt(a*scale,digits):fmt(a*scale,digits)+' / '+fmt(b*scale,digits);
+}
 const round=v=>Number(v.toPrecision(14));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const symbols={fixed:'▌',pin:'△',roller:'△',link:'○—○',guide:'▥',hinge:'○',point:'↓',udl:'⇊',linear:'⟋',couple:'↺'};
@@ -65,9 +76,9 @@ function placementValues(){
  return [value,angle,fx,endValue].some(v=>v===null)?null:[value,angle,fx,endValue];
 }
 function addComponent(kind,x,end,value,angle=null,fx=0,endValue=0){
- if(isDistributed(kind)&&end-x<.001){setStatus('分布荷载终点须大于起点。',true);return}
- const id=nextId,c={id,kind,x:round(x)};
- if(isDistributed(kind))c.end=round(end);if(componentTypes[kind].unit)c.value=value;if(isDirectional(kind))c.angle=angle??90;if(kind==='point')c.fx=fx;if(kind==='linear')c.endValue=endValue;
+ if(isDistributed(kind)&&beamSpanTooShort(x,end,model.L)){setStatus('分布荷载终点须在起点之后至少 1 mm。',true);return}
+ const id=nextId,c={id,kind,x};
+ if(isDistributed(kind))c.end=end;if(componentTypes[kind].unit)c.value=value;if(isDirectional(kind))c.angle=angle??90;if(kind==='point')c.fx=fx;if(kind==='linear')c.endValue=endValue;
  const placed=placeBeamComponent(model.components,c,model.L);
  if(placed.components.length>40){setStatus('最多 40 个构件或荷载。',true);return;}
  remember();nextId++;model.components=placed.components;replacementNotice(placed.replaced,c);byId('gbExamples').value='';selected=id;tool=null;firstPoint=null;placementUI();renderList();editor();calculate();
@@ -87,8 +98,8 @@ function editor(){
  box.querySelectorAll('input').forEach(el=>el.onchange=()=>{
   const x=readNum('gbEditX'),end=isDistributed(c)?readNum('gbEditEnd'):null,val=t.unit?readNum('gbEditValue'):null;
   const angle=isDirectional(c.kind)?readNum('gbEditAngle'):90,fx=c.kind==='point'?readNum('gbEditFx'):0,endValue=c.kind==='linear'?readNum('gbEditEndValue'):0;if(x===null||isDistributed(c)&&end===null||t.unit&&val===null||[angle,fx,endValue].some(v=>v===null))return;
-  if(isDistributed(c)&&end-x<.001){setStatus('分布荷载终点须大于起点。',true);return}
-  byId('gbExamples').value='';const revised={...c,x:round(x)};if(isDistributed(c))revised.end=round(end);if(t.unit)revised.value=val;if(isDirectional(c.kind))revised.angle=angle;if(c.kind==='point')revised.fx=fx;if(c.kind==='linear')revised.endValue=endValue;
+  if(isDistributed(c)&&beamSpanTooShort(x,end,model.L)){setStatus('分布荷载终点须在起点之后至少 1 mm。',true);return}
+  byId('gbExamples').value='';const revised={...c,x};if(isDistributed(c))revised.end=end;if(t.unit)revised.value=val;if(isDirectional(c.kind))revised.angle=angle;if(c.kind==='point')revised.fx=fx;if(c.kind==='linear')revised.endValue=endValue;
   const placed=placeBeamComponent(model.components,revised,model.L);remember();model.components=placed.components;replacementNotice(placed.replaced,revised);renderList();editor();calculate();
  });
  byId('gbDelete').onclick=()=>{remember();replacementNotice();byId('gbExamples').value='';model.components=model.components.filter(item=>item.id!==selected);selected=null;renderList();editor();calculate()};
@@ -99,6 +110,7 @@ function syncModelFields(){
 }
 function loadExample(id){remember();replacementNotice();model=exampleBeam(id);selected=model.components.at(-1)?.id??null;nextId=model.components.length+1;probeX=model.L/2;tool=null;firstPoint=null;syncModelFields();placementUI();renderList();editor();calculate()}
 function calculate(){
+ byId('gbAnswerStatus').textContent='';
  try{solution=solveBeamForAvailableData(model);solveError='';setStatus(solution.analysis==='statics'?'静定平衡校验通过 · 未补齐刚度，只计算内力及反力':solution.smallDeflection?'静力平衡校验通过':'已求解 · 超出小变形建议范围',solution.smallDeflection===false)}
  catch(e){solution=null;solveError=e.message;setStatus(e.message,true)}
  draw();renderResults();drawDiagrams();
@@ -107,14 +119,15 @@ function renderResults(){
  const staticOnly=solution?.analysis==='statics';byId('gbDeflectionPanel').classList.toggle('hidden',!!staticOnly);byId('gbShowDeform').disabled=!!staticOnly;byId('gbScale').disabled=!!staticOnly;
  const box=byId('gbMetrics'),rx=byId('gbReactions'),details=byId('gbProbeValues');
  byId('gbAxialDiagram').classList.toggle('hidden',!solution||!(Math.abs(solution.extrema.N.N)>1e-7||model.components.some(c=>isDirectional(c.kind)&&supportDirection(c).nx!==0)));
- if(!solution){box.innerHTML='<p class="gb-empty" style="grid-column:1/-1">调整模型，待结构可计算后显示结果。</p>';rx.innerHTML='';details.innerHTML='';byId('gbEquilibrium').textContent='';byId('gbResultNote').textContent=solveError;byId('gbProbePosition').textContent='x = '+fmt(probeX)+' m';byId('gbCSV').disabled=true;byId('gbSVG').disabled=true;byId('gbKeyPoints').textContent='待结构求解';byId('gbSectionMethod').textContent='待结构求解';return}
+ if(!solution){box.innerHTML='<p class="gb-empty" style="grid-column:1/-1">调整模型，待结构可计算后显示结果。</p>';rx.innerHTML='';details.innerHTML='';byId('gbEquilibrium').textContent='';byId('gbResultNote').textContent=solveError;byId('gbProbePosition').textContent='x = '+fmt(probeX,6)+' m';byId('gbCSV').disabled=true;byId('gbSVG').disabled=true;byId('gbKeyPoints').textContent='待结构求解';byId('gbSectionMethod').textContent='待结构求解';return}
  byId('gbCSV').disabled=false;byId('gbSVG').disabled=false;const s=solution,ext=s.extrema;
  const data=[['最大 |V|',Math.abs(ext.V.V),'kN',ext.V.x],['最大 |M|',Math.abs(ext.M.M),'kN·m',ext.M.x],...(staticOnly?[]:[['最大 |w|',Math.abs(ext.w.w)*1000,'mm',ext.w.x],['抗弯刚度 EI',s.EI,'kN·m²',null]])];
  box.innerHTML=data.map(([name,v,unit,x])=>'<div class="gb-metric"><span>'+name+'</span><strong>'+fmt(v)+' <small>'+unit+'</small></strong>'+(x!==null?'<span>x = '+fmt(x)+' m</span>':'')+'</div>').join('');
  rx.innerHTML=s.reactions.map(r=>'<div class="gb-reaction"><div><strong>'+componentTypes[r.kind].name+' #'+r.id+'</strong><span>x = '+fmt(r.x)+' m'+(isDirectional(r.kind)?' · '+fmt(r.angle)+'°':'')+'</span></div><div><strong>Rᵧ '+fmt(r.R)+' kN</strong><span>Rₓ '+fmt(r.Rx)+' kN</span>'+(['fixed','guide'].includes(r.kind)?'<span>M '+fmt(r.C)+' kN·m</span>':'')+(isDirectional(r.kind)?'<span>沿约束方向 '+fmt(r.S)+' kN</span>':'')+'</div></div>').join('');
- const r=s.probe(probeX),pair=key=>Math.abs(r.left[key]-r.right[key])<1e-7?fmt(r.left[key]):fmt(r.left[key])+' / '+fmt(r.right[key]);
+ const r=s.probe(probeX),pair=key=>formatLimits(r,key);
  details.innerHTML=('<div><span>N (kN)</span><strong>'+pair('N')+'</strong></div>')+'<div><span>V (kN)</span><strong>'+pair('V')+'</strong></div><div><span>M (kN·m)</span><strong>'+pair('M')+'</strong></div>'+(staticOnly?'':'<div><span>w (mm)</span><strong>'+fmt(r.left.w*1000)+'</strong></div>');
- byId('gbProbePosition').textContent='x = '+fmt(probeX)+' m';byId('gbEquilibrium').textContent='ΣFₓ = '+fmt(s.eqX,6)+' kN · ΣFᵧ = '+fmt(s.eqF,6)+' kN · ΣM₀ = '+fmt(s.eqM,6)+' kN·m';
+ if(Math.abs(r.right.V-r.left.V)>=1e-9&&Math.abs(r.right.V-r.left.V)<.001)details.innerHTML+='<div><span>ΔV · 右减左 (kN)</span><strong>'+fmt(r.right.V-r.left.V)+'</strong></div>';
+ byId('gbProbePosition').textContent='x = '+fmt(probeX,6)+' m';byId('gbEquilibrium').textContent='ΣFₓ = '+fmt(s.eqX,6)+' kN · ΣFᵧ = '+fmt(s.eqF,6)+' kN · ΣM₀ = '+fmt(s.eqM,6)+' kN·m';
  const note=staticOnly?'缺少 E、A 或 I：静定反力及内力来自独立平衡方程，未假设刚度、未计算任何位移、应力或转角。':!s.smallDeflection?'计算结果超出小挠度/小转角建议范围，仅供识别不适用工况。':s.reactions.some(r=>r.kind==='roller'&&r.S< -1e-7)?'滚动约束出现负向反力；按理想双向约束计算，实际单侧接触可能脱离。':(s.axialFree?'水平刚体平移未约束且水平外力合力为零，仅将其取零作为位移基准。':'正竖向反力向上，正水平反力向右；内铰弯矩为零，普通支座不释放梁内弯矩。');
  byId('gbResultNote').textContent=note;renderTeaching();
 }
@@ -244,7 +257,7 @@ function chart(key,id,unit,down=false,multiplier=1){
  svg.onclick=e=>{const rect=svg.getBoundingClientRect(),u=(e.clientX-rect.left)*W/rect.width;setProbe(clamp((u-A)/(B-A)*model.L,0,model.L))};
 }
 function drawDiagrams(){if(!ui()||ui().classList.contains('hidden'))return;if(!byId('gbAxialDiagram').classList.contains('hidden'))chart('N','gbAxial','kN');chart('V','gbShear','kN');chart('M','gbMoment','kN·m',true);if(solution?.analysis!=='statics')chart('w','gbDeflection','mm',false,1000)}
-function setProbe(x){probeX=clamp(x,0,model.L);byId('gbProbe').value=probeX;if(byId('gbProbeExact'))byId('gbProbeExact').value=probeX;if(byId('gbAnswerStatus'))byId('gbAnswerStatus').textContent='';draw();drawDiagrams();renderResults();byId('gbProbePosition').textContent='x = '+fmt(probeX)+' m'}
+function setProbe(x){probeX=clamp(x,0,model.L);byId('gbProbe').value=probeX;if(byId('gbProbeExact'))byId('gbProbeExact').value=probeX;if(byId('gbAnswerStatus'))byId('gbAnswerStatus').textContent='';draw();drawDiagrams();renderResults();byId('gbProbePosition').textContent='x = '+fmt(probeX,6)+' m'}
 function xFromEvent(e,snap=false){
  const rect=byId('gbSketch').getBoundingClientRect(),x=clamp(((e.clientX-rect.left)*xform.W/rect.width-xform.A)/(xform.B-xform.A)*model.L,0,model.L);
  if(snap){const tol=6*model.L/(xform.B-xform.A),targets=[0,model.L/4,model.L/2,model.L*3/4,model.L,...model.components.flatMap(c=>isDistributed(c)?[c.x,c.end]:[c.x])];
@@ -254,7 +267,7 @@ function xFromEvent(e,snap=false){
 function placeAt(x){
  if(isDistributed(tool)&&firstPoint===null){const values=placementValues();if(!values)return;firstPoint=x;placementUI();byId('gbPlaceValue').value=values[0];if(tool==='linear')byId('gbPlaceEndValue').value=values[3];draw();return}
  const params=placementValues();if(!params)return;
- if(isDistributed(tool)){const a=Math.min(firstPoint,x),b=Math.max(firstPoint,x);if(b-a<.001){setStatus('请选择另一个位置作为终点。',true);return}if(tool==='linear'&&x<firstPoint)[params[0],params[3]]=[params[3],params[0]];addComponent(tool,a,b,...params)}
+ if(isDistributed(tool)){const a=Math.min(firstPoint,x),b=Math.max(firstPoint,x);if(beamSpanTooShort(a,b,model.L)){setStatus('分布荷载长度须至少为 1 mm。',true);return}if(tool==='linear'&&x<firstPoint)[params[0],params[3]]=[params[3],params[0]];addComponent(tool,a,b,...params)}
  else addComponent(tool,x,null,...params);
 }
 function bindSketch(){
@@ -273,7 +286,7 @@ function bindSketch(){
    const tol=6*model.L/(xform.B-xform.A),targets=[0,model.L,...drag.originalComponents.filter(a=>a.id!==c.id&&componentTypes[a.kind].category==='support').map(a=>a.x)];
    const nearest=targets.reduce((a,b)=>Math.abs(x-b)<Math.abs(x-a)?b:a,targets[0]);if(Math.abs(x-nearest)<=tol)x=nearest;
   }
-  const revised={...c,x};if(isDistributed(c))revised.end=round(x+c.end-c.x);
+  const revised={...c,x};if(isDistributed(c))revised.end=Math.min(model.L,x+(c.end-c.x));
   const placed=placeBeamComponent(drag.originalComponents,revised,model.L);drag.replaced=placed.replaced;drag.revised=revised;
   byId('gbExamples').value='';model.components=placed.components;replacementNotice(placed.replaced,revised,true);
   renderList();editor();calculate();
@@ -330,7 +343,7 @@ export function openGeneralBeam(){
     <section class="panel gb-answer-panel"><div class="panel-head"><h2>支座反力</h2></div><div id="gbReactions"></div><div class="gb-equilibrium" id="gbEquilibrium"></div></section>
     <section class="panel"><div class="panel-head"><h2>截面探针</h2></div><div class="gb-probe"><label for="gbProbe" id="gbProbePosition"></label><input type="range" id="gbProbe" aria-label="截面位置（m）" min="0" max="${model.L}" step=".001" value="${probeX}"><div class="gb-field-grid">${input('gbProbeExact','精确坐标 x (m)',probeX,0,model.L)}<label class="gb-field"><span>极限</span><select id="gbCutLimit"><option value="left">左侧</option><option value="right">右侧</option></select></label><label class="gb-field"><span>截取部分</span><select id="gbCutSide"><option value="left">左段</option><option value="right">右段</option></select></label></div><div id="gbProbeValues"></div><p class="gb-hint">集中力或力矩处显示左 / 右极限。</p></div></section>
     <section class="panel gb-teaching-panel"><div class="panel-head"><h2>截面法 · 分段内力</h2></div><div id="gbSectionMethod" class="gb-section-method"></div></section>
-    <section class="panel gb-theory"><div class="panel-head"><h2>计算原理</h2></div><div><p>平面 Euler–Bernoulli 梁 · 直接刚度法</p><math display="block"><mrow><mi>E</mi><mi>I</mi><mfrac><msup><mi>d</mi><mn>2</mn></msup><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mi>w</mi><mo>=</mo><mi>M</mi></mrow></math><p>普通支座不截断梁，共享两侧转角；内铰共享两侧平移但释放转角。斜向链杆或滚动约束按方向限制平移，计入轴向刚度 EA。图中近水平约束以偏移符号和虚线标识作用点。</p><p>等截面、线弹性、小变形直梁。链杆为理想不可伸长的双向约束，滚动面亦理想双向；不含框架、接触脱离、柔索及材料破坏。</p></div></section>
+    <section class="panel gb-theory"><div class="panel-head"><h2>计算原理</h2></div><div><p>平面 Euler–Bernoulli 梁 · 节点平衡与变形协调</p><math display="block"><mrow><mi>E</mi><mi>I</mi><mfrac><msup><mi>d</mi><mn>2</mn></msup><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mi>w</mi><mo>=</mo><mi>M</mi></mrow></math><p>刚度齐全时，联立节点平衡与各段内力积分得到的变形协调方程。普通支座不截断梁，共享两侧转角；内铰共享两侧平移但释放转角。斜向链杆或滚动约束按方向限制平移，计入轴向刚度 EA。图中近水平约束以偏移符号和虚线标识作用点。</p><p>等截面、线弹性、小变形直梁。链杆为理想不可伸长的双向约束，滚动面亦理想双向；不含框架、接触脱离、柔索及材料破坏。</p></div></section>
    </aside>
   </div>`;
   byId('gbExamples').value='simple';byId('gbExamples').onchange=e=>{if(e.target.value)loadExample(e.target.value)};
@@ -355,14 +368,14 @@ export function openGeneralBeam(){
 
 // Teaching output uses exact segment coefficients from the solver; no AI-generated derivation.
 function renderTeaching(){
- const points=beamKeyPoints(solution),pair=(p,k,m=1)=>p.left[k]===null?'未计算':Math.abs(p.left[k]-p.right[k])<1e-7?fmt(p.left[k]*m):fmt(p.left[k]*m)+' / '+fmt(p.right[k]*m);
+ const points=beamKeyPoints(solution),pair=formatLimits;
  const keyEvent=p=>{const eps=Math.max(1e-10,model.L*1e-10),at=x=>Math.abs(x-p.x)<=eps,events=[];if(at(0)||at(model.L))events.push('梁端');for(const c of model.components){if(at(c.x))events.push(componentTypes[c.kind].name+(isDistributed(c)?'起点':''));if(isDistributed(c)&&at(c.end))events.push('荷载终点');}if(!events.length&&Math.abs(p.left.V)<1e-7)events.push('零剪力 / 弯矩极值候选');if(['N','V','M'].some(k=>Math.abs(p.left[k]-p.right[k])>1e-7))events.push('突变');return events.join('、')||'极值候选';};
  const container=byId('gbKeyPoints');
- container.innerHTML='<table><thead><tr><th>x (m) / 事件</th><th>N (kN)</th><th>V (kN)</th><th>M (kN·m)</th><th>w (mm)</th></tr></thead><tbody>'+points.map(p=>'<tr><td><button type="button" data-x="'+p.x+'">'+fmt(p.x,4)+'</button><small class="gb-key-event">'+keyEvent(p)+'</small></td><td>'+pair(p,'N')+'</td><td>'+pair(p,'V')+'</td><td>'+pair(p,'M')+'</td><td>'+pair(p,'w',1000)+'</td></tr>').join('')+'</tbody></table>';
+ container.innerHTML='<table><thead><tr><th>x (m) / 事件</th><th>N (kN)</th><th>V (kN)</th><th>M (kN·m)</th><th>w (mm)</th></tr></thead><tbody>'+points.map(p=>'<tr><td><button type="button" data-x="'+p.x+'">'+fmt(p.x,6)+'</button><small class="gb-key-event">'+keyEvent(p)+'</small></td><td>'+pair(p,'N')+'</td><td>'+pair(p,'V')+'</td><td>'+pair(p,'M')+'</td><td>'+pair(p,'w',1000)+'</td></tr>').join('')+'</tbody></table>';
  container.querySelectorAll('button[data-x]').forEach(btn=>btn.onclick=()=>setProbe(+btn.dataset.x));
  const box=byId('gbSectionMethod'),left=beamSegmentAt(solution,probeX,'left'),right=beamSegmentAt(solution,probeX,'right'),q=solution.probe(probeX);
  const poly=(a,terms)=>[fmt(a,5),...terms.filter(([v])=>Math.abs(v)>1e-10).map(([v,t])=>(v<0?' − ':' + ')+fmt(Math.abs(v),5)+t)].join('');
- const segment=(e,name)=>'<div class="gb-polynomial"><strong>'+name+' · '+fmt(e.a,4)+'–'+fmt(e.b,4)+' m</strong><p>t = x − '+fmt(e.a,4)+' m</p><p>曲线类型：N 常数 · V '+(Math.abs(e.qSlope)>1e-10?'二次':Math.abs(e.q)>1e-10?'直线':'常数')+' · M '+(Math.abs(e.qSlope)>1e-10?'三次':Math.abs(e.q)>1e-10?'二次':Math.abs(e.V0)>1e-10?'直线':'常数')+'</p><p>N(t) = '+fmt(e.N,5)+' kN</p><p>V(t) = '+poly(e.V0,[[-e.q,'t'],[-e.qSlope/2,'t²']])+' kN</p><p>M(t) = '+poly(e.M0,[[e.V0,'t'],[-e.q/2,'t²'],[-e.qSlope/6,'t³']])+' kN·m</p></div>';
+ const segment=(e,name)=>'<div class="gb-polynomial"><strong>'+name+' · '+fmt(e.a,6)+'–'+fmt(e.b,6)+' m</strong><p>t = x − '+fmt(e.a,6)+' m</p><p>曲线类型：N 常数 · V '+(Math.abs(e.qSlope)>1e-10?'二次':Math.abs(e.q)>1e-10?'直线':'常数')+' · M '+(Math.abs(e.qSlope)>1e-10?'三次':Math.abs(e.q)>1e-10?'二次':Math.abs(e.V0)>1e-10?'直线':'常数')+'</p><p>N(t) = '+fmt(e.N,5)+' kN</p><p>V(t) = '+poly(e.V0,[[-e.q,'t'],[-e.qSlope/2,'t²']])+' kN</p><p>M(t) = '+poly(e.M0,[[e.V0,'t'],[-e.q/2,'t²'],[-e.qSlope/6,'t³']])+' kN·m</p></div>';
  const side=byId('gbCutSide').value,limit=byId('gbCutLimit').value,fb=cutFreeBody(model,solution,probeX,side,limit);
  const W=480,y=100,A=36,B=444,X=x=>A+(B-A)*x/model.L,xc=X(probeX),start=side==='left'?A:xc,end=side==='left'?xc:B;
  let svg=line(start,y,end,y,ink,5,'stroke-linecap="round"')+line(xc,15,xc,174,'#bb6a32',1.5,'stroke-dasharray="4 4"');
@@ -372,7 +385,7 @@ function renderTeaching(){
  const sign=side==='left'?1:-1,v=fb.result;
  svg+=forceArrow(xc,y,sign*v.N,0,accent,'N')+forceArrow(xc,y,0,-sign*v.V,accent,'V')+momentArrow(xc,y+35,sign*v.M,accent,'M')+text(xc,177,'x='+fmt(probeX,4)+' m')+text(start,151,fmt(side==='left'?0:probeX)+' m')+text(end,151,fmt(side==='left'?probeX:model.L)+' m');
  const rows=fb.terms.map(t=>'<tr><td>'+t.name+' #'+t.id+(t.kind==='distributed'?' ('+fmt(t.start)+'–'+fmt(t.end)+' m)':'')+'</td><td>'+(t.kind==='distributed'?(t.center===null?'净力零':fmt(t.center-probeX,4)):fmt(t.x-probeX,4))+'</td><td>'+fmt(t.fx)+'</td><td>'+fmt(t.fy)+'</td><td>'+fmt(t.moment)+'</td></tr>').join('');
- box.innerHTML='<p>截取'+(side==='left'?'左':'右')+'段 · '+(limit==='left'?'左':'右')+'侧极限。箭头为实际方向；表中力矩包含对应力臂及力偶。</p><svg class="gb-cut-svg" viewBox="0 0 480 186" aria-label="当前截取部分的自由体图">'+svg+'</svg><div class="gb-scroll-table"><table><thead><tr><th>来源</th><th>力臂 m</th><th>Fₓ kN</th><th>Fᵧ kN</th><th>M kN·m</th></tr></thead><tbody>'+rows+'</tbody></table></div><p>ΣFₓ = '+fmt(fb.sum.fx)+' kN；ΣFᵧ = '+fmt(fb.sum.fy)+' kN；ΣM截面 = '+fmt(fb.sum.moment)+' kN·m</p><p>平衡：N = '+(side==='left'?'−':'')+'ΣFₓ；V = '+(side==='left'?'':'−')+'ΣFᵧ；M = '+(side==='left'?'−':'')+'ΣM截面</p><p class="gb-cut-values">N = '+fmt(v.N)+' kN，V = '+fmt(v.V)+' kN，M = '+fmt(v.M)+' kN·m</p>'+segment(left,left===right?'当前区段':'左侧区段')+(left!==right?segment(right,'右侧区段'):'')+'<p class="gb-hint">对线性及变号荷载，直接积分截取范围的合力与力矩；净合力为零也可能有非零力矩。超静定反力由位移协调确定。</p>';
+ box.innerHTML='<p>截取'+(side==='left'?'左':'右')+'段 · '+(limit==='left'?'左':'右')+'侧极限。箭头为实际方向；表中力矩包含对应力臂及力偶。</p><svg class="gb-cut-svg" viewBox="0 0 480 186" aria-label="当前截取部分的自由体图">'+svg+'</svg><div class="gb-scroll-table"><table><thead><tr><th>来源</th><th>力臂 m</th><th>Fₓ kN</th><th>Fᵧ kN</th><th>M kN·m</th></tr></thead><tbody>'+rows+'</tbody></table></div><p>ΣFₓ = '+fmt(fb.sum.fx,limitDigits(q,'N'))+' kN；ΣFᵧ = '+fmt(fb.sum.fy,limitDigits(q,'V'))+' kN；ΣM截面 = '+fmt(fb.sum.moment,limitDigits(q,'M'))+' kN·m</p><p>平衡：N = '+(side==='left'?'−':'')+'ΣFₓ；V = '+(side==='left'?'':'−')+'ΣFᵧ；M = '+(side==='left'?'−':'')+'ΣM截面</p><p class="gb-cut-values">N = '+fmt(v.N,limitDigits(q,'N'))+' kN，V = '+fmt(v.V,limitDigits(q,'V'))+' kN，M = '+fmt(v.M,limitDigits(q,'M'))+' kN·m</p>'+segment(left,left===right?'当前区段':'左侧区段')+(left!==right?segment(right,'右侧区段'):'')+'<p class="gb-hint">对线性及变号荷载，直接积分截取范围的合力与力矩；净合力为零也可能有非零力矩。超静定反力由位移协调确定。</p>';
 
 }
 function downloadText(filename,data,type='text/plain;charset=utf-8'){
