@@ -68,7 +68,7 @@ async function request(operation,key,body,{signal,origin=globalThis.location?.or
    response=await fetchImpl(url,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+auth,...(body?{'Content-Type':'application/json'}:{}),...(bridge?{'X-MLL-Local':'1'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:controller.signal,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
   }catch{
    if(controller.signal.aborted)throw Error(timedOut?'请求超时，请手动重试，已发送的请求仍可能计费。':'已取消请求，已发送的请求仍可能计费。');
-   throw Error(bridge?'本地中转连接失败：请确认启动器仍在运行。':'网络连接失败或浏览器跨域限制（CORS）。可尝试完整项目中的本地 AI 启动器；原 MDL/JSON 导入仍可使用。');
+   throw Error(bridge?'本地中转连接失败：请确认启动器仍在运行。':'网络连接失败或浏览器跨域限制（CORS）。请检查网络与浏览器设置；原 MDL/JSON 导入仍可使用。');
   }
   if(!response.ok)throw Error(apiError(response.status));
   let data;try{data=await response.json();}catch{throw Error('DeepSeek 返回了非 JSON 或连接中断。');}

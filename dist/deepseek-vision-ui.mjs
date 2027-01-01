@@ -15,7 +15,7 @@ export const visionPanelHTML=()=>`<details class="gb-ai-panel" id="gbAIPanel" op
   <div class="gb-io-buttons"><button class="primary" type="button" id="gbAIRecognize" disabled>识别并生成草稿</button><button type="button" id="gbAICancel" disabled>取消请求</button></div>
   <p id="gbAIStatus" class="gb-ai-status" role="status" aria-live="polite">待填写 Key 并选择图片。</p>
   <button type="button" id="gbAIUsePending" class="hidden">载入已生成的结果</button>
-  <details class="gb-ai-help"><summary>连接失败怎么办？</summary><p>若网络正常但浏览器直连被跨域策略阻止，可从完整项目启动“启动AI实验室-Windows.bat”（Mac 可运行 <code>python3 scripts/start-ai-lab.py</code>）。它仅监听本机；无需付费服务器。没有 Python 时依然可以使用原 MDL/JSON 方式。</p></details>
+  <details class="gb-ai-help"><summary>连接失败怎么办？</summary><p>若 API 连接或图片识别失败，请检查网络、API Key、账户余额与模型权限；也可使用下方 MDL/JSON 手动导入。请勿向他人提供 API Key。</p></details>
  </div>
 </details>`;
 export function mountVisionPanel({onResult,getEditorText,isDirty=()=>false}){
