@@ -1,5 +1,5 @@
 // Independent rigid-body equilibrium, split ONLY at explicit hinges. No assumed stiffness.
-import {componentTypes,isDistributed,supportDirection,validateBeamModel,beamResponse} from './general-beam.mjs';
+import {componentTypes,isDistributed,supportDirection,prepareBeamAnalysis,beamResponse} from './general-beam.mjs';
 const isSupport=c=>componentTypes[c.kind].category==='support';
 const endQ=c=>c.kind==='linear'?c.endValue:c.value;
 export function distributedPart(c,a,b,about=0){
@@ -26,10 +26,8 @@ function equilibrium(A,b){
  return {rank,x,inconsistent};
 }
 export function solveBeamStatics(model){
- const {supports,hinges,eps}=validateBeamModel(model,{allowMissingProperties:true}),{L,components}=model;
- if(!supports.length)throw Error('无支承梁无法静力平衡。');
- const coords=[0,L,...components.flatMap(c=>isDistributed(c)?[c.x,c.end]:[c.x])].sort((a,b)=>a-b).filter((x,i,a)=>!i||x-a[i-1]>eps);
- if(coords.some((x,i)=>i&&x-coords[i-1]<Math.max(.001,L*1e-5)))throw Error('节点距离过近（最小 1 mm 或梁长的 0.001%），请将位置分开。');
+ const {L}=model;
+ const {components,supports,hinges,eps,coords,nodeX,axialFree,loadX}=prepareBeamAnalysis(model,{allowMissingProperties:true});
  const cuts=[0,...hinges.map(c=>c.x).sort((a,b)=>a-b),L],n=cuts.length-1;
  const row=()=>Array(3*n).fill(0),cols=[],rhs=row(),segment=x=>Math.max(0,cuts.findIndex((t,i)=>i>0&&x<=t+eps)-1);
  const axes=(i,x,fx,fy,M)=>{const v=row();v[3*i]=fx;v[3*i+1]=fy;v[3*i+2]=(fy*(x-cuts[i])+M)/L;return v;};
@@ -48,7 +46,6 @@ export function solveBeamStatics(model){
   else if(c.kind==='couple')accumulate(segment(c.x),c.x,0,0,c.value);
   else if(isDistributed(c))for(let i=0;i<n;i++){const q=distributedPart(c,cuts[i],cuts[i+1],cuts[i]);if(q)accumulate(i,cuts[i],0,q.force,q.moment);}
  }
- const axialFree=!supports.some(s=>['fixed','pin'].includes(s.kind)||componentTypes[s.kind].directional&&supportDirection(s).nx!==0);
  const targetRank=3*n-(axialFree?1:0),matrix=rhs.map((_,i)=>cols.map(c=>c.v[i]));
  const {rank,x,inconsistent}=equilibrium(matrix,rhs);
  if(inconsistent)throw Error(axialFree?'外力不平衡：可能缺少水平约束或存在机构。':'结构不满足刚体平衡（可能存在机构）。');
@@ -63,7 +60,7 @@ export function solveBeamStatics(model){
   return {a,b,l,q:qAt(a),qSlope:(qAt(b)-qAt(a))/l,N:-s.fx,V0:s.fy,M0:-s.M,EI:null,EA:null,u0:null,v0:null,theta0:null};});
  const s=sums(L),forceScale=1+external.reduce((v,r)=>v+Math.abs(r.fx)+Math.abs(r.fy)+Math.abs(r.M)/L,0)+dist.reduce((v,c)=>v+(Math.abs(c.value)+Math.abs(endQ(c)))*(c.end-c.x)/2,0);
  if(Math.max(Math.abs(s.fx),Math.abs(s.fy),Math.abs(s.M)/L)>1e-8*forceScale)throw Error('整体平衡残差过大。');
- const sol=beamResponse({L,EI:null,EA:null,reactions,elements,eqX:s.fx,eqF:s.fy,eqM:s.M,axialFree});
+ const sol=beamResponse({L,EI:null,EA:null,reactions,elements,eqX:axialFree?loadX:s.fx,eqF:s.fy,eqM:s.M,axialFree,nodeX});
  // The hinge check uses independently recovered internal moments.
  for(const h of hinges){const q=sol.probe(h.x);if(Math.max(Math.abs(q.left.M),Math.abs(q.right.M))>1e-8*forceScale*L)throw Error('内铰弯矩残差非零。');}
  return sol;
