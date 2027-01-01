@@ -1,6 +1,6 @@
 // Plane straight Euler–Bernoulli beam, constant EA and EI, small displacement. Units m, kN, kN·m.
 // v positive up, theta=dv/dx positive CCW; P and q positive DOWN; C positive CCW.
-// Direct stiffness at all discontinuities, with independent rotations at internal hinges.
+// Mixed force/displacement equations at discontinuities, with independent rotations at hinges.
 export const componentTypes={
  fixed:{name:'固定支座',category:'support',description:'限制水平、竖向位移与转角；传递水平力、竖向力及反力矩。'},
  pin:{name:'固定铰支座',category:'support',description:'限制水平、竖向位移，允许转动；梁若穿过支座仍保持连续。'},
@@ -33,6 +33,13 @@ const fail=message=>{throw new Error(message)};
 export const isDistributed=c=>['udl','linear'].includes(typeof c==='string'?c:c.kind);
 const endQ=c=>c.kind==='linear'?c.endValue:c.value;
 const epsilon=L=>Math.max(1e-10,L*1e-10);
+// Subtraction can round an exact 1 mm gap down (e.g. 1.001 - 1).
+// Only allow coordinate round-off here. Node coalescing has a separate tolerance.
+export function beamSpanTooShort(a,b,L){
+ const minimum=Math.max(.001,L*1e-5);
+ const roundoff=4*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b),minimum);
+ return b-a<minimum-roundoff;
+}
 export function supportDirection(c){
  const angle=c.angle??90, rad=angle*Math.PI/180;
  const clean=v=>Math.abs(v)<1e-12?0:v;
@@ -82,7 +89,7 @@ export function validateBeamModel(model,{allowMissingProperties=false}={}){
   if(category==='load'&&(!finite(c.value)||Math.abs(c.value)>1e6))fail('荷载必须是有限数值，绝对值不超过 1,000,000。');
   if(c.kind==='point'&&c.fx!==undefined&&(!finite(c.fx)||Math.abs(c.fx)>1e6))fail('集中力 #'+c.id+' 的水平分量超出范围。');
   if(c.kind==='linear'&&(!finite(c.endValue)||Math.abs(c.endValue)>1e6))fail('线性荷载 #'+c.id+' 的终点强度超出范围。');
-  if(isDistributed(c)&&(!finite(c.end)||c.end>L||c.end-c.x<Math.max(.001,L*1e-5)))fail('分布荷载终点须在起点之后，并位于梁的范围内。');
+  if(isDistributed(c)&&(!finite(c.end)||c.end>L||beamSpanTooShort(c.x,c.end,L)))fail('分布荷载终点须在起点之后至少 1 mm，并位于梁的范围内。');
  }
  for(const h of hinges){
   if(supports.some(s=>locksRotation(s)&&at(s.x,h.x)))fail('固定或定向支座不能与内铰重合。');
@@ -90,21 +97,114 @@ export function validateBeamModel(model,{allowMissingProperties=false}={}){
  }
  return {supports,hinges,eps};
 }
-// Solve positive definite reduced stiffness, with diagonal scaling; reject mechanisms.
-function solveSPD(A,b){
- const n=b.length;if(!n)return [];
- const d=A.map((row,i)=>Math.sqrt(row[i]));if(d.some(v=>!(v>0)))fail('结构存在机构或缺少有效约束，请补充支座。');
- const C=Array.from({length:n},()=>new Float64Array(n)),scaled=b.map((v,i)=>v/d[i]);
- for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
-  let v=A[i][j]/(d[i]*d[j]);for(let k=0;k<j;k++)v-=C[i][k]*C[j][k];
-  if(i===j){if(v<1e-10||!Number.isFinite(v))fail('结构不稳定或约束不足（也可能节点过近）。请调整支座、内铰或构件位置。');C[i][j]=Math.sqrt(v)}
-  else C[i][j]=v/C[j][j];
+// A free horizontal translation may be removed only for self-balanced axial loads.
+// Compensate cancellation and bound round-off in kN using horizontal forces alone.
+function beamAxialBalance(components,supports){
+ const axialFree=!supports.some(s=>locksAxial(s)||componentTypes[s.kind].directional&&supportDirection(s).nx!==0);
+ // Exact opposite pairs contribute neither a resultant nor rounding uncertainty.
+ const remaining=[];
+ for(const c of components){
+  if(c.kind!=='point'||!c.fx)continue;
+  const opposite=remaining.indexOf(-c.fx);
+  if(opposite<0)remaining.push(c.fx);else remaining.splice(opposite,1);
  }
- const y=scaled.slice();for(let i=0;i<n;i++){for(let j=0;j<i;j++)y[i]-=C[i][j]*y[j];y[i]/=C[i][i]}
- const z=y.slice();for(let i=n-1;i>=0;i--){for(let j=i+1;j<n;j++)z[i]-=C[j][i]*z[j];z[i]/=C[i][i]}
- return z.map((v,i)=>v/d[i]);
+ let sum=0,correction=0,magnitude=0;
+ for(const fx of remaining){
+  const next=sum+fx;
+  correction+=Math.abs(sum)>=Math.abs(fx)?(sum-next)+fx:(fx-next)+sum;
+  sum=next;magnitude+=Math.abs(fx);
+ }
+ const loadX=sum+correction;
+ if(axialFree&&Math.abs(loadX)>Number.EPSILON*magnitude)
+  fail('结构缺少水平约束，水平外力不平衡。请检查支座方向或使水平合力为零。');
+ return {axialFree,loadX};
 }
-function localK(l,EI){const a=EI/l**3;return [[12,6*l,-12,6*l],[6*l,4*l*l,-6*l,2*l*l],[-12,-6*l,12,-6*l],[6*l,2*l*l,-6*l,4*l*l]].map(r=>r.map(v=>v*a));}
+// Use the same event positions in both solvers and in the free-body calculation.
+// Keep the user's model intact, including every coincident load and its ID.
+const nodeLocator=(coords,eps)=>x=>coords.find(a=>Math.abs(a-x)<=eps)??x;
+export function beamNodeLocator(solution){
+ // Older results and JSON snapshots contain element boundaries but no functions.
+ return solution.nodeX??nodeLocator([0,...solution.elements.map(e=>e.b)],epsilon(solution.L));
+}
+export function atBeamNodes(c,nodeX){
+ const x=nodeX(c.x),end=isDistributed(c)?nodeX(c.end):undefined;
+ if(x===c.x&&end===c.end)return c;
+ return isDistributed(c)?{...c,x,end}:{...c,x};
+}
+export function prepareBeamAnalysis(model,options){
+ const {eps,supports}=validateBeamModel(model,options),{L}=model;
+ if(!supports.length)fail('请至少添加支座；无支承梁无法静力平衡。');
+ const axial=beamAxialBalance(model.components,supports);
+ const raw=[0,L,...model.components.flatMap(c=>isDistributed(c)?[c.x,c.end]:[c.x])].sort((a,b)=>a-b);
+ const coords=[];
+ // Near-equality is not transitive. Bound the diameter from the first member,
+ // never from the previous raw point. Keep both physical beam ends exact.
+ for(const x of raw){
+  const last=coords.at(-1);
+  if(last!==undefined&&x-last<=eps)continue;
+  coords.push(x);
+ }
+ coords[coords.length-1]=L;
+ if(coords.some((x,i)=>i&&beamSpanTooShort(coords[i-1],x,L)))
+  fail('节点坐标过近。若在同一位置，请使用完全相同的坐标；否则请将节点分开至少 1 mm。');
+ const nodeX=nodeLocator(coords,eps);
+ const components=model.components.map(c=>atBeamNodes(c,nodeX));
+ return {...axial,eps,coords,nodeX,components,supports:components.filter(c=>componentTypes[c.kind].category==='support'),
+  hinges:components.filter(c=>c.kind==='hinge')};
+}
+// The mixed system is indefinite. Equilibrate each equation, then pivot by column.
+// Rows couple only neighboring nodes, so skip zeros in the elimination.
+function solveBeamSystem(rows){
+ const n=rows.length,lu=rows.map(r=>r.slice(0,n)),order=rows.map((_,i)=>i);
+ const singular=()=>fail('结构不稳定、约束不足或短跨计算精度不足。请检查支座、内铰和节点间距。');
+ const scales=lu.map(row=>{
+  let scale=0;
+  for(const v of row)scale=Math.max(scale,Math.abs(v));
+  if(!scale)singular();
+  for(let j=0;j<n;j++)row[j]/=scale;
+  return scale;
+ });
+ for(let j=0;j<n;j++){
+  let p=j;
+  for(let i=j+1;i<n;i++)if(Math.abs(lu[i][j])>Math.abs(lu[p][j]))p=i;
+  [lu[p],lu[j]]=[lu[j],lu[p]];
+  [order[p],order[j]]=[order[j],order[p]];
+  const pivot=lu[j];
+  if(Math.abs(pivot[j])<64*Number.EPSILON)singular();
+  for(let i=j+1;i<n;i++){
+   const row=lu[i];
+   if(!row[j])continue;
+   const factor=row[j]/pivot[j];
+   row[j]=factor;
+   for(let k=j+1;k<n;k++)row[k]-=factor*pivot[k];
+  }
+ }
+ function solve(rhs){
+  const z=Float64Array.from(order,i=>rhs[i]/scales[i]);
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)z[i]-=lu[i][j]*z[j];
+  for(let i=n-1;i>=0;i--){
+   for(let j=i+1;j<n;j++)z[i]-=lu[i][j]*z[j];
+   z[i]/=lu[i][i];
+   if(!Number.isFinite(z[i]))singular();
+  }
+  return z;
+ }
+ const z=solve(rows.map(r=>r[n]));
+ // One refinement with the same factors. Sum the original equation residuals
+ // with compensation to retain small actions next to much larger terms.
+ const residual=rows.map(row=>{
+  let sum=row[n],correction=0;
+  for(let j=0;j<n;j++){
+   if(!row[j])continue;
+   const term=-row[j]*z[j],next=sum+term;
+   correction+=Math.abs(sum)>=Math.abs(term)?(sum-next)+term:(term-next)+sum;
+   sum=next;
+  }
+  return sum+correction;
+ });
+ const dz=solve(residual);
+ return z.map((x,i)=>x+dz[i]);
+}
 function quadraticRoots(a,b,c){
  const scale=Math.max(Math.abs(a),Math.abs(b),Math.abs(c),1e-30);
  if(Math.abs(a)<1e-13*scale)return Math.abs(b)<1e-13*scale?[]:[-c/b];
@@ -141,81 +241,141 @@ export function beamKeyPoints(solution){
  return raw.filter((x,i)=>!i||x-raw[i-1]>epsilon(solution.L)).map(x=>({x,...solution.probe(x)}));
 }
 export function beamSegmentAt(solution,x,side='right'){
- const eps=epsilon(solution.L);return solution.elements.find(e=>side==='left'?x>e.a+eps&&x<=e.b+eps:x>=e.a-eps&&x<e.b-eps)??solution.elements.find(e=>x>=e.a-eps&&x<=e.b+eps);
+ x=beamNodeLocator(solution)(x);
+ return solution.elements.find(e=>side==='left'?x>e.a&&x<=e.b:x>=e.a&&x<e.b)??solution.elements.find(e=>x>=e.a&&x<=e.b);
 }
 export function solveGeneralBeam(model){
- const {L,E,I,A=100,components}=model,{supports,hinges,eps}=validateBeamModel(model),EI=E*I*.01,EA=E*A*100;
- if(!supports.length)fail('请至少添加支座；无支承梁无法静力平衡。');
- const coord=[0,L,...components.flatMap(c=>isDistributed(c)?[c.x,c.end]:[c.x])].sort((a,b)=>a-b);
- const xs=coord.filter((x,i)=>i===0||x-coord[i-1]>eps);
- if(xs.some((x,i)=>i&&x-xs[i-1]<Math.max(.001,L*1e-5)))fail('节点距离过近（最小 1 mm），请将位置分开。');
- let count=0;
- const nodes=xs.map(x=>{const u=count++,w=count++,left=count++,right=hinges.some(h=>Math.abs(h.x-x)<=eps)?count++:left;return {x,u,w,left,right}});
- const nodeAt=x=>nodes.find(n=>Math.abs(n.x-x)<=eps);
- const K=Array.from({length:count},()=>new Float64Array(count)),F=new Float64Array(count),elements=[];
- // Use global L to scale rotations (generalized displacement = L * theta) for conditioning.
- const scales=[1,1/L,1,1/L];
- for(let i=0;i<nodes.length-1;i++){
-  const n1=nodes[i],n2=nodes[i+1],l=n2.x-n1.x,mid=(n1.x+n2.x)/2;
-  const active=components.filter(c=>isDistributed(c)&&mid>c.x-eps&&mid<c.end+eps);
-  const qAt=x=>active.reduce((s,c)=>s+c.value+(endQ(c)-c.value)*(x-c.x)/(c.end-c.x),0),q=qAt(n1.x),q1=qAt(n2.x),qSlope=(q1-q)/l;
-  const ids=[n1.w,n1.right,n2.w,n2.left],k=localK(l,EI),f=[-l*(7*q+3*q1)/20,-l*l*(3*q+2*q1)/60,-l*(3*q+7*q1)/20,l*l*(2*q+3*q1)/60];
-  for(let a=0;a<4;a++){F[ids[a]]+=f[a]*scales[a];for(let b=0;b<4;b++)K[ids[a]][ids[b]]+=k[a][b]*scales[a]*scales[b]}
-  const ax=EA/l;K[n1.u][n1.u]+=ax;K[n2.u][n2.u]+=ax;K[n1.u][n2.u]-=ax;K[n2.u][n1.u]-=ax;
-  elements.push({a:n1.x,b:n2.x,l,q,qSlope,ids,k,f,EI,EA,u1:n1.u,u2:n2.u});
- }
- for(const c of components){
-  if(c.kind==='point'){F[nodeAt(c.x).w]-=c.value;F[nodeAt(c.x).u]+=c.fx??0;}
-  if(c.kind==='couple')F[nodeAt(c.x).left]+=c.value/L;
- }
- // Local constraint substitutions: for direction n, translation is t*(-ny,nx).
- // Each full DOF maps to one reduced variable or is fixed at zero.
- const map=Array.from({length:count},(_,i)=>({key:i,factor:1}));
- const lock=i=>{map[i]=null};
- for(const s of supports){
-  const n=nodeAt(s.x);
-  if(componentTypes[s.kind].directional){
-   const {nx,ny}=supportDirection(s);
-   map[n.u]=ny?{key:n.u,factor:-ny}:null;
-   map[n.w]=nx?{key:n.u,factor:nx}:null;
-  }else {lock(n.w);if(locksAxial(s))lock(n.u);}
-  if(locksRotation(s)){lock(n.left);lock(n.right);}
- }
- // Purely transverse models may have a free rigid horizontal translation;
- // eliminate that arbitrary datum without inventing a horizontal reaction.
- const axialFree=!supports.some(s=>locksAxial(s)||componentTypes[s.kind].directional&&supportDirection(s).nx!==0);
- const loadX=components.reduce((s,c)=>s+(c.kind==='point'?(c.fx??0):0),0);
- if(axialFree&&Math.abs(loadX)>1e-8)fail('结构缺少水平约束，水平外力不平衡；请检查支座方向。');
- if(axialFree)lock(nodes[0].u);
- const keys=[...new Set(map.filter(Boolean).map(m=>m.key))],keyIndex=new Map(keys.map((k,i)=>[k,i]));
- const redK=Array.from({length:keys.length},()=>new Float64Array(keys.length)),redF=new Float64Array(keys.length);
- for(let i=0;i<count;i++){const mi=map[i];if(!mi)continue;const a=keyIndex.get(mi.key);redF[a]+=F[i]*mi.factor;
-  for(let j=0;j<count;j++){const mj=map[j];if(mj)redK[a][keyIndex.get(mj.key)]+=K[i][j]*mi.factor*mj.factor;}
- }
- const z=solveSPD(redK,Array.from(redF)),u=Float64Array.from(map,m=>m?m.factor*z[keyIndex.get(m.key)]:0);
- const residual=K.map((row,i)=>row.reduce((sum,v,j)=>sum+v*u[j],-F[i]));
- const reactions=supports.map(c=>{const n=nodeAt(c.x),directional=componentTypes[c.kind].directional,d=directional?supportDirection(c):null;
-  let Rx=locksAxial(c)||directional?residual[n.u]:0,R=residual[n.w],S=directional?Rx*d.nx+R*d.ny:undefined;
-  return {id:c.id,kind:c.kind,x:c.x,Rx,R,C:locksRotation(c)?residual[n.left]*L:0,...(directional?{S,angle:d.angle}:{}),};
+ const {L,E,I,A=100}=model,EI=E*I*.01,EA=E*A*100;
+ const {components,supports,hinges,coords,nodeX,axialFree,loadX}=prepareBeamAnalysis(model);
+ // Balance the shortest and longest length scales. Using the full beam
+ // length here can make the cubic terms of a 1 mm span smaller than a pivot.
+ const shortest=Math.min(...coords.slice(1).map((x,i)=>x-coords[i]));
+ const H=Math.sqrt(shortest*L);
+ // Scaled unknowns U=EA*u/H, W=EI*w/H³, T=EI*theta/H² and N, V, B=M/H
+ // all have force units. Each segment keeps its own actions as unknowns:
+ // no subtraction of end displacements multiplied by EI/l³ on short spans.
+ let size=0;
+ const nodes=coords.map((x,i)=>{
+  const u=size++,w=size++,left=size++,right=hinges.some(h=>h.x===x)?size++:left;
+  const segment=i+1<coords.length?{N:size++,V:size++,B:size++}:null;
+  return {x,u,w,left,right,segment,fx:0,fy:0,couple:0};
  });
- const projected=new Float64Array(keys.length);for(let i=0;i<count;i++){const m=map[i];if(m)projected[keyIndex.get(m.key)]+=m.factor*residual[i];}
+ const nodeAt=x=>nodes.find(n=>n.x===x);
+ const rows=Array.from({length:size},()=>new Float64Array(size+1)),elements=[];
+ for(const c of components){
+  if(c.kind==='point'){const n=nodeAt(c.x);n.fx+=c.fx??0;n.fy-=c.value;}
+  if(c.kind==='couple')nodeAt(c.x).couple+=c.value;
+ }
+ for(const n of nodes){
+  rows[n.u][size]=n.fx;rows[n.w][size]=n.fy;rows[n.left][size]=n.couple/H;
+ }
+ for(let i=0;i<nodes.length-1;i++){
+  const a=nodes[i],b=nodes[i+1],{N,V,B}=a.segment,l=b.x-a.x,t=l/H;
+  const active=components.filter(c=>isDistributed(c)&&c.x<=a.x&&b.x<=c.end);
+  const qAt=x=>active.reduce((sum,c)=>sum+c.value+(endQ(c)-c.value)*(x-c.x)/(c.end-c.x),0);
+  const q=qAt(a.x),q1=qAt(b.x);
+  elements.push({a:a.x,b:b.x,l,q,qSlope:(q1-q)/l,EI,EA});
+
+  // Nodal equilibrium. The two rotation rows at a hinge each impose zero moment.
+  rows[a.u][N]=-1;rows[b.u][N]=1;
+  rows[a.w][V]=1;rows[b.w][V]=-1;rows[b.w][size]-=l*(q+q1)/2;
+  rows[a.right][B]=-1;rows[b.left][B]=1;rows[b.left][V]=t;
+  rows[b.left][size]+=l*t*(2*q+q1)/6;
+
+  // Integrate u'=N/EA and EI*w''=M exactly for a linearly varying load.
+  const du=rows[N],dw=rows[V],dt=rows[B];
+  du[b.u]=1;du[a.u]=-1;du[N]=-t;
+  dt[b.left]=1;dt[a.right]=-1;dt[B]=-t;dt[V]=-t*t/2;
+  dt[size]=-l*t*t*(3*q+q1)/24;
+  dw[b.w]=1;dw[a.w]=-1;dw[a.right]=-t;dw[B]=-t*t/2;dw[V]=-(t**3)/6;
+  dw[size]=-l*t**3*(4*q+q1)/120;
+ }
+
+ // Replace constrained equilibrium rows by prescribed displacements. A sloping
+ // support retains the tangential equilibrium equation in physical force units.
+ const locked=new Set();
+ for(const s of supports){
+  const n=nodeAt(s.x);n.support=s;
+  if(componentTypes[s.kind].directional){
+   n.direction=supportDirection(s);
+   const {nx,ny}=n.direction;
+   if(!nx)locked.add(n.w);
+   else if(!ny)locked.add(n.u);
+   else{
+    const horizontal=rows[n.u],vertical=rows[n.w];
+    for(let j=0;j<=size;j++)vertical[j]=nx*vertical[j]-ny*horizontal[j];
+    horizontal.fill(0);horizontal[n.u]=nx*EI/(EA*H*H);horizontal[n.w]=ny;
+   }
+  }else{
+   locked.add(n.w);
+   if(locksAxial(s))locked.add(n.u);
+   if(locksRotation(s))locked.add(n.left);
+  }
+ }
+ if(axialFree)locked.add(nodes[0].u);
+ // Remove known zeros before scaling, including the arbitrary axial datum.
+ for(const k of locked){
+  for(const row of rows)row[k]=0;
+  rows[k].fill(0);rows[k][k]=1;
+ }
+ const z=solveBeamSystem(rows);
+ for(const [i,e] of elements.entries()){
+  const a=nodes[i],b=nodes[i+1],{N,V,B}=a.segment;
+  Object.assign(e,{N:z[N],V0:z[V],M0:H*z[B],u0:H*z[a.u]/EA,v0:H**3*z[a.w]/EI,theta0:H*H*z[a.right]/EI});
+  const end=valueAt(e,e.l);
+  a.start=valueAt(e,0);b.end=end;
+  // A zero end moment may be the difference of large terms. Only their
+  // floating-point round-off belongs in the local jump check below.
+  const ql=Math.abs(e.q)*e.l,kl2=Math.abs(e.qSlope)*e.l**2;
+  b.shearScale=Math.abs(e.V0)+ql+kl2/2;
+  b.momentScale=Math.abs(e.M0)+e.l*(Math.abs(e.V0)+ql/2+kl2/6);
+  for(const [actual,expected] of [[end.u,H*z[b.u]/EA],[end.w,H**3*z[b.w]/EI],[end.slope,H*H*z[b.left]/EI]]){
+   if(!finite(actual)||Math.abs(actual-expected)>1e-8*Math.max(1,Math.abs(actual),Math.abs(expected)))
+    fail('位移或转角连续性校验未通过，请检查短跨或极端参数。');
+  }
+ }
+
+ // Recover only physical support reactions. Check each local jump independently
+ // of the total vertical load, including the omitted free-translation equation.
+ const zero={N:0,V:0,M:0};
+ const mismatch=(v,expected,scale)=>!finite(v)||Math.abs(v-expected)>1e-10*Math.max(1,Math.abs(expected))+64*Number.EPSILON*scale;
+ for(const n of nodes){
+  const l=n.end??zero,r=n.start??zero,s=n.support,d=n.direction;
+  const fx=l.N-r.N-n.fx,fy=r.V-l.V-n.fy,couple=l.M-r.M-n.couple;
+  let Rx=0,R=0,C=0;
+  if(s){
+   if(d){
+    const S=fx*d.nx+fy*d.ny;
+    Rx=d.nx?S*d.nx:0;R=d.ny?S*d.ny:0;
+    const normalU=d.nx*H*z[n.u]/EA,normalW=d.ny*H**3*z[n.w]/EI;
+    if(mismatch(normalU+normalW,0,Math.abs(normalU)+Math.abs(normalW)))
+     fail('支座法向位移校验未通过，请检查约束方向或参数尺度。');
+    n.reaction={id:s.id,kind:s.kind,x:s.x,Rx,R,C,S,angle:d.angle};
+   }else{
+    if(locksAxial(s))Rx=fx;
+    R=fy;if(locksRotation(s))C=couple;
+    n.reaction={id:s.id,kind:s.kind,x:s.x,Rx,R,C};
+   }
+  }
+  const momentScale=(n.momentScale??0)+Math.abs(r.M)+Math.abs(n.couple)+Math.abs(C);
+  if(mismatch(l.N-r.N,n.fx+Rx,Math.abs(l.N)+Math.abs(r.N)+Math.abs(n.fx)+Math.abs(Rx))||
+     mismatch(r.V-l.V,n.fy+R,(n.shearScale??0)+Math.abs(r.V)+Math.abs(n.fy)+Math.abs(R))||
+     mismatch(l.M-r.M,n.couple+C,momentScale)||
+     n.left!==n.right&&mismatch(Math.max(Math.abs(l.M),Math.abs(r.M)),0,momentScale))
+   fail('节点内力跳变或内铰弯矩校验未通过，当前短跨的计算精度不足。');
+ }
+ const reactions=supports.map(s=>nodeAt(s.x).reaction);
  const eqX=reactions.reduce((s,r)=>s+r.Rx,loadX);
  const loadF=components.reduce((s,c)=>s+(c.kind==='point'?c.value:isDistributed(c)?(c.value+endQ(c))*(c.end-c.x)/2:0),0);
  const loadM=components.reduce((s,c)=>s+(c.kind==='point'?-c.value*c.x:isDistributed(c)?-(c.end-c.x)*((c.value+endQ(c))*c.x/2+(c.end-c.x)*(c.value+2*endQ(c))/6):c.kind==='couple'?c.value:0),0);
  const eqF=reactions.reduce((s,r)=>s+r.R,-loadF),eqM=reactions.reduce((s,r)=>s+r.R*r.x+r.C,loadM);
  const forceScale=1+components.reduce((s,c)=>s+(c.kind==='point'?Math.abs(c.value)+Math.abs(c.fx??0):isDistributed(c)?(Math.abs(c.value)+Math.abs(endQ(c)))*(c.end-c.x)/2:c.kind==='couple'?Math.abs(c.value)/L:0),0)+reactions.reduce((s,r)=>s+Math.abs(r.R)+Math.abs(r.Rx)+Math.abs(r.C)/L,0);
- if(!Number.isFinite(eqF)||!Number.isFinite(eqM)||Math.abs(eqF)>1e-6*forceScale||Math.abs(eqM)>1e-6*forceScale*L||Math.abs(eqX)>1e-6*forceScale||projected.some(v=>Math.abs(v)>1e-6*forceScale))fail('求解平衡校验未通过，请调整过近的节点或极端参数。');
- for(const e of elements){
-  const v=e.ids.map((id,i)=>u[id]*scales[i]),f=e.k.map((row,i)=>row.reduce((s,n,j)=>s+n*v[j],-e.f[i]));
-  Object.assign(e,{u0:u[e.u1],N:EA*(u[e.u2]-u[e.u1])/e.l,v0:v[0],theta0:v[1],V0:f[0],M0:-f[1]});
-  const end=valueAt(e,e.l);
-  if(Math.abs(end.w-v[2])>1e-7*Math.max(1,Math.abs(v[2]),Math.abs(v[0]))||Math.abs(end.slope-v[3])>1e-7*Math.max(1,Math.abs(v[3]),Math.abs(v[1]))||Math.abs(end.u-u[e.u2])>1e-7*Math.max(1,Math.abs(u[e.u2])))fail('位移或转角连续性校验未通过。');
- }
- return beamResponse({L,EI,EA,reactions,elements,eqX,eqF,eqM,axialFree});
+ if(![eqX,eqF,eqM].every(finite)||Math.max(Math.abs(eqF),Math.abs(eqM)/L,Math.abs(eqX))>1e-8*forceScale)
+  fail('求解平衡校验未通过，请检查短跨或极端参数。');
+ return beamResponse({L,EI,EA,reactions,elements,eqX,eqF,eqM,axialFree,nodeX});
 }
 
-export function beamResponse({L,EI,EA,reactions,elements,eqX,eqF,eqM,axialFree}){
- const eps=epsilon(L);
+export function beamResponse({L,EI,EA,reactions,elements,eqX,eqF,eqM,axialFree,nodeX=x=>x}){
  const samples=elements.flatMap(e=>{
   const steps=Math.max(16,Math.ceil(120*e.l/L)),ts=[...Array.from({length:steps+1},(_,i)=>e.l*i/steps),...exactCritical(e)].sort((a,b)=>a-b);
   return ts.map(t=>valueAt(e,t));
@@ -223,10 +383,10 @@ export function beamResponse({L,EI,EA,reactions,elements,eqX,eqF,eqM,axialFree})
  const maxAbs=key=>samples.reduce((a,b)=>Math.abs(b[key])>Math.abs(a[key])?b:a,samples[0]);
  const extrema={N:maxAbs('N'),V:maxAbs('V'),M:maxAbs('M'),w:EI==null?null:maxAbs('w'),slope:EI==null?null:maxAbs('slope')};
  const probe=x=>{
-  x=Math.min(L,Math.max(0,x));
-  let left=elements.find(e=>x>e.a+eps&&x<=e.b+eps),right=elements.find(e=>x>=e.a-eps&&x<e.b-eps);
+  x=nodeX(Math.min(L,Math.max(0,x)));
+  let left=elements.find(e=>x>e.a&&x<=e.b),right=elements.find(e=>x>=e.a&&x<e.b);
   left??=right;right??=left;
   return {left:valueAt(left,x-left.a),right:valueAt(right,x-right.a)};
  };
- return {L,EI,EA,reactions,elements,samples,extrema,probe,eqX,eqF,eqM,axialFree,analysis:EI==null?'statics':'elastic',smallDeflection:EI==null?null:Math.abs(extrema.w.w)<=L/40&&Math.abs(extrema.slope.slope)<=.1&&elements.every(e=>Math.abs(e.N/EA)<=.02)};
+ return {L,EI,EA,reactions,elements,samples,extrema,probe,nodeX,eqX,eqF,eqM,axialFree,analysis:EI==null?'statics':'elastic',smallDeflection:EI==null?null:Math.abs(extrema.w.w)<=L/40&&Math.abs(extrema.slope.slope)<=.1&&elements.every(e=>Math.abs(e.N/EA)<=.02)};
 }
