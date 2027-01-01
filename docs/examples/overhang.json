@@ -1,0 +1,46 @@
+{
+  "schema": "mechanics.beam",
+  "version": 1,
+  "units": {
+    "length": "m",
+    "force": "kN",
+    "modulus": "GPa",
+    "area": "cm2",
+    "inertia": "cm4",
+    "moment": "kN*m",
+    "load": "kN/m"
+  },
+  "model": {
+    "L": 8,
+    "E": 206,
+    "I": 8000,
+    "A": 100,
+    "components": [
+      {
+        "id": 1,
+        "kind": "pin",
+        "x": 0
+      },
+      {
+        "id": 2,
+        "kind": "roller",
+        "x": 5,
+        "angle": 90
+      },
+      {
+        "id": 3,
+        "kind": "point",
+        "x": 8,
+        "value": 10,
+        "fx": 0
+      },
+      {
+        "id": 4,
+        "kind": "udl",
+        "x": 1,
+        "value": 3,
+        "end": 5
+      }
+    ]
+  }
+}

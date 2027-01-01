@@ -1,0 +1,39 @@
+{
+  "schema": "mechanics.beam",
+  "version": 1,
+  "units": {
+    "length": "m",
+    "force": "kN",
+    "modulus": "GPa",
+    "area": "cm2",
+    "inertia": "cm4",
+    "moment": "kN*m",
+    "load": "kN/m"
+  },
+  "model": {
+    "L": 6,
+    "E": 206,
+    "I": 8000,
+    "A": 100,
+    "components": [
+      {
+        "id": 1,
+        "kind": "pin",
+        "x": 0
+      },
+      {
+        "id": 2,
+        "kind": "link",
+        "x": 6,
+        "angle": 45
+      },
+      {
+        "id": 3,
+        "kind": "point",
+        "x": 3,
+        "value": 12,
+        "fx": 0
+      }
+    ]
+  }
+}

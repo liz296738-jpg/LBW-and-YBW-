@@ -1,0 +1,7 @@
+# Browser QA (Chrome cloud browser)
+- Module version (static preview) opened; original navigation and initial tension UI loaded.
+- Imported Markdown-compatible MDL draft of 4m, E/A/I unknown, force FY unknown. Confirm blocked with clear missing data status. Directly filled 20 kN downward; confirm passed statics, applied, displayed |V|max=10 kN and |M|max=20 kN·m, no deflection panel.
+- Loaded triangular no-stiffness example, FBD left at 3m calculated reaction 6kN, truncated resultant -4.5kN, V=1.5kN, M=13.5kN·m. Process / practice switched and answer metrics hidden in practice.
+- Independent Mohr: initial 80/20/30MPa gives principal 92.4264/7.57359, rotated 22.5° produces zero shear. Section I default A=1344mm², Iz≈1380352mm⁴; applied into beam A=13.44cm², I=138.0352cm⁴. Combined point passed into Mohr with steel comparison limit 235 MPa.
+- Bundled HTML opened as local HTTP resource and manual loading applied to tension, compression, shear, torsion, bending, buckling, combined; all displayed changed numerical metrics. General beam unknown-stiffness import, Mohr and section workbenches also loaded and produced results.
+- Browser extension reported metadata messages; application interaction as above verified. No OS-level file:// or physical mobile testing, no GPU/memory endurance profile. Offline HTML build verified no external script or CSS tags. Do not infer actual offline file-system or cross-device certification.

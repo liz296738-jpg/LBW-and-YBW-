@@ -1,0 +1,1852 @@
+{
+  "version": "2.2-beta",
+  "cases": [
+    {
+      "name": "简支集中力 L=4, a=1",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 4,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 1,
+            "value": 20,
+            "fx": 0,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣF=0, ΣM_A=0; M(a)=Pab/L",
+      "expected": {
+        "RA": 15,
+        "RB": 5,
+        "M": 15
+      },
+      "actual": {
+        "RA": 14.999999999999986,
+        "RB": 4.999999999999995,
+        "M": 14.999999999999984
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支集中力 L=4, a=2",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 4,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 2,
+            "value": 20,
+            "fx": 0,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣF=0, ΣM_A=0; M(a)=Pab/L",
+      "expected": {
+        "RA": 10,
+        "RB": 10,
+        "M": 20
+      },
+      "actual": {
+        "RA": 9.999999999999988,
+        "RB": 9.999999999999986,
+        "M": 19.99999999999999
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支集中力 L=4, a=3",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 4,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 3,
+            "value": 20,
+            "fx": 0,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣF=0, ΣM_A=0; M(a)=Pab/L",
+      "expected": {
+        "RA": 5,
+        "RB": 15,
+        "M": 15
+      },
+      "actual": {
+        "RA": 4.9999999999999964,
+        "RB": 15,
+        "M": 14.999999999999993
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支集中力 L=6, a=1.5",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 6,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 1.5,
+            "value": 20,
+            "fx": 0,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣF=0, ΣM_A=0; M(a)=Pab/L",
+      "expected": {
+        "RA": 15,
+        "RB": 5,
+        "M": 22.5
+      },
+      "actual": {
+        "RA": 14.999999999999986,
+        "RB": 4.9999999999999964,
+        "M": 22.499999999999986
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支集中力 L=6, a=3",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 6,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 3,
+            "value": 20,
+            "fx": 0,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣF=0, ΣM_A=0; M(a)=Pab/L",
+      "expected": {
+        "RA": 10,
+        "RB": 10,
+        "M": 30
+      },
+      "actual": {
+        "RA": 9.99999999999999,
+        "RB": 9.99999999999999,
+        "M": 29.999999999999975
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支集中力 L=6, a=4.5",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 6,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 4.5,
+            "value": 20,
+            "fx": 0,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣF=0, ΣM_A=0; M(a)=Pab/L",
+      "expected": {
+        "RA": 5,
+        "RB": 15,
+        "M": 22.5
+      },
+      "actual": {
+        "RA": 5.0000000000000036,
+        "RB": 15,
+        "M": 22.500000000000014
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支集中力 L=8, a=2",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 8,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 2,
+            "value": 20,
+            "fx": 0,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣF=0, ΣM_A=0; M(a)=Pab/L",
+      "expected": {
+        "RA": 15,
+        "RB": 5,
+        "M": 30
+      },
+      "actual": {
+        "RA": 14.999999999999964,
+        "RB": 5.000000000000002,
+        "M": 30.00000000000001
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支集中力 L=8, a=4",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 8,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 4,
+            "value": 20,
+            "fx": 0,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣF=0, ΣM_A=0; M(a)=Pab/L",
+      "expected": {
+        "RA": 10,
+        "RB": 10,
+        "M": 40
+      },
+      "actual": {
+        "RA": 10,
+        "RB": 10,
+        "M": 40
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支集中力 L=8, a=6",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 8,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 6,
+            "value": 20,
+            "fx": 0,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣF=0, ΣM_A=0; M(a)=Pab/L",
+      "expected": {
+        "RA": 5,
+        "RB": 15,
+        "M": 30
+      },
+      "actual": {
+        "RA": 5.000000000000002,
+        "RB": 15.000000000000057,
+        "M": 30.00000000000003
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支均布 L=4",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 4,
+            "id": 2
+          },
+          {
+            "kind": "udl",
+            "x": 0,
+            "end": 4,
+            "value": 4,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "RA=RB=qL/2; Mmax=qL²/8; wmax=5qL⁴/(384EI)",
+      "expected": {
+        "RA": 8,
+        "RB": 8,
+        "M": 8,
+        "w": 0.0008090614886731392
+      },
+      "actual": {
+        "RA": 8,
+        "RB": 8,
+        "M": 8,
+        "w": 0.0008090614886731392
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂端部集中 L=4",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "point",
+            "x": 4,
+            "value": 12,
+            "fx": 0,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "R=P; C=PL; w(L)=−PL³/(3EI)",
+      "expected": {
+        "R": 12,
+        "C": 48,
+        "w": -0.015533980582524271
+      },
+      "actual": {
+        "R": 11.999999999999993,
+        "C": 47.99999999999998,
+        "w": -0.015533980582524264
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂全长均布 L=4",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "udl",
+            "x": 0,
+            "end": 4,
+            "value": 4,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "R=qL; C=qL²/2; w(L)=−qL⁴/(8EI)",
+      "expected": {
+        "R": 16,
+        "C": 32,
+        "w": -0.007766990291262136
+      },
+      "actual": {
+        "R": 15.999999999999998,
+        "C": 31.999999999999996,
+        "w": -0.007766990291262134
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂端力偶 L=4",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "couple",
+            "x": 4,
+            "value": 12,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "C=−M; M(x)=M; w(L)=ML²/(2EI)",
+      "expected": {
+        "C": -12,
+        "M": 12,
+        "w": 0.005825242718446602
+      },
+      "actual": {
+        "C": -11.999999999999996,
+        "M": 11.999999999999996,
+        "w": 0.0058252427184466
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支线性 q0=0 q1=6 L=4",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 4,
+            "id": 2
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 4,
+            "value": 0,
+            "endValue": 6,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "分布力积分 W=L(q0+q1)/2；关于左端矩 L²(q0+2q1)/6",
+      "expected": {
+        "RA": 4,
+        "RB": 8,
+        "Mend": 0
+      },
+      "actual": {
+        "RA": 4.000000000000001,
+        "RB": 7.999999999999998,
+        "Mend": 3.552713678800501e-15
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂线性 q0=0 q1=6 L=4",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 4,
+            "value": 0,
+            "endValue": 6,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "由单位载荷法，端挠度 −L⁴(4q0+11q1)/(120EI)",
+      "expected": {
+        "R": 12,
+        "C": 32,
+        "w": -0.00854368932038835
+      },
+      "actual": {
+        "R": 12,
+        "C": 32,
+        "w": -0.00854368932038835
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支线性 q0=2 q1=5 L=4",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 4,
+            "id": 2
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 4,
+            "value": 2,
+            "endValue": 5,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "分布力积分 W=L(q0+q1)/2；关于左端矩 L²(q0+2q1)/6",
+      "expected": {
+        "RA": 6,
+        "RB": 8,
+        "Mend": 0
+      },
+      "actual": {
+        "RA": 6,
+        "RB": 7.999999999999998,
+        "Mend": 0
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂线性 q0=2 q1=5 L=4",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 4,
+            "value": 2,
+            "endValue": 5,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "由单位载荷法，端挠度 −L⁴(4q0+11q1)/(120EI)",
+      "expected": {
+        "R": 14,
+        "C": 32,
+        "w": -0.008155339805825243
+      },
+      "actual": {
+        "R": 14.000000000000004,
+        "C": 32,
+        "w": -0.00815533980582524
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支线性 q0=6 q1=3 L=4",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 4,
+            "id": 2
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 4,
+            "value": 6,
+            "endValue": 3,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "分布力积分 W=L(q0+q1)/2；关于左端矩 L²(q0+2q1)/6",
+      "expected": {
+        "RA": 10,
+        "RB": 8,
+        "Mend": 0
+      },
+      "actual": {
+        "RA": 10,
+        "RB": 7.999999999999999,
+        "Mend": 0
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂线性 q0=6 q1=3 L=4",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 4,
+            "value": 6,
+            "endValue": 3,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "由单位载荷法，端挠度 −L⁴(4q0+11q1)/(120EI)",
+      "expected": {
+        "R": 18,
+        "C": 32,
+        "w": -0.007378640776699029
+      },
+      "actual": {
+        "R": 18,
+        "C": 31.999999999999993,
+        "w": -0.007378640776699025
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支斜向集中 L=4",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 4,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 2,
+            "value": 12,
+            "fx": 8,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣFx=0; RA=RB=6; N=8 (左),0 (右)",
+      "expected": {
+        "RA": 6,
+        "RB": 6,
+        "Rx": -8,
+        "Nleft": 8,
+        "Nright": 0
+      },
+      "actual": {
+        "RA": 5.999999999999994,
+        "RB": 5.999999999999993,
+        "Rx": -8,
+        "Nleft": 8,
+        "Nright": 1.7448878713438587e-15
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支均布 L=6",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 6,
+            "id": 2
+          },
+          {
+            "kind": "udl",
+            "x": 0,
+            "end": 6,
+            "value": 4,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "RA=RB=qL/2; Mmax=qL²/8; wmax=5qL⁴/(384EI)",
+      "expected": {
+        "RA": 12,
+        "RB": 12,
+        "M": 18,
+        "w": 0.004095873786407767
+      },
+      "actual": {
+        "RA": 12,
+        "RB": 12,
+        "M": 18,
+        "w": 0.004095873786407768
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂端部集中 L=6",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "point",
+            "x": 6,
+            "value": 12,
+            "fx": 0,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "R=P; C=PL; w(L)=−PL³/(3EI)",
+      "expected": {
+        "R": 12,
+        "C": 72,
+        "w": -0.05242718446601942
+      },
+      "actual": {
+        "R": 12,
+        "C": 71.99999999999999,
+        "w": -0.052427184466019405
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂全长均布 L=6",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "udl",
+            "x": 0,
+            "end": 6,
+            "value": 4,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "R=qL; C=qL²/2; w(L)=−qL⁴/(8EI)",
+      "expected": {
+        "R": 24,
+        "C": 72,
+        "w": -0.03932038834951456
+      },
+      "actual": {
+        "R": 23.999999999999996,
+        "C": 71.99999999999999,
+        "w": -0.03932038834951457
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂端力偶 L=6",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "couple",
+            "x": 6,
+            "value": 12,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "C=−M; M(x)=M; w(L)=ML²/(2EI)",
+      "expected": {
+        "C": -12,
+        "M": 12,
+        "w": 0.013106796116504855
+      },
+      "actual": {
+        "C": -12,
+        "M": 11.999999999999996,
+        "w": 0.01310679611650485
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支线性 q0=0 q1=6 L=6",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 6,
+            "id": 2
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 6,
+            "value": 0,
+            "endValue": 6,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "分布力积分 W=L(q0+q1)/2；关于左端矩 L²(q0+2q1)/6",
+      "expected": {
+        "RA": 6,
+        "RB": 12,
+        "Mend": 0
+      },
+      "actual": {
+        "RA": 6.000000000000001,
+        "RB": 12,
+        "Mend": 7.105427357601002e-15
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂线性 q0=0 q1=6 L=6",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 6,
+            "value": 0,
+            "endValue": 6,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "由单位载荷法，端挠度 −L⁴(4q0+11q1)/(120EI)",
+      "expected": {
+        "R": 18,
+        "C": 72,
+        "w": -0.04325242718446602
+      },
+      "actual": {
+        "R": 18,
+        "C": 71.99999999999999,
+        "w": -0.043252427184466015
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支线性 q0=2 q1=5 L=6",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 6,
+            "id": 2
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 6,
+            "value": 2,
+            "endValue": 5,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "分布力积分 W=L(q0+q1)/2；关于左端矩 L²(q0+2q1)/6",
+      "expected": {
+        "RA": 9,
+        "RB": 12,
+        "Mend": 0
+      },
+      "actual": {
+        "RA": 9,
+        "RB": 11.999999999999998,
+        "Mend": 0
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂线性 q0=2 q1=5 L=6",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 6,
+            "value": 2,
+            "endValue": 5,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "由单位载荷法，端挠度 −L⁴(4q0+11q1)/(120EI)",
+      "expected": {
+        "R": 21,
+        "C": 72,
+        "w": -0.04128640776699029
+      },
+      "actual": {
+        "R": 21,
+        "C": 72.00000000000001,
+        "w": -0.041286407766990316
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支线性 q0=6 q1=3 L=6",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 6,
+            "id": 2
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 6,
+            "value": 6,
+            "endValue": 3,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "分布力积分 W=L(q0+q1)/2；关于左端矩 L²(q0+2q1)/6",
+      "expected": {
+        "RA": 15,
+        "RB": 12,
+        "Mend": 0
+      },
+      "actual": {
+        "RA": 15,
+        "RB": 12.000000000000002,
+        "Mend": 0
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂线性 q0=6 q1=3 L=6",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 6,
+            "value": 6,
+            "endValue": 3,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "由单位载荷法，端挠度 −L⁴(4q0+11q1)/(120EI)",
+      "expected": {
+        "R": 27,
+        "C": 72,
+        "w": -0.037354368932038834
+      },
+      "actual": {
+        "R": 27.000000000000004,
+        "C": 71.99999999999997,
+        "w": -0.03735436893203883
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支斜向集中 L=6",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 6,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 3,
+            "value": 12,
+            "fx": 8,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣFx=0; RA=RB=6; N=8 (左),0 (右)",
+      "expected": {
+        "RA": 6,
+        "RB": 6,
+        "Rx": -8,
+        "Nleft": 8,
+        "Nright": 0
+      },
+      "actual": {
+        "RA": 5.999999999999993,
+        "RB": 5.9999999999999964,
+        "Rx": -8.000000000000004,
+        "Nleft": 8.000000000000004,
+        "Nright": 0
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支均布 L=8",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 8,
+            "id": 2
+          },
+          {
+            "kind": "udl",
+            "x": 0,
+            "end": 8,
+            "value": 4,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "RA=RB=qL/2; Mmax=qL²/8; wmax=5qL⁴/(384EI)",
+      "expected": {
+        "RA": 16,
+        "RB": 16,
+        "M": 32,
+        "w": 0.012944983818770227
+      },
+      "actual": {
+        "RA": 15.999999999999998,
+        "RB": 16,
+        "M": 32,
+        "w": 0.012944983818770229
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂端部集中 L=8",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "point",
+            "x": 8,
+            "value": 12,
+            "fx": 0,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "R=P; C=PL; w(L)=−PL³/(3EI)",
+      "expected": {
+        "R": 12,
+        "C": 96,
+        "w": -0.12427184466019417
+      },
+      "actual": {
+        "R": 11.999999999999993,
+        "C": 95.99999999999996,
+        "w": -0.12427184466019411
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂全长均布 L=8",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "udl",
+            "x": 0,
+            "end": 8,
+            "value": 4,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "R=qL; C=qL²/2; w(L)=−qL⁴/(8EI)",
+      "expected": {
+        "R": 32,
+        "C": 128,
+        "w": -0.12427184466019417
+      },
+      "actual": {
+        "R": 32,
+        "C": 128,
+        "w": -0.12427184466019417
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂端力偶 L=8",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "couple",
+            "x": 8,
+            "value": 12,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "C=−M; M(x)=M; w(L)=ML²/(2EI)",
+      "expected": {
+        "C": -12,
+        "M": 12,
+        "w": 0.02330097087378641
+      },
+      "actual": {
+        "C": -11.999999999999996,
+        "M": 11.999999999999996,
+        "w": 0.0233009708737864
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支线性 q0=0 q1=6 L=8",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 8,
+            "id": 2
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 8,
+            "value": 0,
+            "endValue": 6,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "分布力积分 W=L(q0+q1)/2；关于左端矩 L²(q0+2q1)/6",
+      "expected": {
+        "RA": 8,
+        "RB": 16,
+        "Mend": 0
+      },
+      "actual": {
+        "RA": 7.999999999999999,
+        "RB": 16,
+        "Mend": 0
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂线性 q0=0 q1=6 L=8",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 8,
+            "value": 0,
+            "endValue": 6,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "由单位载荷法，端挠度 −L⁴(4q0+11q1)/(120EI)",
+      "expected": {
+        "R": 24,
+        "C": 128,
+        "w": -0.1366990291262136
+      },
+      "actual": {
+        "R": 24,
+        "C": 127.99999999999999,
+        "w": -0.13669902912621357
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支线性 q0=2 q1=5 L=8",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 8,
+            "id": 2
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 8,
+            "value": 2,
+            "endValue": 5,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "分布力积分 W=L(q0+q1)/2；关于左端矩 L²(q0+2q1)/6",
+      "expected": {
+        "RA": 12,
+        "RB": 16,
+        "Mend": 0
+      },
+      "actual": {
+        "RA": 11.999999999999998,
+        "RB": 16,
+        "Mend": 0
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂线性 q0=2 q1=5 L=8",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 8,
+            "value": 2,
+            "endValue": 5,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "由单位载荷法，端挠度 −L⁴(4q0+11q1)/(120EI)",
+      "expected": {
+        "R": 28,
+        "C": 128,
+        "w": -0.13048543689320388
+      },
+      "actual": {
+        "R": 28,
+        "C": 127.99999999999996,
+        "w": -0.13048543689320377
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支线性 q0=6 q1=3 L=8",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 8,
+            "id": 2
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 8,
+            "value": 6,
+            "endValue": 3,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "分布力积分 W=L(q0+q1)/2；关于左端矩 L²(q0+2q1)/6",
+      "expected": {
+        "RA": 20,
+        "RB": 16,
+        "Mend": 0
+      },
+      "actual": {
+        "RA": 19.999999999999996,
+        "RB": 16.000000000000004,
+        "Mend": -2.842170943040401e-14
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "悬臂线性 q0=6 q1=3 L=8",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "fixed",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "linear",
+            "x": 0,
+            "end": 8,
+            "value": 6,
+            "endValue": 3,
+            "id": 2
+          }
+        ]
+      },
+      "theory": "由单位载荷法，端挠度 −L⁴(4q0+11q1)/(120EI)",
+      "expected": {
+        "R": 36,
+        "C": 128,
+        "w": -0.11805825242718447
+      },
+      "actual": {
+        "R": 36,
+        "C": 127.99999999999997,
+        "w": -0.1180582524271844
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "简支斜向集中 L=8",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "A": 100,
+        "I": 8000,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 8,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 4,
+            "value": 12,
+            "fx": 8,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "ΣFx=0; RA=RB=6; N=8 (左),0 (右)",
+      "expected": {
+        "RA": 6,
+        "RB": 6,
+        "Rx": -8,
+        "Nleft": 8,
+        "Nright": 0
+      },
+      "actual": {
+        "RA": 5.999999999999999,
+        "RB": 5.999999999999993,
+        "Rx": -8.000000000000002,
+        "Nleft": 8.000000000000002,
+        "Nright": 0
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "中间支座连续梁",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 4,
+            "id": 2
+          },
+          {
+            "kind": "roller",
+            "x": 8,
+            "id": 3
+          },
+          {
+            "kind": "udl",
+            "x": 0,
+            "end": 8,
+            "value": 5,
+            "id": 4
+          }
+        ]
+      },
+      "theory": "等跨等均布载荷的三弯矩方程；中间M=−ql²/8",
+      "expected": {
+        "Rmid": 25,
+        "Mmid": -10
+      },
+      "actual": {
+        "Rmid": 25,
+        "Mmid": -10
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "中间内铰与滚动支座",
+      "model": {
+        "L": 8,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "roller",
+            "x": 4,
+            "id": 2
+          },
+          {
+            "kind": "roller",
+            "x": 8,
+            "id": 3
+          },
+          {
+            "kind": "udl",
+            "x": 0,
+            "end": 8,
+            "value": 5,
+            "id": 4
+          },
+          {
+            "id": 99,
+            "kind": "hinge",
+            "x": 4
+          }
+        ]
+      },
+      "theory": "内铰 M=0，分别按简支梁求反力",
+      "expected": {
+        "Rmid": 20,
+        "Mleft": 0,
+        "Mright": 0
+      },
+      "actual": {
+        "Rmid": 20,
+        "Mleft": 0,
+        "Mright": 0
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "45度链杆",
+      "model": {
+        "L": 6,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "kind": "pin",
+            "x": 0,
+            "id": 1
+          },
+          {
+            "kind": "link",
+            "x": 6,
+            "angle": 45,
+            "id": 2
+          },
+          {
+            "kind": "point",
+            "x": 3,
+            "value": 12,
+            "id": 3
+          }
+        ]
+      },
+      "theory": "链杆沿轴反力；Rx=Ry=6",
+      "expected": {
+        "Rx": 6,
+        "Ry": 6,
+        "S": 8.485281374238571
+      },
+      "actual": {
+        "Rx": 5.999999999999994,
+        "Ry": 5.9999999999999964,
+        "S": 8.485281374238564
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    },
+    {
+      "name": "MDL教材例题",
+      "model": {
+        "L": 4,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 4,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "point",
+            "x": 2,
+            "value": 20,
+            "fx": 0
+          }
+        ]
+      },
+      "theory": "RA=RB=10，Mmax=20，ΔV=-20",
+      "expected": {
+        "RA": 10,
+        "RB": 10,
+        "M": 20,
+        "jump": -20
+      },
+      "actual": {
+        "RA": 9.999999999999988,
+        "RB": 9.999999999999986,
+        "M": 19.99999999999999,
+        "jump": -19.99999999999997
+      },
+      "tolerance": "1e-7 × max(1, |expected|); balance < 1e-6",
+      "status": "PASS"
+    }
+  ],
+  "invalidModelTests": 18,
+  "roundtrips": 32
+}

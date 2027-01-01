@@ -1,90 +1,184 @@
-# Scramjet 1D CFD
+# Mechanics Virtual Lab V2.3.1 β — DeepSeek 图片识别
 
-## Project Goal
+在 V2.3 β 上增加可选、无账号的 DeepSeek BYOK 识图功能。不替换原有实验、计算器、MDL/JSON 导入方式或静定求解器；正式网站未更改。
 
-Develop a quasi-one-dimensional compressible-flow CFD solver and reproducible study workflow for scramjet and dual-mode ramjet combustors, with the **teacher-provided one-dimensional CFD / “second scheme” as the primary model target**.
+- 双击 `dist/mechanics-lab-offline.html`，进入通用梁分析 → 模型导入 / 导出 → DeepSeek 图片识别。
+- 输入自己的 API Key，选择 1–2 张 JPG/PNG/GIF/WebP（每张 ≤ 8 MB），可补充题目文字；点击识别，核对可编辑的 MDL 草稿并确认应用。
+- AI 请求固定使用官方 `https://api.deepseek.com` 的 `deepseek-flash` 模型；仅点击操作才发送，题图及补充文字将发送至 DeepSeek，识别可能计费。Key 仅保留于当前页面，刷新即清除，不写入保存、导出、源码或日志。建议在信任的本地页面操作。
+- 若浏览器直连受 CORS 限制，解压完整项目后双击 Windows 启动器（需 Python 3）；macOS 可在终端运行 `python3 scripts/start-ai-lab.py`。服务仅监听 127.0.0.1:8765，固定转发至官方 API，不需要外部服务器。
+- 无网络、无 Key 或识图失败时，原来的 MDL/JSON 手动导入、基础实验和全部离线计算仍然可用。
+- 验证：`node tests.mjs && node tests-v22.mjs && node tests-v23.mjs && node tests-v231.mjs`；`python3 scripts/test-ai-bridge.py`。API 模拟测试与本机中转测试不访问真实 API；真实 Key、账户权限、联网识图效果与跨域行为需用户实际验证。
+- 详细说明：docs/V2.3.1-DeepSeek-识图说明.md。
 
-> Naming note: `LBW` and `YBW` in the repository name are people/project identifiers. They are **not combustion-mode labels** and must never be interpreted as physical states.
+---
 
-## Current Status
+# Mechanics Virtual Lab V2.3 β
 
-Current stage: **COURSE DELIVERABLE COMPLETE for the project-defined H2/P12 scope; P13 teacher-range mixing sensitivity accepted; P14 inlet-Mach sensitivity in progress; source-reproduction and broader physical-classification blockers remain explicit.**
+在 V2.2 β 实际源代码基础上的渐进迭代；旧功能及求解器保留。此版本为独立测试版，未部署到正式网站。
 
-The teacher-reference implementation path is substantially complete for the lean `H2` / `C2H4` branch. Accepted P11.4 evidence includes the clearly labelled `PROJECT_DEFINED_INTEGRATED_SMOKE_CASE`, teacher Eq. 11.46 convergence reporting, positive/source-valid states, a 20/40/80-cell grid trend, discrete conservation diagnostics, reproducible 80-cell profiles, and the explicit Cao Case 2 evidence gate.
+- **直接运行**：双击 `dist/mechanics-lab-offline.html`（完整单文件 HTML，无安装或联网依赖）。
+- **开发预览**：在根目录运行 `python -m http.server 8000`，访问 `http://localhost:8000/dist/`。
+- **测试**：`node tests.mjs && node tests-v22.mjs && node tests-v23.mjs`。46 条旧参考记录 + 35 条新增独立解析平衡参考记录，另有回归、非法输入和协议测试。
+- **本轮说明**：docs/V2.3-使用与审查报告.md；MDL 1.0 规范与草稿 JSON schema 位于 docs；V3 仅设计：docs/V3-二维结构系统设计.md。
+- 新增：独立静定平衡分析、可编辑草稿、实际自由体图/截面法、三种教学模式、独立莫尔圆与截面计算、六个新增经典模型。
+- 未知 E、A、I 不以假定值替代；静定结果只显示反力与内力，不显示位移。超静定需完整刚度参数。
+- 不支持任意二维杆系、非线性有限元、真实断裂仿真、自定义重叠截面布尔运算或任意符号求解。
 
-The Cao Case 2 source identity and Table 2-2 inlet evidence are frozen. Formal reproduction is **not** claimed because the exact source `A(x)`, prescribed `Yi(x)` spatial profiles/rule, and original fuel/source spatial convention remain incomplete.
+以下保留原 V2.2 及历史版本文档用于追溯，若与上面冲突，以 V2.3 交付报告及当前代码为准。
 
-P12 has frozen the scoped Cao Eq. (3-2) thermal-throat criterion. The accepted project-defined H2 response sweep converges at `phi=0.10` and `phi=0.20` using the teacher Eq. 11.46 density-change metric with a project-selected numerical tolerance of `2e-5`. A composition-consistent warm-start continuation at 20 cells also converges at `phi=0.22` and `phi=0.24`; all accepted points remain on the scoped Eq. (3-2) scram side. At the same project-selected `2e-5` tolerance, `phi=0.26` triggers the preserved forward-flow guard and is recorded only as `solver/model-domain inadmissible`, with no physical mode label. The older `1e-4` near-sonic `phi=0.26` continuation evidence is superseded and is not accepted transition evidence.
+---
 
-Grid-refined project-defined evidence separately records `phi=0.24` on the Eq. (3-2) scram side for 20/40/80 cells while `phi=0.26` is solver/model-domain inadmissible on all three grids. This is a grid-convergence trend/criterion application only; no grid-independent transition equivalence ratio is claimed.
+# 力学研习室 · 虚拟实验室 V2.2 β
 
-P13 has accepted the project-defined teacher Eq.11.20 `C_m` sensitivity over samples `25/30/42.5/60` on 20/40 grids. All eight points satisfy the frozen convergence/QA conditions. Maximum static pressure and maximum static temperature decrease across the sampled `C_m` sequence on both grids, while minimum Mach is explicitly not promoted as globally monotonic. No optimum `C_m`, experimental validation, Cao Case 2 reproduction, or formal grid-independence claim is made.
+## V2.2 β（独立开发版，未部署生产）
+- 统一数据交换协议 mechanics.beam v1，MDL 1.0 / JSON 双向转换，支持预览确认、逐行错误、下载文件及本地保存恢复。外部 AI 识图提示词可直接复制，无需网站 API Key。
+- 通用梁支持任意方向集中力、线性分布荷载（三角形、梯形、分段叠加）；根据实际荷载积分计算剪力、弯矩、挠度、转角，保留左右极限；显示关键点表、区间内力函数、截面正内力示意，导出 SVG、CSV。
+- 记录最近 50 次模型修改，可撤销/重做；拒绝重复的导入支座、未知参数及不支持的结构。对可自由水平平移的纯横载结构只设置计算基准；不替代物理约束。
+- 既有三维实验、组合变形、材料库及布局保留。仍为单根水平等截面直梁，不支持平面桁架/刚架、柔索、弹簧、沉降、热应力、非线性或任意截面组合。
+- 交付资料：见 `docs/audit-roadmap.md`、`docs/MDL-1.0.md`、`docs/model.schema.json`、`docs/examples/`、`docs/standard-case-results.json`、`docs/AI-MDL识图提示词.txt`。
+- 重新测试：在项目根目录运行 `node tests.mjs && node tests-v22.mjs`（Node 18+）。新套件是 46 个独立梁解析解参考算例与协议测试；旧套件另含原实验和多组梁回归。
 
-P14 is currently preregistered and computing a fixed-static-state inlet-Mach sensitivity at `Ma=2.0/2.2/2.4/2.6` on 20/40 grids. Its literature-supported interval is engineering context only, not a teacher admissible range or validation interval. No P14 CFD conclusion is accepted until its dedicated workflow is reviewed and frozen.
+## V2.1 通用梁约束扩展（历史记录）
 
-Final packaging acceptance is pinned to commit `fd7a51985685004319d6aaf83da72e99e947e68b`: ordinary Test #814 plus the P12 response-sweep, continuation, and 20/40/80 thermal-throat grid-sensitivity workflows all completed successfully on that exact commit. The closeout provenance is recorded in `docs/deliverable_readiness.md` and `cases/studies/data/course_deliverable_manifest.json`. This completion status applies only to the project-defined course deliverable and does not convert any unresolved source blocker into a source-backed claim.
+- 新增链杆支座（双铰刚性二力杆，沿杆轴约束）与水平定向支座（滑动固定端，竖向位移与转角受限），滚动支座支持任意法向方向。链杆杆轴/滚动法向角度相对 +x 轴，0–180°。
+- 支座绘于连续梁外侧；中间支座不截断梁、不释放内弯矩；内铰独立释放左右转角，弯矩为零，允许与固定铰/滚动/链杆支座重合。固定/定向约束与内铰重合的矛盾模型提示错误。
+- 平面直梁增加轴向刚度 EA（A 默认 100 cm²，可编辑）、方向约束变换、水平反力、轴力及水平平衡校验。纯横向且完全无水平约束时，消除自由水平刚体平移作为计算基准，并提示；其他耦合机构拒绝求解。
+- 链杆为不可伸长、可拉可压的理想约束；滚动采用双向理想约束（不模拟接触脱离）。当前仍为单根直梁线弹性小位移模型，不模拟任意框架、柔索或多杆连接。近水平约束画为带虚线引线的偏移符号，便于区分梁与支座，不表示真实偏心。
+- 保留已有实验、支座替换和载荷编辑；增加斜链杆、定向支座示例，并在产生轴力或存在非竖向方向约束时显示轴力图。
 
-## Implemented Teacher-Path Physics and Numerics
+## V2.0.1 支座重合处理
+- 通用梁固定支座、铰支座和滚动支座在同一坐标时，后添加的或最近移动/编辑到该处的支座取代旧支座。点击和拖动均支持吸附到现有支座位置；拖动中替换仅作预览，松开后才确定，经过其他支座不会误删。
+- 保留同坐标的集中力、集中力矩和其他荷载；内铰是独立构件，不能作为固定支座的等价替代，原约束校验不变。
 
-Implemented and regression-tested infrastructure includes quasi-1D conservative mass/momentum/energy equations, variable area, source-backed variable thermochemistry, bounded state recovery, teacher Eqs. 11.18-11.25 and 11.38 source/closure relations, teacher-compatible boundaries, first-order finite-volume interfaces, SSP/TVD-RK3, CFL stepping, Eq. 11.46 density-change diagnostics, Rusanov production flux, normalized mass/momentum/energy inventory diagnostics, the scoped Cao thermal-throat criterion, and grid/conservation/robustness evidence.
+## V2.0 自定义组合载荷与通用梁分析
+- 自定义组合载荷使用独立窗口，选择轴力（拉/压/不施加）、弯矩和扭矩的正负方向与大小。首次打开从空载荷开始，不继承预设；应用后重新从零按比例加载。取消不修改原工况。
+- 独立通用梁工作台：等截面平面直梁，任意内部位置或端部支座，可添加固定支座、铰支座、滚动支座、内铰、集中力、均布荷载和集中力矩。点击梁布置、拖动或输入位置调整；示例覆盖简支、悬臂、外伸、连续和内铰梁。位置单位 m、力 kN、力矩 kN·m、E GPa、I cm⁴。
+- 使用 Euler–Bernoulli 梁直接刚度法，所有载荷断点处设置节点，内铰共享位移但释放左右转角；一致节点荷载和解析区间内力/挠度表达式。剪力正向上、正弯矩绘于下方受拉侧、位移向上为正，集中力/力矩处保留左右极限。
+- 显示支反力、最大内力、最大挠度、截面探针、自动放大的变形以及空间曲线 CSV。刚度矩阵奇异时拒绝给出结果；过大挠度/转角与负向支反力提示适用范围。
+- V2.0 时模型为线弹性、小变形、直梁横向受力（V2.1 已加入方向约束与轴向刚度），仍不支持斜向外加载荷分解、框架、桁架、接触支座脱离、非线性或三维通用有限元；原三维梁弯曲与组合变形实验保留。两种梁模块区分：原梁实验是三维单点加载，通用梁是二维问题自由建模与内力分析。
+- 通用梁采用临时页面状态；切换实验后保留当次模型，刷新后恢复示例。源码、单文件离线版同时包含通用梁。
 
-The direct prescribed `Qdot'(x)` capability remains only a reduced-order surrogate/V&V interface. Chemical reaction energy is not silently counted both through composition-dependent absolute species energy and through an independent heat-release source.
+## V1.9 梁载荷位置与组合变形工况
+- 简支梁与悬臂梁支持改变单个集中力的位置，默认跨中/自由端；静态计算、加载箭头、支反力、剪力/弯矩/挠曲线与截面探针联动。
+- 改变位置时保留当前载荷（超过适用上限则自动减载），历史曲线重新开始。简支梁位置 1–99%，悬臂 1–100%，避免支座重合的退化工况。
+- 拉弯、压弯、弯扭、拉扭、压扭、拉弯扭、压弯扭与自定义工况；轴力拉正压负，目标载荷同比例加载。
+- 压缩组合采用一阶小变形理论；压力不超过理想悬臂 Euler 临界力的 10%，并受材料和小变形界限限制。该限制不是工程安全系数，不模拟二阶 P–Δ、失稳或组合断裂。
 
-## Deliberately Gated Items
+## V1.8 组合变形与交付优化（历史记录）
+- 新增第七项组合变形：一端固支实心圆轴，端部轴向拉力 N（非负）、纯弯矩 M、扭矩 T（可正负），三者按同一载荷比例加载；可设为零以研究拉扭、弯扭、拉弯及拉弯扭。
+- 圆轴截面 A、I、Jp；σx=N/A−My/I，τ=Tρ/Jp；局部平面应力求主应力、方向及最大切应力。第一、第二强度理论展示拉伸形式，第三为 Tresca、第四为 von Mises；可切换自动最大 Mises 边缘、上下缘以及轴心。延性材料按 Mises 屈服停载，脆性按主应力拉压强度和剪切上限停载，线弹性按输入区间停载；同时限制小转角、小应变，不推断组合塑性、失稳、损伤或断裂。计算为一阶解析解，末端局部效应与几何非线性忽略。
+- 组合变形独立显示应力状态 / 强度理论 / 载荷变形，响应曲线和莫尔圆可切换。莫尔圆只对应当前观察点（不是一般六分量应力张量工具）。CSV 附带每次记录的组合受力和观察点应力。观察点变化不重置载荷。
+- 梁实验新增剪力图和弯矩图，跨中剪力跃变保留左右极限；截面探针在三维梁和图上联动。V1.8 当时仅支持简支跨中力和悬臂端力，V1.9 已扩展。
+- 扭转新增沿半径的剪应力曲线，弹性线性规律及塑性阶段的分段本构可直接观察。固定色标默认使用材料相应应力范围，相对色标可选；弯曲采用正负发散色标。组合 Mises 着色仅作应力观察，脆性材料并非由 Mises 决定破坏。图表使用量级自适应整洁刻度。
+- 自定义材料库支持带版本 JSON 导出、导入；全文件校验，跳过同名材料、不覆盖，保存前检查容量。文件协议下浏览器存储策略可能不同，请使用 JSON 备份。
+- 新增可选一屏工作台（大屏三栏允许列内滚动，小屏自然滚动）及计算原理折叠。保留标准、紧凑、专注模式和可拖分隔条；调整梁支座耳板侧向几何间隙，未宣称所有装配和极端尺寸都通过碰撞检查。
+- 单文件离线 HTML 已内联 Three.js、控制器、CSS 和应用逻辑。保留模块化源码，离线版不依赖 Python 或网络。此版本运行了 Node 解析回归及浏览器交互检查，浏览器测试运行于 Chromium 软件渲染回退环境；尚未完成真实 GPU、Safari、实体触控设备、file:// 本地协议实机验证和真实实验数据校准。
 
-The following items are intentionally **not guessed**:
+## V1.7 自定义材料库
+- 预设低碳钢与灰铸铁保留。新增浏览器本地材料库，可创建、修改、删除、保存并在全部实验间复用，最多 100 项。选择自定义材料会重新开始实验；刷新会恢复最近应用的自定义材料。数据仅保存在当前浏览器，不跨设备同步。
+- 统一输入单位：E 用 GPa，应力用 MPa，总工程应变用 %；内部统一 MPa 和无量纲应变。材料类型限于均匀、各向同性、率无关的教学本构。真实 Abaqus 金属塑性材料可能要求真应力与塑性应变，这里并非该输入格式。
+- 校验 E > 0、−1 < ν < 0.5；G = E/[2(1+ν)]，体积模量 Kv = E/[3(1−2ν)] 自动计算。允许负泊松比在稳定范围内；对异常范围、缺数据来源提供提示。
+- 线弹性：输入轴向和剪切适用应变区间；仅运行至该上限，不猜测屈服或破坏。
+- 延性：输入屈服强度、抗拉峰值、峰值工程应变、断裂工程应变与断裂前工程应力。采用连续分段工程应力插值，不复制低碳钢屈服平台。校验强度/应变的顺序及弹性应变相容性。轴压可选末端压缩数据；剪切/扭转可选断裂前剪应力与剪应变。无对应数据时，按对称屈服及 von Mises 剪切屈服极限停止，不推断塑性或断裂。压缩末端数据不代表破坏。
+- 脆性：线弹性至独立拉、压强度，剪切可输入实测极限或明确采用最大主应力假设（纯剪切主应力 ±τ，取较小的拉压强度）。断裂应变由强度与模量计算；裂面为示意，不能由材料名称预测。
+- 自定义梁弯曲分别限制受拉和受压侧的边缘应力；压杆稳定根据压缩适用范围、屈服或压缩强度与 Euler 临界力比较。仍不求解非线性弯曲及后屈曲幅值。
+- CSV 包含自定义名称、本构类型和参数快照。材料来源为用户自述，通过一致性校验不能证明材料真实存在或属性准确；输入范围为教学模型的适用范围，不是一般材料的物理上限。所有内置示例为教学参数，非指定材料牌号实测值。
+- 理论依据：R. Kouhia, Introduction to materials modelling, 2022（各向同性弹性稳定性与模量关系）：https://webpages.tuni.fi/rakmek/jmm/mat_mod_lecture_notes_2022_09_19.pdf ；D. Roylance, Yield and Plastic Flow（von Mises 纯剪切屈服）：https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06%3A_Yield_and_Fracture/6.01%3A_Yield_and_Plastic_Flow 。
 
-1. `C10H22` thermochemistry compatible with the frozen teacher/CHEMKIN convention; authoritative external n-decane mechanisms have been identified as candidates for a future **separate model-extension branch**, but they are not promoted into the teacher path (`docs/c10h22_external_thermochemistry_candidates.md`);
-2. the dimensional mapping needed to turn photographed Eq. 11.26 into the exact `d(delta q)/dx` energy-source input;
-3. a production variable-thermochemistry Steger-Warming energy correction and a numerical Eq. 11.44 epsilon policy;
-4. the missing Cao Case 2 spatial geometry/composition/source information required for formal reproduction;
-5. source-compatible isolator/shock-train state variables and geometry required to attach the detailed Cao Table 3-1 classifier to the current integrated production path.
+## V1.6 工作台与数学排版
+- 依实验台实际可用宽度自动适配三栏、双栏和单栏；短屏幕优先保障加载操作空间。
+- 可折叠目录、拖动（或键盘左右键）调整分隔条，并切换标准、紧凑、专注实验模式。双击分隔条恢复比例；布局按钮恢复全部布局设置，不改变实验状态。
+- 布局设置本地保存；模型、载荷、实验参数和力学计算不变。
+- 公式采用原生 MathML，参数标签、计算结果和解释中的下标采用数学排版，无需外部网络资源。
 
-Teacher Eqs. 11.42-11.44 Steger-Warming are retained as a separately audited source-transcription path. Their classic closed form is valid in the calorically-perfect constant-property limit, but the examined teacher/Cao sources do not provide a defensible correction for the project's variable `cp(T,Y)` plus absolute species-energy formulation. External peer-reviewed CFD literature does contain generalized Steger--Warming / real-gas / thermally-perfect-mixture formulations, but those methods have not yet been proven algebraically compatible with this repository's three-equation algebraic-composition state and absolute species-energy convention. The integrated variable-thermochemistry solver therefore remains on Rusanov rather than importing a non-equivalent energy-reference fix. See `docs/steger_warming_extension_literature.md`.
+## 启动
+双击 dist/mechanics-lab-offline.html 即可使用（浏览器须支持现代 JavaScript 和 Canvas；WebGL 不可用时使用软件渲染）。
+模块化开发版可按下面的方法启动。
+无需安装依赖或数据库，Three.js r180 和 OrbitControls 已随项目分发（MIT）。
+在项目目录执行 `python3 -m http.server 8080 --directory dist`，打开 http://localhost:8080/。
+静态站点部署目录为 dist。不要直接以 file:// 打开模块化 dist/index.html；双击使用独立离线 HTML。
+运行验算：`node tests.mjs`（Node 18+）。重新生成单文件：`node scripts/build-offline.mjs`（需先提供 esbuild，亦可传 esbuild 可执行文件路径作为参数）。
 
-## Mentor Dashboard
+## 使用
+左栏选择轴向拉伸、轴向压缩、连接件剪切、圆轴扭转、梁弯曲、通用梁分析、组合变形、压杆稳定。
+调整材料、尺寸、边界条件；更改参数将重新开始实验。加载滑块分段映射，使钢弹性短段更容易操作；
+也可直接输入工程应变百分数、圆轴表面剪应变百分数或 kN。
+三维模型支持鼠标拖动、滚轮、触屏 OrbitControls 操作，并提供正、侧、俯及初始视角；
+真实变形与倍率显示分离，塑性阶段不进一步放大；视觉几何必要时限幅。
+弹性阶段可卸载，塑性和破坏后只能单调加载或更换试件，不模拟塑性卸载、循环硬化。
+CSV 为计算状态记录而非物理实验记录。
 
-An Apple-style mentor dashboard is available locally and through the deployed Render service for reviewing accepted results and running frozen project-defined cases without exposing scientifically gated controls.
+## 计算和材料模型
+单位 N、mm、MPa、rad，按需转为 kN、GPa、N·m、度。
+所有材料参数是教学假设，并非牌号保证值或实测数据：
+低碳钢 E=206 GPa、ν=.30、名义屈服 235 MPa、名义抗拉峰值 410 MPa、名义断裂应变 .26；
+灰铸铁 E=100 GPa、ν=.25、拉伸极限 180 MPa、压缩极限 650 MPa。参数 E、ν 可调整。
+钢轴向分段工程应力—工程应变曲线：弹性斜率 E，屈服平台至 2.5%，再线性强化；
+拉伸 16% 时达名义应力峰值，然后名义应力降至 300 MPa、26% 断裂。钢压缩在 32% 停止教学加载，不显示脆断。
+弹性横向应变为 −νε；塑性横向近似体积守恒，钢颈缩与鼓形额外局部几何仅为现象示意。
+铁拉/压采用线弹性至设定强度的脆断假设。断裂后作用力归零，保留破坏瞬间名义应变而非夹具真实行程。
+钢剪切屈服阈值 fy/√3，后续平台及硬化为教学假设，32% 表面剪应变为示意断裂阈值。
+铁剪切与扭转采用理想主拉应力达到名义抗拉强度的教学破坏判据；连接件直接剪切真实受力复杂。
+实心圆轴弹性 Jp=πd^4/32, τ=Tρ/Jp, φ=TL/(GJp)；钢塑性剪应力沿径向逐点计算，T=∫2π τ(r)r² dr。
+直接剪切采用均匀平均 τ=V/(nA)，γ=τ/G（弹性）。板间错动仅示意；无接触、挤压、销钉弯曲求解。
+弯曲采用 Euler–Bernoulli 小挠度梁解析式，七种工程截面、简支或悬臂任意内部位置的单个集中力（悬臂另含自由端）；
+最大应力或 w/L=2.5% 之一达到上限即停止。着色为解析截面弯曲正应力，不是 FEA。
+屈曲采用 Euler Pcr=π²EI/(KL)²，理想均匀弹性直圆杆，K=1,2,0.5,约0.699；
+强度先达到上限不展示弹性屈曲；达到临界载荷后只展示第一模态示意，不计算非线性幅值。
+试件外形在过端部、边界条件、标距及细长构件视觉比例方面有教学简化。
+断口：铸铁拉伸近横断、钢拉伸杯锥断口、铸铁压缩近斜断、钢扭转近横断、铸铁扭转近45°螺旋（圆周斜面连续近似 + 接缝）。
+断裂表面为互补示意网格，断后间隔为便于观察的人为分离，不是求解裂纹扩展或断后运动。
+理论公式基于基础材料力学；开发提示词所列假设数据与标准解析式为验算依据，未引用或复制教材插图。
 
-```bash
-python -m pip install -e ".[dev]"
-python tools/mentor_dashboard.py
-```
+## 结构
+- dist/physics.mjs：材料参数、公式、限值、控制量映射
+- dist/render.mjs：Three.js 场景、参数化网格、灯光、载荷和支承
+- dist/software.mjs：WebGL 初始化失败时，利用相同三维网格、逐像素深度测试与平滑光照进行 Canvas CPU 渲染
+- dist/app.mjs：界面、状态、曲线、实验操作和导出
+- dist/style.css、dist/index.html：布局及界面
+- dist/vendor/：Three.js r180 与许可
+- tests.mjs：解析验算、边界与有限性测试
 
-The local dashboard opens at `http://127.0.0.1:8765`; the deployed service uses the same Python entry point. It includes overview, H2 baseline, 20/40/80 grid trend, normalized conservation diagnostics, P12 response/continuation evidence, the accepted P13 `C_m` sensitivity as a read-only result, provenance/blockers, controlled run buttons, downloadable run artifacts, runtime provenance, and SHA-256 integrity records. Render-generated artifacts are transient and do not become frozen evidence until intentionally incorporated into the repository evidence workflow. See `docs/mentor_dashboard.md` for the scientific/UI boundary and usage details.
+## 核验与局限
+Node 验算覆盖 6 实验×2 材料×101 加载点、双剪对比、梁挠度、Euler K、断裂、零载荷、单位。
+基准拉伸 d=12 mm、L=60 mm、E=100 GPa、ΔL=0.054 mm：ε=0.0009、σ=90 MPa、F=10.179 kN。
+云端 Chrome WebGL 2 初始化失败；Canvas 真三维回退已通过页面加载、材料切换、扭断、旋转及曲线联动的手工观察。
+Canvas 采用深度排序而非 GPU 深度缓存，透明件或重叠部件可能有绘制顺序局限。
+尚未在实体手机浏览器、真实 WebGL GPU 或低性能设备做专项性能测试。
+本版纯扭转及组合变形仅支持实心圆轴（梁弯曲已支持圆管、矩形箱等七种截面）；原三维梁弯曲实验尚未实现移动载荷动力学、多点/均布载荷（V2.0 通用梁工作台已实现静态多点及均布载荷）、组合塑性卸载、非线性接触/有限元及后屈曲求解。
+下一步建议：用实际实验数据校准本构，完善不同试件及加载方式，接入实测数据曲线对比，集成力学研习室原站。
 
-## Key Evidence Records
+## V1.1 三维视觉改版
+依据用户提供的铸铁拉伸 HTML 示例，保留 V1.0 材料参数、本构和求解模块，不照搬示例的 200 MPa 假设。
+- 改为浅色点阵实验台，轴向试件默认斜立显示，弯曲与剪切独立构图，并将坐标轴改为角落的小型随动指示。
+- 重建缩颈试件的平滑肩部、夹持端，使用三维圆柱和圆锥载荷箭头；保留可选原形和稀疏标距线。
+- WebGL 使用 Three.js 光照及镜面高光；Canvas 使用视空间背面剔除、法向量漫反射与高光、面片深度排序。Canvas 仍是软件三维渲染，不能保证和 GPU 效果逐像素一致。
+- 断裂表面增加确定性的粗糙几何。脆断后释放弹性显示变形并分离，断口粗糙纹理、断后间距以及放大几何均为教学视觉近似。
+- 灰铸铁拉伸切换时默认显示 50 倍弹性变形；计算值不变，必要时限幅，极细压杆直径适当放大以便观察。
+V1.1 再次通过全部力学测试；云端浏览器人工复查了拉伸试件、铸铁拉断、圆轴扭转的螺旋断口，以及弯曲试件画面。未在实体移动设备或真实 WebGL GPU 上验证新版光效。
 
-- `paper/main_paper_zh.md` — continuously maintained project paper; Word/PDF are release snapshots derived from this canonical source
+## V1.2 实验工作台与加载控制
+- 点阵底纸改为更清晰的灰绿色网点，桌面宽屏并列显示试件与响应曲线、下方集中加载控制；窄屏按模型、加载、曲线排序。
+- 默认手动模式：拖动分段映射滑块、输入目标物理量并应用、逐步加载/减载；可输入物理单步量，留空使用自适应步长；弹性段支持卸载至零。
+- 自动模式：选择 0.5×、1×、2× 加载速度，开始/暂停；切换回手动立即停止自动加载，破坏后需重新实验。
+- 保留原材料与解析计算模型，既有全部力学测试通过，云端浏览器验证了手动应变 0.09% 的灰铸铁拉伸（90 MPa，10.179 kN）以及自动加载直到断裂。GPU WebGL 和实体移动设备仍待独立确认。
 
-- `docs/verification_methodology.md` — verification/validation separation, grid-refinement and GCI claim policy, and primary public references
-- `docs/peer_reviewed_cross_validation.md` — supporting peer-reviewed scramjet model-family cross-validation with explicit non-substitution boundaries
-- `docs/steger_warming_extension_literature.md` — generalized real-gas/reactive FVS literature audit and production-adoption gate
-- `cases/studies/data/supporting_peer_reviewed_literature.json` — machine-readable literature-role ledger
-- `docs/development_roadmap.md`
-- `docs/teacher_reference_alignment.md`
-- `docs/teacher_steger_warming_source_audit.md`
-- `docs/p12_project_defined_mode_transition_foundation.md`
-- `docs/p12_cao_source_mode_criteria.md`
-- `docs/p12_cao_criterion_application.md`
-- `cases/studies/data/p11_4_project_defined_h2_smoke_acceptance.json`
-- `cases/studies/data/p11_4_grid_convergence_acceptance.json`
-- `cases/studies/data/p11_4_cao_case2_evidence_gate.json`
-- `cases/studies/data/p12_project_defined_response_sweep_acceptance.json`
-- `cases/studies/data/p12_thermal_throat_continuation_acceptance.json`
-- `cases/studies/data/p12_thermal_throat_grid_sensitivity_acceptance.json`
-- `cases/studies/data/p13_teacher_mixing_constant_sensitivity_acceptance.json`
-- `cases/studies/data/p14_inlet_mach_sensitivity_definition.json` — preregistered P14 definition; not an acceptance record
-- `cases/studies/data/p12_cao_mode_criterion_source.json`
-- `cases/studies/data/teacher_cao_case2_source.json`
-- `cases/studies/data/teacher_reference_alignment.json`
 
-## Supporting V&V Work
+## V1.3 真实连接与光滑试件
+- 所有实验默认关闭教学辅助线，用户可按需开启；材质加亮、圆周增加细分，梁面分别构造连续法向，保持矩形截面的实际棱边。
+- 新增双耳式铰支座、贯穿销轴、挡圈、底板和紧固件；固定端采用夹具和螺栓固定底板；简支梁采用铰支与滚动支承，悬臂梁采用固定夹具。
+- 单剪和双剪由实际开孔的圆头连接板及贯穿销轴建模，断后分离为对应剪切面处的销轴段。几何示意并非真实设备精确 CAD，也未求解连接接触和摩擦。
+- CPU 回退改为带逐像素深度缓存的三角形光栅化和顶点光照插值，消除旧的面片排序遮挡伪影；GPU 继续使用 Three.js。
+- 宽屏使用实验台、实时数据与曲线、实验参数与计算原理三个独立紧凑列；窄屏自适应排列。浏览器验证了压缩、扭转、弯曲、剪切、混合约束压杆的模型和加载，原有解析力学测试全部通过。未在实体移动设备及真实 WebGL GPU 环境中进行性能专项验证。
 
-The NASA Burrows-Kurkov and Jin/Liu evidence chains remain supporting V&V assets. They improve solver verification, provenance, and reduced-order benchmarking, but they do not replace the teacher-provided model or permit stronger source-reproduction claims than the available evidence supports.
+## V1.4 弯曲支座与销轴透视
+- 简支梁两端采用圆角且带曲线过渡的一体式轴承座、实际开孔的连接耳、贯穿销轴、轴套及带螺栓的底板。左侧固定铰支座，右侧可动铰支座的销轴座安装在双滚子滑动承台上，以区分约束自由度。端部连接耳跟随梁端截面转角；线弹性小挠度解析模型未计入滚动接触和梁轴线长度变化，故未求解滚动承台的实际位移。
+- 悬臂梁用带真实矩形开口的圆角夹持座、紧固件和加强肋表示固定端。支座为教学用三维装配体，而非特定试验机的实测 CAD。
+- 剪切实验工具栏新增“透视销轴”；勾选后连接板半透明并保留边缘和孔轮廓，销轴仍为实体。销轴在剪切界面附近以平滑过渡展示相对错动；断裂时单剪形成两段、双剪形成三段，断面细微粗糙示意。切换透视不会重置载荷、历史曲线或断裂状态。
+- 未改变轴向拉伸、压缩、扭转、压杆稳定及原有力学计算。六类实验解析验算全通过，云端软件渲染实测简支梁加载、悬臂固定夹持、单剪和双剪透视断裂、透视关闭状态保留；真实移动设备和 WebGL GPU 未专项测试。
 
-## Development Philosophy
-
-Correctness > verifiability > readability > extensibility > performance.
-
-Every physical model and scientific claim is introduced independently, source-traced where applicable, and tested before stronger claims are allowed. Missing evidence is recorded as a blocker rather than filled with invented parameters.
+## V1.5 自由轨迹球与工程截面
+- 拉伸、压缩、扭转与压杆稳定采用相机局部虚拟轨迹球，允许连续翻越极点、任意翻转；保留正投影预设、视角复位、滚轮与双指缩放。弯曲和剪切仍保留原有轨道控制。
+- 梁截面包括矩形、工字/H 型、T 型、槽形、实心圆、圆管与矩形箱形。实体截面轮廓及中空孔洞与分析几何一致，截面尺寸可为观察而放大；计算始终使用输入真实尺寸。教学夹持与支座不是具备接触求解的实体试验机。
+- 形心、截面积、关于形心 z 轴的截面惯性矩、上下缘抵抗矩、抗弯刚度、应力及挠度共同随截面与尺寸更新。槽形截面采用通过剪切中心加载、无扭转的平面弯曲假设；未考虑局部屈曲、翘曲、剪切变形或非线性破坏。铸铁弯曲教学上限采用保守的等幅拉压应力限制。
+- 验算七种截面、上下缘应力、挠度与两类支承/两类材料的 101 个加载点；轨迹球连续翻转保持相机至目标距离与注视方向。云端软件渲染预览验证拉伸、压缩、压杆稳定自由旋转，工字梁、T 梁与圆管切换和载荷联动。真实移动设备与 WebGL GPU 尚未专项实测。

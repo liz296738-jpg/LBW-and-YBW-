@@ -1,0 +1,10 @@
+PASS: 6 experiments × 2 materials × 101 loading points; axial reference 90 MPa / 10.179 kN; compression sign; torsion identities; double shear; beam solutions; Euler K; rupture and zero-load.
+PASS: seven section properties, centroid, signed edge stress and deflection limits (2 materials × 2 supports × 101 points); continuous free-camera rotation without polar limits.
+PASS: V1.7 validation, 6 custom definitions × 6 experiments × 101 loading points, failure/elastic limits, asymmetric bending caps, persistence and corrupt-data rejection.
+PASS: combined 8 load cases × 2 presets × 4 probes × 101 points; 6 custom models; strength theory, displacement, sign, fixed scale, nice ticks, beam jumps, JSON atomic validation.
+PASS: V1.9 210 beam cases, static equilibrium, load jumps, boundary conditions, displacement and moment extrema; 8 combination presets × 2 materials, signed loading, compression applicability limit.
+PASS: explicit custom load definition, zero inactive components, direction, magnitude bounds, signed calculation.
+PASS: general beam analytic point/UDL/couple, cantilever, continuous and internal hinge; 100 mixed load cases, equilibrium, V/M derivatives, hinge release, mechanism and invalid input rejection.
+PASS: support replacement across 9 pairings, same-position loads preserved, fixed/roller reaction check, movement preview immutability, inner hinge preservation.
+PASS: 18 inclined link/roller cases, horizontal-only constraint, guide, axial force, equilibrium, continuity vs hinge, 25 support replacement combinations.
+PASS: 46 independently derived beam reference cases; 20 MDL/JSON round trips; 18 invalid tests; exact critical points.

@@ -1,0 +1,44 @@
+{
+  "schema": "mechanics.beam",
+  "version": 1,
+  "units": {
+    "length": "m",
+    "force": "kN",
+    "modulus": "GPa",
+    "area": "cm2",
+    "inertia": "cm4",
+    "moment": "kN*m",
+    "load": "kN/m"
+  },
+  "model": {
+    "L": 8,
+    "E": 206,
+    "I": 8000,
+    "A": 100,
+    "components": [
+      {
+        "id": 1,
+        "kind": "fixed",
+        "x": 0
+      },
+      {
+        "id": 2,
+        "kind": "hinge",
+        "x": 4
+      },
+      {
+        "id": 3,
+        "kind": "roller",
+        "x": 8,
+        "angle": 90
+      },
+      {
+        "id": 4,
+        "kind": "point",
+        "x": 6,
+        "value": 8,
+        "fx": 0
+      }
+    ]
+  }
+}

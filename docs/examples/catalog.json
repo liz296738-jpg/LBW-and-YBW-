@@ -1,0 +1,945 @@
+[
+  {
+    "modelId": "simple",
+    "modelVersion": 1,
+    "title": "简支 · 集中力",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "simple"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 6,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 6,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "point",
+            "x": 3,
+            "value": 12,
+            "fx": 0
+          }
+        ]
+      }
+    },
+    "expectedResults": null,
+    "reference": "原版示例；详见 legacy 测试与文档",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "旧版示例，回归验证 PASS"
+  },
+  {
+    "modelId": "triangular",
+    "modelVersion": 1,
+    "title": "简支 · 三角形荷载",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "triangular"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 6,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 6,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "linear",
+            "x": 0,
+            "value": 0,
+            "end": 6,
+            "endValue": 6
+          }
+        ]
+      }
+    },
+    "expectedResults": null,
+    "reference": "原版示例；详见 legacy 测试与文档",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "旧版示例，回归验证 PASS"
+  },
+  {
+    "modelId": "angled",
+    "modelVersion": 1,
+    "title": "简支 · 斜向集中力",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "angled"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 6,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 6,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "point",
+            "x": 3,
+            "value": 12,
+            "fx": 8
+          }
+        ]
+      }
+    },
+    "expectedResults": null,
+    "reference": "原版示例；详见 legacy 测试与文档",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "旧版示例，回归验证 PASS"
+  },
+  {
+    "modelId": "uniform",
+    "modelVersion": 1,
+    "title": "简支 · 均布荷载",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "uniform"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 6,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 6,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "udl",
+            "x": 0,
+            "value": 4,
+            "end": 6
+          }
+        ]
+      }
+    },
+    "expectedResults": null,
+    "reference": "原版示例；详见 legacy 测试与文档",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "旧版示例，回归验证 PASS"
+  },
+  {
+    "modelId": "cantilever",
+    "modelVersion": 1,
+    "title": "悬臂 · 混合荷载",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "cantilever"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 6,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "fixed",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "point",
+            "x": 6,
+            "value": 8,
+            "fx": 0
+          },
+          {
+            "id": 3,
+            "kind": "udl",
+            "x": 0,
+            "value": 3,
+            "end": 4
+          }
+        ]
+      }
+    },
+    "expectedResults": null,
+    "reference": "原版示例；详见 legacy 测试与文档",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "旧版示例，回归验证 PASS"
+  },
+  {
+    "modelId": "overhang",
+    "modelVersion": 1,
+    "title": "外伸梁",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "overhang"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 8,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 5,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "point",
+            "x": 8,
+            "value": 10,
+            "fx": 0
+          },
+          {
+            "id": 4,
+            "kind": "udl",
+            "x": 1,
+            "value": 3,
+            "end": 5
+          }
+        ]
+      }
+    },
+    "expectedResults": null,
+    "reference": "原版示例；详见 legacy 测试与文档",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "旧版示例，回归验证 PASS"
+  },
+  {
+    "modelId": "continuous",
+    "modelVersion": 1,
+    "title": "连续梁 · 三支座",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "continuous"
+    ],
+    "difficulty": "进阶",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 8,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 4,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "roller",
+            "x": 8,
+            "angle": 90
+          },
+          {
+            "id": 4,
+            "kind": "udl",
+            "x": 0,
+            "value": 5,
+            "end": 8
+          }
+        ]
+      }
+    },
+    "expectedResults": null,
+    "reference": "原版示例；详见 legacy 测试与文档",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "旧版示例，回归验证 PASS"
+  },
+  {
+    "modelId": "linkDemo",
+    "modelVersion": 1,
+    "title": "铰支 · 斜链杆",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "linkDemo"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 6,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "link",
+            "x": 6,
+            "angle": 45
+          },
+          {
+            "id": 3,
+            "kind": "point",
+            "x": 3,
+            "value": 12,
+            "fx": 0
+          }
+        ]
+      }
+    },
+    "expectedResults": null,
+    "reference": "原版示例；详见 legacy 测试与文档",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "旧版示例，回归验证 PASS"
+  },
+  {
+    "modelId": "guideDemo",
+    "modelVersion": 1,
+    "title": "水平导向 · 滑动固定端",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "guideDemo"
+    ],
+    "difficulty": "进阶",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 6,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "guide",
+            "x": 6
+          },
+          {
+            "id": 3,
+            "kind": "point",
+            "x": 3,
+            "value": 12,
+            "fx": 0
+          }
+        ]
+      }
+    },
+    "expectedResults": null,
+    "reference": "原版示例；详见 legacy 测试与文档",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "旧版示例，回归验证 PASS"
+  },
+  {
+    "modelId": "gerber",
+    "modelVersion": 1,
+    "title": "内铰组合梁",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "gerber"
+    ],
+    "difficulty": "进阶",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 8,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "fixed",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "hinge",
+            "x": 4
+          },
+          {
+            "id": 3,
+            "kind": "roller",
+            "x": 8,
+            "angle": 90
+          },
+          {
+            "id": 4,
+            "kind": "udl",
+            "x": 0,
+            "value": 4,
+            "end": 8
+          }
+        ]
+      }
+    },
+    "expectedResults": null,
+    "reference": "原版示例；详见 legacy 测试与文档",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "旧版示例，回归验证 PASS"
+  },
+  {
+    "modelId": "endMoment",
+    "modelVersion": 1,
+    "title": "简支 · 端部力偶",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "endMoment"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 4,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 4,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "couple",
+            "x": 4,
+            "value": 8
+          }
+        ]
+      }
+    },
+    "expectedResults": {
+      "R:0:R": 2,
+      "R:1:R": -2,
+      "P:4:left:M": 8
+    },
+    "reference": "ΣM0=0; M(L-)=C",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "新增独立参考验证 PASS"
+  },
+  {
+    "modelId": "reverseTriangle",
+    "modelVersion": 1,
+    "title": "简支 · 反向三角形",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "reverseTriangle"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 4,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 4,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "linear",
+            "x": 0,
+            "value": 0,
+            "end": 4,
+            "endValue": -6
+          }
+        ]
+      }
+    },
+    "expectedResults": {
+      "R:0:R": -4,
+      "R:1:R": -8,
+      "P:2:left:V": -1,
+      "P:2:left:M": -6
+    },
+    "reference": "上向12@8/3",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "新增独立参考验证 PASS"
+  },
+  {
+    "modelId": "trapezoid",
+    "modelVersion": 1,
+    "title": "简支 · 梯形载荷",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "trapezoid"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 4,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 4,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "linear",
+            "x": 0,
+            "value": 2,
+            "end": 4,
+            "endValue": 6
+          }
+        ]
+      }
+    },
+    "expectedResults": {
+      "R:0:R": 6.666666666666667,
+      "R:1:R": 9.333333333333334,
+      "P:2:left:V": 0.6666666666666666,
+      "P:2:left:M": 8
+    },
+    "reference": "均布8@2 + 三角8@8/3",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "新增独立参考验证 PASS"
+  },
+  {
+    "modelId": "signedLinear",
+    "modelVersion": 1,
+    "title": "简支 · 变号线性荷载",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "signedLinear"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 4,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 4,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "linear",
+            "x": 0,
+            "value": 3,
+            "end": 4,
+            "endValue": -3
+          }
+        ]
+      }
+    },
+    "expectedResults": {
+      "R:0:R": 2,
+      "R:1:R": -2,
+      "P:2:left:V": -1,
+      "P:2:left:M": 0
+    },
+    "reference": "积分总力0，外力矩+8",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "新增独立参考验证 PASS"
+  },
+  {
+    "modelId": "mixedOverlap",
+    "modelVersion": 1,
+    "title": "简支 · 重叠分布荷载",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "mixedOverlap"
+    ],
+    "difficulty": "基础",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 4,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "pin",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "roller",
+            "x": 4,
+            "angle": 90
+          },
+          {
+            "id": 3,
+            "kind": "udl",
+            "x": 0,
+            "value": 2,
+            "end": 3
+          },
+          {
+            "id": 4,
+            "kind": "udl",
+            "x": 1,
+            "value": 4,
+            "end": 4
+          }
+        ]
+      }
+    },
+    "expectedResults": {
+      "R:0:R": 8.25,
+      "R:1:R": 9.75,
+      "P:2:left:V": 0.25,
+      "P:2:left:M": 10.5
+    },
+    "reference": "6@1.5与12@2.5",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "新增独立参考验证 PASS"
+  },
+  {
+    "modelId": "hingePoint",
+    "modelVersion": 1,
+    "title": "内铰 · 右跨集中力",
+    "knowledgeTags": [
+      "材料力学",
+      "直梁",
+      "内力图",
+      "hingePoint"
+    ],
+    "difficulty": "进阶",
+    "modelData": {
+      "schema": "mechanics.beam",
+      "version": 1,
+      "units": {
+        "length": "m",
+        "force": "kN",
+        "modulus": "GPa",
+        "area": "cm2",
+        "inertia": "cm4",
+        "moment": "kN*m",
+        "load": "kN/m"
+      },
+      "model": {
+        "L": 8,
+        "E": 206,
+        "I": 8000,
+        "A": 100,
+        "components": [
+          {
+            "id": 1,
+            "kind": "fixed",
+            "x": 0
+          },
+          {
+            "id": 2,
+            "kind": "hinge",
+            "x": 4
+          },
+          {
+            "id": 3,
+            "kind": "roller",
+            "x": 8,
+            "angle": 90
+          },
+          {
+            "id": 4,
+            "kind": "point",
+            "x": 6,
+            "value": 8,
+            "fx": 0
+          }
+        ]
+      }
+    },
+    "expectedResults": {
+      "R:0:R": 4,
+      "R:0:C": 16,
+      "R:1:R": 4,
+      "P:4:left:M": 0,
+      "P:6:left:M": 8
+    },
+    "reference": "右跨简支，铰力4",
+    "conditions": "水平等截面线弹性小变形；理想双向支座",
+    "testStatus": "新增独立参考验证 PASS"
+  }
+]
