@@ -1,0 +1,124 @@
+{
+  "schema": "mechanics.structure",
+  "version": 2,
+  "units": {
+    "length": "m",
+    "force": "kN",
+    "elasticModulus": "GPa",
+    "area": "cm2",
+    "inertia": "cm4",
+    "moment": "kN*m",
+    "angle": "deg"
+  },
+  "nodes": [
+    {
+      "id": "A",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "B",
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "C",
+      "x": 4,
+      "y": 4
+    },
+    {
+      "id": "D",
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "members": [
+    {
+      "id": "AB",
+      "startNode": "A",
+      "endNode": "B",
+      "type": "truss2d",
+      "material": "Steel",
+      "section": "S1"
+    },
+    {
+      "id": "BC",
+      "startNode": "B",
+      "endNode": "C",
+      "type": "truss2d",
+      "material": "Steel",
+      "section": "S1"
+    },
+    {
+      "id": "CD",
+      "startNode": "C",
+      "endNode": "D",
+      "type": "truss2d",
+      "material": "Steel",
+      "section": "S1"
+    },
+    {
+      "id": "DA",
+      "startNode": "D",
+      "endNode": "A",
+      "type": "truss2d",
+      "material": "Steel",
+      "section": "S1"
+    }
+  ],
+  "materials": [
+    {
+      "id": "Steel",
+      "E": 206
+    }
+  ],
+  "sections": [
+    {
+      "id": "S1",
+      "A": 100
+    }
+  ],
+  "supports": [
+    {
+      "id": "R1",
+      "node": "A",
+      "type": "pin"
+    },
+    {
+      "id": "R2",
+      "node": "B",
+      "type": "roller",
+      "normalDeg": 90
+    }
+  ],
+  "loads": [
+    {
+      "id": "F1",
+      "node": "D",
+      "caseId": "LC1",
+      "type": "force",
+      "system": "global",
+      "fx": 0,
+      "fy": -10
+    },
+    {
+      "id": "F2",
+      "node": "C",
+      "caseId": "LC1",
+      "type": "force",
+      "system": "global",
+      "fx": 0,
+      "fy": -10
+    }
+  ],
+  "loadCases": [
+    {
+      "id": "LC1"
+    }
+  ],
+  "analysis": {
+    "id": "Static",
+    "type": "linearStatic",
+    "caseId": "LC1"
+  }
+}

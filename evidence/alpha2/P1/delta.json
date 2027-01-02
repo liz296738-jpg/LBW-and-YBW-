@@ -1,0 +1,52 @@
+{
+  "changed": [
+    "package.json",
+    "README.md",
+    "dist/beam-precision.mjs",
+    "dist/general-beam.mjs",
+    "dist/index.html",
+    "dist/workspace.css",
+    "dist/workspace.mjs",
+    "scripts/preview.py",
+    "dist/planar/assembly.mjs",
+    "dist/planar/drawing.mjs",
+    "dist/planar/schema.mjs",
+    "dist/planar/solver.mjs",
+    "dist/planar/structure.schema.json",
+    "dist/planar/ui.mjs",
+    "dist/planar/validation.mjs"
+  ],
+  "added": [
+    "dist/decimal-sum.mjs",
+    "dist/truss/drawing.mjs",
+    "dist/truss/index.html",
+    "dist/truss/library.mjs",
+    "dist/truss/solver.mjs",
+    "dist/truss/style.css",
+    "dist/truss/ui.mjs",
+    "docs/alpha2/P0.md",
+    "docs/alpha2/P1.md",
+    "docs/alpha2/protocol.md",
+    "examples/truss/bridge.json",
+    "examples/truss/inclined.json",
+    "examples/truss/mechanism.json",
+    "examples/truss/offset.json",
+    "examples/truss/redundant.json",
+    "examples/truss/references.json",
+    "examples/truss/roller.json",
+    "examples/truss/roof.json",
+    "examples/truss/triangle.json",
+    "examples/truss/warren.json",
+    "examples/truss/zero.json",
+    "scripts/audit-alpha2-p0.mjs",
+    "scripts/audit-truss.mjs",
+    "scripts/check-alpha2-p0.cjs",
+    "scripts/check-truss.cjs",
+    "tests-alpha2-p0.mjs",
+    "tests-truss.mjs",
+    "预览实验室-V3.0-alpha2.cmd"
+  ],
+  "removed": [
+    "预览实验室-V3.0-alpha1.cmd"
+  ]
+}

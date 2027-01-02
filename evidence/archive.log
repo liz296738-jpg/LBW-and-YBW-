@@ -1,3 +1,7 @@
+
+> mechanics-virtual-lab@2.7.2-beta test:archive
+> node scripts/compare-archive.mjs
+
 Archive version 2.2-beta cases 46 cases with changes in actual 40 scalar comparisons 147
 Maximum absolute deltas by original field: {
   RA: 3.552713678800501e-14,

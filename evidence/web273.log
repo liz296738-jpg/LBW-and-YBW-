@@ -1,0 +1,11 @@
+chromium 149.0.7827.55
+{
+  input: [ [ 0, null ], [ 2, null ], [ 5, null ] ],
+  ok: true,
+  probeX: 3,
+  nodes: [ 0, 2, 5, 6 ],
+  note: '正竖向反力向上，正水平反力向右；内铰弯矩为零，普通支座不释放梁内弯矩。'
+}
+固定支座 #1x = 0 mRᵧ 0 kNRₓ 0 kNM -3 kN·m
+PASS reaction, CSV rows 123 SVG, V=0 score 100
+errors []

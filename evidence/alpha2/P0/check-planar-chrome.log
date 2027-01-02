@@ -1,0 +1,23 @@
+chrome 159.0.8154.113
+PASS 7 layouts, original entry, deformed curve
+PASS coordinates, material, section, normal, nodal load
+PASS connect by ID, add moment, add support, diagnostics, JSON download and import
+errors []
+page.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator('#confirm')
+    - locator resolved to <button id="confirm" class="primary">确认导入</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+    at click (C:\Users\ASUA\OneDrive\Desktop\西南科技大学工程力学\力学研习室-虚拟实验室\Mechanics-Virtual-Lab-V3.0-alpha2\scripts\check-planar.cjs:12:21)
+    at load (C:\Users\ASUA\OneDrive\Desktop\西南科技大学工程力学\力学研习室-虚拟实验室\Mechanics-Virtual-Lab-V3.0-alpha2\scripts\check-planar.cjs:16:84)
+    at async C:\Users\ASUA\OneDrive\Desktop\西南科技大学工程力学\力学研习室-虚拟实验室\Mechanics-Virtual-Lab-V3.0-alpha2\scripts\check-planar.cjs:50:41 {
+  log: [
+    "  - waiting for locator('#confirm')",
+    '    - locator resolved to <button id="confirm" class="primary">确认导入</button>',
+    '  - attempting click action',
+    '    - waiting for element to be visible, enabled and stable'
+  ],
+  name: 'TimeoutError'
+}

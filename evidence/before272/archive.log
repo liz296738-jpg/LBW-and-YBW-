@@ -1,0 +1,25 @@
+
+> mechanics-virtual-lab@2.7.1-beta test:archive
+> node scripts/compare-archive.mjs
+
+Archive version 2.2-beta cases 46 cases with changes in actual 40 scalar comparisons 147
+Maximum absolute deltas by original field: {
+  RA: 3.552713678800501e-14,
+  RB: 5.684341886080802e-14,
+  M: 2.842170943040401e-14,
+  w: 8.326672684688674e-17,
+  R: 7.105427357601002e-15,
+  C: 4.263256414560601e-14,
+  Mend: 2.842170943040401e-14,
+  Rx: 7.105427357601002e-15,
+  Nleft: 3.552713678800501e-15,
+  Nright: 1.7448878713438587e-15,
+  Rmid: 0,
+  Mmid: 0,
+  Mleft: 0,
+  Mright: 0,
+  Ry: 3.552713678800501e-15,
+  S: 7.105427357601002e-15,
+  jump: 2.842170943040401e-14
+}
+PASS same inputs, theory and limits, both result sets within their original reference bounds.

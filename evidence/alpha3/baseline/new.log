@@ -1,0 +1,228 @@
+✖ 13° 支座精确零与有效位 (12.5853ms)
+✖ 真实微力、相消、精度风险和对称 (6.4798ms)
+✖ 实际 SVG 方向 1,0 (11.2406ms)
+✖ 实际 SVG 方向 0,1 (1.9497ms)
+✖ 实际 SVG 方向 -1,0 (2.2154ms)
+✖ 实际 SVG 方向 0,-1 (1.9333ms)
+✖ 实际 SVG 方向 3,4 (1.924ms)
+✖ 实际 SVG 方向 -3,4 (1.7428ms)
+✖ 实际 SVG 方向 -3,-4 (1.8745ms)
+✖ 实际 SVG 方向 3,-4 (3.0919ms)
+✔ 交换起止点，已知受压 AD 朝 D (3.0905ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 1
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 261.2974
+
+✖ failing tests:
+
+test at tests-alpha3.mjs:9:1
+✖ 13° 支座精确零与有效位 (12.5853ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   -4.43882990469693e-16,
+  -   0,
+      2,
+  +   4.808904246238649e-16,
+  +   1.1102230246251564e-16
+  -   0,
+  -   0
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha3/tests-alpha3.mjs:11:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ -4.43882990469693e-16, 2, 4.808904246238649e-16, 1.1102230246251564e-16 ],
+    expected: [ 0, 2, 0, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests-alpha3.mjs:15:1
+✖ 真实微力、相消、精度风险和对称 (6.4798ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'fy')
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha3/tests-alpha3.mjs:22:44)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests-alpha3.mjs:24:76
+✖ 实际 SVG 方向 1,0 (11.2406ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(((U-u)*x-(V-v)*y)*(n??1)>0)
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha3/tests-alpha3.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests-alpha3.mjs:24:76
+✖ 实际 SVG 方向 0,1 (1.9497ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(((U-u)*x-(V-v)*y)*(n??1)>0)
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha3/tests-alpha3.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests-alpha3.mjs:24:76
+✖ 实际 SVG 方向 -1,0 (2.2154ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(((U-u)*x-(V-v)*y)*(n??1)>0)
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha3/tests-alpha3.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests-alpha3.mjs:24:76
+✖ 实际 SVG 方向 0,-1 (1.9333ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(((U-u)*x-(V-v)*y)*(n??1)>0)
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha3/tests-alpha3.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests-alpha3.mjs:24:76
+✖ 实际 SVG 方向 3,4 (1.924ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(((U-u)*x-(V-v)*y)*(n??1)>0)
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha3/tests-alpha3.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests-alpha3.mjs:24:76
+✖ 实际 SVG 方向 -3,4 (1.7428ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(((U-u)*x-(V-v)*y)*(n??1)>0)
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha3/tests-alpha3.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests-alpha3.mjs:24:76
+✖ 实际 SVG 方向 -3,-4 (1.8745ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(((U-u)*x-(V-v)*y)*(n??1)>0)
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha3/tests-alpha3.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests-alpha3.mjs:24:76
+✖ 实际 SVG 方向 3,-4 (3.0919ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(((U-u)*x-(V-v)*y)*(n??1)>0)
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha3/tests-alpha3.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

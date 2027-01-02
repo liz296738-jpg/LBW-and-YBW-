@@ -1,0 +1,79 @@
+{
+  "schema": "mechanics.structure",
+  "version": 2,
+  "units": {
+    "length": "m",
+    "force": "kN",
+    "elasticModulus": "GPa",
+    "area": "cm2",
+    "inertia": "cm4",
+    "moment": "kN*m",
+    "angle": "deg"
+  },
+  "nodes": [
+    {
+      "id": "A",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "B",
+      "x": 4,
+      "y": 0
+    }
+  ],
+  "members": [
+    {
+      "id": "AB",
+      "startNode": "A",
+      "endNode": "B",
+      "material": "Steel",
+      "section": "S1",
+      "type": "frame2d",
+      "localAxis": "startToEnd",
+      "releases": []
+    }
+  ],
+  "materials": [
+    {
+      "id": "Steel",
+      "E": 206
+    }
+  ],
+  "sections": [
+    {
+      "id": "S1",
+      "A": 100,
+      "I": 8000
+    }
+  ],
+  "supports": [
+    {
+      "id": "R1",
+      "node": "A",
+      "type": "fixed"
+    }
+  ],
+  "loads": [
+    {
+      "id": "P",
+      "type": "memberForce",
+      "x": 2,
+      "member": "AB",
+      "system": "global",
+      "caseId": "LC1",
+      "fx": 5,
+      "fy": -6
+    }
+  ],
+  "loadCases": [
+    {
+      "id": "LC1"
+    }
+  ],
+  "analysis": {
+    "id": "Static",
+    "type": "linearStatic",
+    "caseId": "LC1"
+  }
+}

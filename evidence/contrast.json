@@ -61,9 +61,9 @@
   },
   {
     "selector": "#topbar [data-scene-to=learn]",
-    "foreground": "rgb(52, 105, 107)",
+    "foreground": "rgb(33, 104, 101)",
     "background": "rgb(255, 255, 255)",
-    "ratio": 6.21
+    "ratio": 6.5
   },
   {
     "selector": "#insScroll .minor",

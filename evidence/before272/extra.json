@@ -1,0 +1,599 @@
+{
+  "rows": [
+    {
+      "version": 1,
+      "id": "simple",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "triangular",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "angled",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "uniform",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "cantilever",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "overhang",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "continuous",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "linkDemo",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "guideDemo",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "gerber",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "endMoment",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "reverseTriangle",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "trapezoid",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "signedLinear",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "mixedOverlap",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "hingePoint",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "endPoint",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "faceMoment",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "rightFixed",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "innerMoment",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "twoMoments",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "opposite",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "doubleOver",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "leftOver",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "axial",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "oblique",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "patch",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "roof",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "signedCant",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "prop",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "twoFixed",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "uneven",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 1,
+      "id": "tiny",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "simple",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "triangular",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "angled",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "uniform",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "cantilever",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "overhang",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "continuous",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "linkDemo",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "guideDemo",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "gerber",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "endMoment",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "reverseTriangle",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "trapezoid",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "signedLinear",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "mixedOverlap",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "hingePoint",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "endPoint",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "faceMoment",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "rightFixed",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "innerMoment",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "twoMoments",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "opposite",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "doubleOver",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "leftOver",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "axial",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "oblique",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "patch",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "roof",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "signedCant",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "prop",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "twoFixed",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "uneven",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    },
+    {
+      "version": 2,
+      "id": "tiny",
+      "counts": {
+        "3": 100,
+        "5": 100,
+        "8": 100
+      }
+    }
+  ],
+  "bad": []
+}

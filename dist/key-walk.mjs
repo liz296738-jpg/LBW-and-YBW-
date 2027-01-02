@@ -4,7 +4,7 @@ import {formatNumber as f} from './numbers.mjs';
 
 export function walk(box,state,go,hide){
  const {probeX:x,view,solution:s}=state;
- box.hidden=hide||!view;
+ box.hidden=hide||!view||!!view.issue;
  if(box.hidden){box.replaceChildren();return}
  const points=view.points,p=view.inspect(x),i=points.indexOf(p);
  const prev=points.filter(a=>a.x<p.x).at(-1),next=points.find(a=>a.x>p.x);

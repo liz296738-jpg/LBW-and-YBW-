@@ -1,16 +1,20 @@
 {
   "name": "mechanics-virtual-lab",
-  "version": "2.7.1-beta",
+  "version": "3.0.0-alpha.3",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test --test-reporter=spec tests.mjs tests-v22.mjs tests-v23.mjs tests-v231.mjs tests-p0.mjs tests-short-span.mjs tests-science.mjs tests-visual.mjs tests-crosscheck.mjs tests-precision.mjs tests-import.mjs tests-v26.mjs tests-v27-geometry.mjs tests-v27-editor.mjs tests-v27-stress.mjs tests-v271-grading.mjs tests-v271-coordinates.mjs tests-v271-variants.mjs tests-v271-regression.mjs",
+    "test": "node --test --test-reporter=spec tests.mjs tests-v22.mjs tests-v23.mjs tests-v231.mjs tests-p0.mjs tests-short-span.mjs tests-science.mjs tests-visual.mjs tests-crosscheck.mjs tests-precision.mjs tests-import.mjs tests-v26.mjs tests-v27-geometry.mjs tests-v27-editor.mjs tests-v27-stress.mjs tests-v271-grading.mjs tests-v271-coordinates.mjs tests-v271-variants.mjs tests-v271-regression.mjs tests-v272-features.mjs tests-v272-node-mapping.mjs tests-v272-numerical.mjs tests-v272-regression.mjs tests-v273.mjs tests-planar.mjs tests-planar-validation.mjs tests-alpha2-p0.mjs tests-truss.mjs tests-truss-teaching.mjs tests-truss-practice.mjs tests-alpha3.mjs",
+    "test:truss": "node --test tests-truss.mjs tests-truss-teaching.mjs tests-truss-practice.mjs && node scripts/audit-truss.mjs P2",
     "test:teaching": "node scripts/check-teaching.cjs",
     "test:sections": "node scripts/check-sections.cjs",
     "test:import": "node scripts/check-import.cjs",
     "test:ui": "node scripts/check-workbench.cjs",
     "test:archive": "node scripts/compare-archive.mjs",
     "test:audit": "node scripts/audit-271.mjs --audit",
-    "test:interaction": "node scripts/check-271.cjs && node scripts/check-association.cjs && node scripts/check-touch.cjs"
+    "test:interaction": "node scripts/check-271.cjs && node scripts/check-association.cjs && node scripts/check-touch.cjs",
+    "test:planar": "node --test tests-planar.mjs tests-planar-validation.mjs && node scripts/audit-planar.mjs && node scripts/check-planar.cjs",
+    "test:v273": "node scripts/run-v272.mjs && node scripts/audit-273.mjs && node scripts/check-273.cjs",
+    "test:v272": "node scripts/run-v272.mjs"
   }
 }

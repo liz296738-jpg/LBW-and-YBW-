@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平面桁架 · 力学研习室</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
+<body><header><a href="../" title="返回实验室"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#007a70"/><path d="M6 23 16 7 26 23Z M16 7V23" stroke="white" stroke-width="2" fill="none"/></svg>力学研习室</a>
+<h1>平面桁架</h1><small>V3.0 α3</small><div class="spacer"></div>
+<select id="sample" aria-label="教学模型"></select><button id="blank">新建</button><button id="upload">导入</button><button id="save">导出 JSON</button>
+</header>
+<main>
+<aside class="panel"><section><h2>建模工具</h2><div id="tools" class="grid"></div><p id="tip"></p></section><section><h2>模型树</h2><div id="tree"></div></section></aside>
+<article>
+<div class="panel"><div class="bar"><strong id="name"></strong><small id="dirty"></small><div class="spacer"></div><button id="undo">↶ 撤销</button><button id="redo">↷ 重做</button><button id="fit">适配</button></div>
+<svg id="scene" role="img" aria-label="桁架结构与轴力图"></svg>
+<div class="bar" id="legend"></div></div>
+<div class="panel" id="report"><section id="state" role="status"></section><div id="output"></div></div>
+</article>
+<aside class="panel" id="right"><nav id="modes"></nav><div id="inspect"></div></aside>
+</main><dialog id="io"><h2>导入平面桁架 · JSON v2</h2><input type="file" accept=".json" id="file"><textarea id="source" placeholder="或在此粘贴模型数据"></textarea><p id="error" role="alert"></p><button id="cancel">取消</button> <button class="primary" id="confirm">确认加载</button></dialog>
+<script type="module" src="./ui.mjs"></script></body></html>

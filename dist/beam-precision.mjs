@@ -1,5 +1,5 @@
 // Display and practice only. No solver tolerance or model data is changed.
-import {atBeamNodes,beamKeyPoints,beamNodeLocator,beamSegmentAt,componentTypes,isDistributed} from './general-beam.mjs';
+import {beamNodeMap,beamKeyPoints,beamSegmentAt,componentTypes,isDistributed} from './general-beam.mjs';
 import {cutFreeBody} from './beam-teaching.mjs';
 import {formatNumber as fmt} from './numbers.mjs';
 
@@ -26,6 +26,60 @@ function net(values){
  // Two distinct, opposite, close binary64 values subtract exactly. A real
  // one-ulp remainder must not be discarded as a multi-term cancellation.
  return terms.length>2&&Math.abs(s+c)<=eps*scale?0:s+c;
+}
+
+import {decimalZero} from './decimal-sum.mjs';
+
+function balanceIssue(s,parts,unloaded){
+ const warning='结果精度不足，暂停判分与结果导出。请检查并合并同一位置的大幅反向作用。';
+ const groups=new Map(),global={N:[],V:[],M:[]};
+ function add(x,fx,fy,c){
+  global.N.push(fx);global.V.push(fy);global.M.push(x*fy,c);
+ }
+ for(const c of parts){
+  if(isDistributed(c)){
+   const l=c.end-c.x,q=c.kind==='linear'?c.endValue:c.value;
+   // Keep the two triangular resultants separate. A sign-changing
+   // load may have zero net force and still have a nonzero scale.
+   add(c.x+l/3,0,-l*c.value/2,0);
+   add(c.x+2*l/3,0,-l*q/2,0);
+  }else if(c.kind==='point'||c.kind==='couple'){
+   if(!groups.has(c.x))groups.set(c.x,{N:[],V:[],M:[]});
+   const g=groups.get(c.x);
+   if(c.kind==='couple')g.M.push(c.value);
+   else {g.N.push(c.fx??0);g.V.push(-c.value)}
+  }
+ }
+ const scale=arr=>arr.reduce((a,v)=>a+Math.abs(v),0);
+ for(const [x,g] of groups){
+  for(const k of actions){
+   const a=g[k].filter(Boolean);
+   g[k]=net(a);
+   if(a.length>=3&&Math.abs(g[k])<=8*eps*a.length*scale(a)){
+    if(!decimalZero(a))return 'x = '+fmt(x,6)+' m 处 '+k+' 方向的载荷严重抵消。'+warning;
+    g[k]=0;
+   }
+  }
+  add(x,g.N,g.V,g.M);
+ }
+ if(unloaded)return '';
+ for(const r of s.reactions)add(r.x,r.Rx,r.R,r.C);
+ const size={N:scale(global.N),V:scale(global.V),M:scale(global.M)+s.L*scale(global.V)};
+ const mismatch=(k,v)=>!Number.isFinite(v)||Math.abs(v)>.0005*size[k];
+ for(const k of actions)if(mismatch(k,net(global[k])))return k+' 整体平衡残差过大。'+warning;
+ // At 0 only 0+ exists, and at L only L−. Check the interior cut against
+ // the applied end actions and reactions, independently of jump detection.
+ for(const x of [0,s.L]){
+  const g=groups.get(x)??{N:0,V:0,M:0},r=s.reactions.filter(t=>t.x===x);
+  const p=x===0?s.probe(x).right:s.probe(x).left,d=x===0?1:-1;
+  const residual={
+   N:net([d*p.N,g.N,...r.map(t=>t.Rx)]),
+   V:net([-d*p.V,g.V,...r.map(t=>t.R)]),
+   M:net([d*p.M,g.M,...r.map(t=>t.C)])
+  };
+  for(const k of actions)if(mismatch(k,residual[k]))return '梁端 '+k+' 边界平衡残差过大。'+warning;
+ }
+ return '';
 }
 
 function eventAt(x,L,parts,reactions){
@@ -122,8 +176,9 @@ function extrema(p,left,right){
 }
 
 export function beamDisplay(model,s){
- const nodeX=beamNodeLocator(s),parts=model.components.map(c=>atBeamNodes(c,nodeX));
+ const mapping=beamNodeMap(model,s),{locate:nodeX,components:parts}=mapping;
  const unloaded=noAppliedLoad(parts);
+ let issue=balanceIssue(s,parts,unloaded)||s.equilibriumRecovery?.issue||'';
  const reactions=unloaded?s.reactions.map(r=>({...r,R:0,Rx:0,C:0,S:0})):s.reactions;
  const display=v=>unloaded?{...v,N:0,V:0,M:0,w:v.w===null?null:0,slope:v.slope===null?null:0}:v;
  const map=new Map();
@@ -149,7 +204,7 @@ export function beamDisplay(model,s){
    }
   }
   left.w=right.w=left.w===0?0:right.w;
-  const p={x,raw,left,right,jump,scales,names};
+  const p={x,raw,left,right,jump,scales,names,issue};
   if(x!==0&&x!==s.L)names.push(...extrema(p,a,b));
   last=p;
   return p;
@@ -168,7 +223,9 @@ export function beamDisplay(model,s){
   samples.push({...p.right,x:p.x,side:two||p.x===0?'right':p.x===s.L?'left':'both',jump:two?p.jump:null});
  }
  samples.sort((a,b)=>a.x-b.x);
- return {inspect,points,samples,reactions,unloaded,issue:jumpIssue(points)};
+ issue ||= jumpIssue(points);
+ for(const p of points)p.issue=issue;
+ return {mapping,inspect,points,samples,reactions,unloaded,issue};
 }
 
 export function formatLimits(p,k,multiplier=1){
@@ -185,6 +242,7 @@ export function formatLimits(p,k,multiplier=1){
 }
 
 export function beamCSV(view,statics){
+ if(view.issue)throw new Error(view.issue);
  const fields=['x_m','N_kN','V_kN','M_kNm',...(statics?[]:['w_mm']),'limit','dN_kN','dV_kN','dM_kNm'];
  return [fields.join(','),...view.samples.map(v=>[v.x,v.N,v.V,v.M,...(statics?[]:[v.w*1000]),v.side,
   ...actions.map(k=>v.jump?.[k]??'')].join(','))].join('\n');
@@ -196,7 +254,7 @@ export function answerRadius(expected,scale=Math.abs(expected)){
  return a?Math.min(.005*a,.5*10**(Math.floor(Math.log10(a))-2))+8*eps*a:16*eps*scale;
 }
 export function gradeBeamAnswer(input,p,side,k){
- if(jumpIssue([p]))return '精度不足，暂不判分';
+ if(p.issue||jumpIssue([p]))return '精度不足，暂不判分';
  const text=String(input).trim();
  if(!text)return '未填写';
  const value=Number(text),expected=p[side][k];

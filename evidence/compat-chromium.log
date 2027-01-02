@@ -1,1 +1,8 @@
-{"target":"chromium","version":"149.0.7827.55","modules":["tension","compression","shear","torsion","bending","buckling","combined"],"errors":[],"renderer":null,"score":"100 分　各项通过","cycles":[{"documents":1,"nodes":4547,"jsEventListeners":354,"heap":7247928},{"documents":1,"nodes":4547,"jsEventListeners":354,"heap":7262952},{"documents":1,"nodes":4547,"jsEventListeners":354,"heap":7179420},{"documents":1,"nodes":4547,"jsEventListeners":354,"heap":7071300}]}
+module tension tension
+module compression compression
+module shear shear
+module torsion torsion
+module bending bending
+module buckling buckling
+module combined combined
+{"target":"chromium","version":"149.0.7827.55","modules":["tension","compression","shear","torsion","bending","buckling","combined"],"errors":[],"renderer":null,"score":"100 分　各项通过","cycles":[{"documents":1,"nodes":4547,"jsEventListeners":354,"heap":7309520},{"documents":1,"nodes":4547,"jsEventListeners":354,"heap":7323520},{"documents":1,"nodes":4547,"jsEventListeners":354,"heap":7219232},{"documents":1,"nodes":4547,"jsEventListeners":354,"heap":7130184}]}

@@ -1,0 +1,20 @@
+request http://127.0.0.1:8274/learning.css net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/visual-physics.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/response-curve.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/special-tools.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/general-beam-ui.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/physics.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/render.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/sections.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/notation.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/material-library.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/section-ui.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/key-walk.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/diagram-ui.mjs net::ERR_CONNECTION_REFUSED
+request http://127.0.0.1:8274/beam-precision.mjs net::ERR_CONNECTION_REFUSED
+module tension general
+page.waitForFunction: Timeout 9000ms exceeded.
+    at verify (C:\Users\ASUA\OneDrive\Desktop\西南科技大学工程力学\力学研习室-虚拟实验室\Mechanics-Virtual-Lab-V2.7.2-beta\scripts\check-browsers271.cjs:17:87) {
+  log: [],
+  name: 'TimeoutError'
+}

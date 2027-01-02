@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二维结构 · 力学研习室 V3.0 α3</title><link rel="icon" href="data:,"><link rel="stylesheet" href="planar.css"></head>
+<body>
+<header>
+<a class="brand" href="../" title="返回虚拟实验室"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 12h26v18H8zM8 12l13-7 13 7M8 30l13 7 13-7M21 5v32M8 12l13 10 13-10"/></svg>力学研习室</a>
+<h1>平面刚架</h1><small>V3.0 α3 实验版</small><a href="../" class="back">返回实验室</a></header>
+<nav><select id="example" aria-label="示例结构"><option value="portal">单跨刚架</option><option value="elbow">刚接折杆</option><option value="simple">简支梁</option><option value="incline">斜向悬臂</option><option value="hinged">三铰门式刚架</option><option value="custom" hidden>自定义结构</option></select>
+<button id="new">新建</button><button id="reset">重置</button><i></i><button id="upload">导入模型</button><button id="download">导出 JSON</button>
+<button id="undo">↶ 撤销</button><button id="redo">↷ 重做</button><button id="fold">收起模型树</button><div class="grow"></div><span id="state" role="status"></span><button class="primary" id="solve">重新计算</button></nav>
+<main>
+<aside><div class="heading"><h2>模型树</h2><span id="count"></span></div><div id="tree"></div></aside>
+<section class="center">
+<div class="view"><div class="tools"><h2>结构模型</h2><span>m · kN</span><div class="grow"></div><label><input type="checkbox" id="deform" checked> 放大变形</label><label><input type="checkbox" id="dims" checked> 尺寸</label></div>
+<div id="plotbar">
+<button data-plot="base" class="active">结构</button><button data-plot="N">轴力 N</button><button data-plot="V">剪力 V</button><button data-plot="M">弯矩 M</button>
+<label><input id="outline" type="checkbox" checked> 原图</label><label><input type="checkbox" id="labels" checked> 数值</label>
+<label id="stretch">倍率 <input type="number" id="amp" min="0" step="any" placeholder="自动"></label>
+<label id="height" hidden>图高 <input type="range" id="size" min="15" max="100" value="48"></label></div>
+<div id="scene"><svg id="drawing" role="img" aria-label="结构与节点荷载"></svg><div id="legend"></div></div></div>
+<section class="results"><div id="tabs"><button data-tab="detail">单杆详图</button><button data-tab="learn">过程学习</button><button data-tab="nodes">节点位移</button><button data-tab="reactions">支座反力</button><button data-tab="members">杆件内力</button><button data-tab="diag">平衡与残差</button></div><div id="probe" hidden><select id="bar" aria-label="分析杆件"></select><label>截面 x / m <input id="at" type="number" min="0" step="any"></label><select id="where" aria-label="截面侧"><option value="left">左极限</option><option selected value="right">右极限</option></select><select id="keypoint" aria-label="关键点"></select></div><div id="out"></div></section>
+</section>
+<article><div class="heading"><h2>属性</h2><span id="item"></span></div>
+<form id="editor" autocomplete="off"></form>
+<div class="note"><h3>分析设置</h3><p>二维梁柱单元 · 线弹性<br>小变形 · 一阶静力分析</p><p>全局 X 向右，Y 向上。<br>力偶及转角以逆时针为正。</p>
+<details><summary>局部内力约定</summary><p>局部 x 从起点指向终点，y 为左法线。轴力受拉为正，剪力等于起端局部横向端力。无杆内荷载时，弯矩按下式变化。支座铰只限制平动，内铰允许各杆独立转动。</p><p class="formula">M(x) = Mᵢ + Vx</p></details></div></article>
+</main>
+<dialog id="io"><form method="dialog"><button class="close" aria-label="关闭">×</button></form><h2>导入模型</h2>
+<p>读取二维结构 JSON，或将直梁 JSON v1、MDL 1.0 转为连续杆件。确认后替换当前模型。</p>
+<input type="file" id="file" accept=".json,.mdl,.txt"><textarea aria-label="模型文本" id="source" placeholder="粘贴 JSON 或 MDL 1.0"></textarea><p id="error" role="alert"></p><button id="confirm" class="primary">确认导入</button></dialog>
+<script type="module" src="ui.mjs"></script></body></html>

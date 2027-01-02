@@ -62,14 +62,14 @@ one('.shell').insertAdjacentHTML('afterbegin',`
 <aside id="directory" aria-label="实验目录">
  <div class="dirHead">实验目录${tool('closeDir','panel','收起目录')}</div>
  <div class="dirItems">${groups.map(([ic,title,items],i)=>`<details id="group${i}"><summary>${icon(ic,18)}<span>${title}</span>${icon('chevron',14)}</summary>
- ${Object.entries(items).map(([k,name])=>`<button data-go="${k}">${name}</button>`).join('')}</details>`).join('')}</div>
+ ${Object.entries(items).map(([k,name])=>`<button data-go="${k}">${name}</button>`).join('')}${items.general?'<a class="structLink" href="./truss/">平面桁架</a><a class="structLink" href="./planar/index.html">二维刚架（实验版）</a>':''}</details>`).join('')}</div>
  <div id="selection"><div class="partsTitle">模型构件 <span id="partCount"></span></div><div id="parts"></div></div>
- <div class="dirEnd">${icon('cube',15)}<span>虚拟实验室</span><button id="ver">V2.7.1 β</button></div>
+ <div class="dirEnd">${icon('cube',15)}<a href="./planar/" style="font-weight:600;color:#00796f">二维结构 ↗</a><button id="ver">V3.0 α3</button></div>
  <div id="leftGrip" role="separator" aria-orientation="vertical" tabindex="0" aria-label="调整目录宽度"></div>
 </aside>`);
 body.insertAdjacentHTML('beforeend',`<dialog id="explain">${tool('closeExplain','close','关闭')}<div id="explainBody"></div></dialog>`);
 const help={
- version:'<h2>力学研习室 · 虚拟实验室</h2><p>V2.7.1 β　材料力学实验与自由建模</p><p>桌面可收起目录，拖动分隔线调整宽度。计算采用 V2.3.2 β 的力学模块，结果仅供教学。模型和草稿保存在当前浏览器。</p>',
+ version:'<h2>力学研习室 · 虚拟实验室</h2><p>V3.0 α3　平面桁架与二维刚架教学</p><p>桌面可收起目录，拖动分隔线调整宽度。计算采用 V2.3.2 β 的力学模块，结果仅供教学。模型和草稿保存在当前浏览器。</p>',
  assumptions:'<h2>力学假设</h2><p>通用直梁采用平面 Euler–Bernoulli 梁，等截面、线弹性、小变形。仅在静定且条件充分时允许缺少刚度，此时仅由平衡方程给出反力与内力。滚动约束、链杆按双向理想约束考虑。</p><p>三维材料实验采用解析量与简化本构，失效、颈缩和后屈曲形态为教学示意。每项实验的原理栏提供适用条件。</p>',
  units:'<h2>单位与符号约定</h2><p>通用梁长度用 m，载荷用 kN，分布载荷用 kN/m，力矩用 kN·m。E 用 GPa，A 用 cm²，I 用 cm⁴，挠度用 mm。</p><p>x 向右，y 向上。竖向外载 Pᵧ、q 向下为正，外力偶逆时针为正。轴力拉正压负。截取左段时，正剪力向下，正弯矩逆时针。正弯矩绘于梁下侧。</p><p>材料实验与专项计算采用各输入框及图表标注的单位。</p>',
 };
@@ -252,7 +252,7 @@ function redraw(){
 function sync(){
  walk($('walk'),beamState(),setProbe,practice());
  const {view,model,probeX,solution,selected}=beamState();
- const p=view?.inspect(probeX);
+ const p=view?.issue?null:view?.inspect(probeX);
  $('gbProbe').style.setProperty('--progress',(100*probeX/model.L)+'%');
  for(const [k,label,u] of plotTitles){
   const v=p&&!practice()?formatLimits(p,k,k==='w'?1000:1):'—';

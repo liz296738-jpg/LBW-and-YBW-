@@ -1,3 +1,7 @@
+
+> mechanics-virtual-lab@2.7.2-beta test:audit
+> node scripts/audit-271.mjs --audit
+
 17 0 
 8 0 
 5 0 

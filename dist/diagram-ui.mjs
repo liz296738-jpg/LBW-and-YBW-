@@ -17,16 +17,16 @@ function parameters(m){
 }
 function resolveX(x,width=0){
  if(!Number.isFinite(x))throw Error('请输入有效的梁上位置');
- if(!$('dpSnap').checked){tell('自定义位置 · '+x+' m');return {x,free:true}}
- const hit=matchPosition(state.model,x,width);
+ if(!$('dpSnap').checked){tell('自定义位置 · '+x+' m');return {x,position:'manual',nodeId:undefined}}
+ const hit=matchPosition(state.model,x,width,state.view?.mapping);
  if(hit.ambiguous)throw Error('附近有多个节点，未自动选择。请按已知参数输入完整位置，或关闭吸附。');
  tell((hit.node?'已吸附到模型节点':hit.grid?'已吸附到等分点':'自定义位置')+' · '+hit.x+' m');
- return {x:hit.x,free:!hit.node};
+ return {x:hit.x,position:hit.node?'node':'custom',nodeId:hit.id};
 }
 function place(x,y,width=0){
  try{
   const pos=resolveX(x,width);
-  edit(d=>{const ns=d.plots[k];idx=insert(ns,pos.x,y);ns[idx].free=pos.free});
+  edit(d=>{const ns=d.plots[k];idx=insert(ns,pos.x,y);Object.assign(ns[idx],pos)});
  }catch(err){tell(err.message)}
 }
 const $=id=>document.getElementById(id), key='mvl-diagrams-1',opt=(v,t)=>`<option value="${v}">${t}</option>`;
@@ -34,7 +34,7 @@ const button=(id,t)=>`<button id="dp${id}" type="button">${t}</button>`;
 const num=(id,t,v)=>`<label>${t}<input id="dp${id}" type="number" step="any" value="${v??''}" placeholder="待填"></label>`;
 let dialog,S,k='V',idx=0,zoom=1,state,start,level=0,used=0,dirty=false,lesson,attempt,invalid=false;
 const nodes=()=>S.data.plots[k],on=(id,fn)=>$('dp'+id).onclick=fn;
-const tell=s=>$('dpNotice').textContent=s;
+const tell=s=>$('dpNotice').textContent=state?.view?.issue||s;
 function save(done=false){
  if(!S||!dirty&&!S.grade)return;
  const r={id:attempt,time:new Date().toISOString(),lesson:lesson?.title||'当前模型',modelId:lesson?.modelId,seed:lesson?.seed,generatorVersion:lesson?.generatorVersion,mode:$('dpMode').value,diagram:k,score:S.grade?.score??null,hintLevel:used,errors:[...new Set(S.grade?.issues?.map(i=>i.type)||[])],seconds:Math.round((Date.now()-start)/1000),status:done?'已完成':invalid?'模型已变更':'未完成'};
@@ -49,7 +49,7 @@ function reset(){
  if(lesson?.finger!==S.data.key)lesson=catalog.find(l=>fingerprint(l.modelData)===S.data.key);
  $('dpLesson').value=lesson?.modelId||'';
  $('dpQuestion').textContent=lesson?lesson.question+'　'+lesson.difficulty+'　'+lesson.knowledgeTags.join(' / '):'根据当前梁的支座与荷载，完成指定内力图。';
- $('dpKnown').textContent=parameters(state.model);
+ $('dpKnown').textContent=parameters(state.model)+(state.view?.mapping.mergeNote?'\n计算与作图采用归并节点。'+state.view.mapping.mergeNote:'');
  $('dpVersion').value=String(lesson?.generatorVersion??2);
  $('dpSeed').value=lesson?.seed??1;
  $('dpReact').value='self';$('dpMode').value=k;
@@ -58,7 +58,7 @@ function reset(){
  svg.querySelectorAll('[tabindex]').forEach(n=>{n.removeAttribute('tabindex');n.removeAttribute('role')});
  svg.querySelectorAll('[id]').forEach(n=>{const id=n.id;n.id='dp-'+id;for(const el of svg.querySelectorAll('[fill="url(#'+id+')"]'))el.setAttribute('fill','url(#dp-'+id+')')});
  $('dpStructure').replaceChildren(svg);
- tell(state.view?.issue||'通常保留 3 位有效数字。邻近节点请用完整坐标。正弯矩画在下侧。');
+ tell(state.view?.issue||state.view?.mapping.mergeNote||'通常保留 3 位有效数字。邻近节点请用完整坐标。正弯矩画在下侧。');
  render();
 }
 function edit(fn,full=true){
@@ -75,7 +75,7 @@ function draw(){
  for(const y of [-range,-range/2,0,range/2,range]){
   out+=`<path d="M${a} ${Y(y)}h${w}" stroke="${y?'#d4e1e6':'#647e8e'}"/><text x="${a-7}" y="${Y(y)+4}" text-anchor="end">${fmt(y,3)}</text>`;
  }
- for(const x of locations(m))out+=`<path stroke="#bdcdd5" stroke-dasharray="4 4" d="M${X(x)} 9V${H-16}"/><text x="${X(x)}" y="${H-2}" text-anchor="middle">${fmt(x,4)}</text>`;
+ for(const x of locations(m,state.view?.mapping))out+=`<path stroke="#bdcdd5" stroke-dasharray="4 4" d="M${X(x)} 9V${H-16}"/><text x="${X(x)}" y="${H-2}" text-anchor="middle">${fmt(x,4)}</text>`;
  n.forEach((p,i)=>{
   const b=n[i+1],c=b&&curve(p,b);
   if(c){let d='';for(let j=0;j<=64;j++)d+=(j?' L':'M')+X(p.x+(b.x-p.x)*j/64)+' '+Y(at(c,j/64));
@@ -129,7 +129,7 @@ function render(){
  }
  $('dpSide').hidden=k!=='M';$('dpOrientation').value=S.data.positiveDown?'down':'up';
  const self=$('dpReact').value==='self';
- $('dpRx').innerHTML=state.view?.reactions.map(r=>`<b>支座 #${r.id}　x = ${fmt(r.x)} m</b><div class="dp-grid">${['Rx','R',...(['fixed','guide'].includes(r.kind)?['C']:[])].map(j=>{
+ $('dpRx').innerHTML=(state.view?.issue?[]:state.view?.reactions)?.map(r=>`<b>支座 #${r.id}　x = ${fmt(r.x)} m</b><div class="dp-grid">${['Rx','R',...(['fixed','guide'].includes(r.kind)?['C']:[])].map(j=>{
   const t={Rx:'水平 → kN',R:'竖向 ↑ kN',C:'力偶 ↺ kN·m'}[j],id=r.id+j;
   return self?num(id,t,S.data.rx[id]):'<span>'+t+' '+fmt(r[j],6)+'</span>'
  }).join('')}</div>`).join('')||'本题无有效反力';

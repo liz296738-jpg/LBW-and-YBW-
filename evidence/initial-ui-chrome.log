@@ -1,0 +1,9 @@
+page.selectOption: Timeout 7500ms exceeded.
+Call log:
+  - waiting for locator('#dpLesson')
+
+    at choose (C:\Users\ASUA\OneDrive\Desktop\西南科技大学工程力学\力学研习室-虚拟实验室\Mechanics-Virtual-Lab-V2.7.2-beta\scripts\check-v272-ui.cjs:18:94)
+    at C:\Users\ASUA\OneDrive\Desktop\西南科技大学工程力学\力学研习室-虚拟实验室\Mechanics-Virtual-Lab-V2.7.2-beta\scripts\check-v272-ui.cjs:21:10 {
+  log: [ "  - waiting for locator('#dpLesson')" ],
+  name: 'TimeoutError'
+}

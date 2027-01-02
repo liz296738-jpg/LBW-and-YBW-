@@ -1,0 +1,8 @@
+module tension tension
+module compression compression
+module shear shear
+module torsion torsion
+module bending bending
+module buckling buckling
+module combined combined
+{"target":"chrome","version":"159.0.8154.113","modules":["tension","compression","shear","torsion","bending","buckling","combined"],"errors":[],"renderer":null,"score":"100 分　各项通过"}

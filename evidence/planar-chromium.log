@@ -1,0 +1,6 @@
+chromium 149.0.7827.55
+PASS 7 layouts, original entry, deformed curve
+PASS coordinates, material, section, normal, nodal load
+PASS connect by ID, add moment, add support, diagnostics, JSON download and import
+PASS MDL + JSON migration, rejected imports, instability, cancellation, recovery and formula
+errors []

@@ -17,8 +17,24 @@ const bases=[
  [[1,-5.5,9,-4.5],[0,9,-22.5,13.5],[0,-4.5,18,-13.5],[0,1,-4.5,4.5]]
 ];
 const deriv=c=>c.length>1?c.slice(1).map((v,i)=>v*(i+1)):[0];
-function span(a,b,k,view){
- const c=curve(a,b);if(!c)return null;
+// Rebase interior samples only if an entire interval was evaluated using
+// the student's rounded feature positions. Preserve each signed input error.
+function rebase(a,b,k,view,events){
+ if(!curve(a,b)||a.degree<2||(a.drawnX==null&&b.drawnX==null))return;
+ const l=a.drawnX??a.x,r=b.drawnX??b.x,changes=[];
+ for(let j=1;j<a.degree;j++){
+  const t=j/a.degree,x=a.x+(b.x-a.x)*t,u=l+(r-l)*t,prop=j===1?'u':'v';
+  if(events.some(z=>z>=Math.min(x,u)&&z<=Math.max(x,u)))return;
+  const actual=view.inspect(u),ideal=view.inspect(x);
+  if(gradeBeamAnswer(a[prop],actual,'right',k)!=='正确')return;
+  changes.push([prop,ideal.right[k]+(a[prop]-actual.right[k]),answerRadius(actual.right[k],actual.scales.right[k])]);
+ }
+ const copy={...a};
+ for(const [prop,value] of changes)copy[prop]=value;
+ return {copy,changes};
+}
+function span(a,b,k,view,events){
+ let c=curve(a,b);if(!c)return null;
  const basis=bases[a.degree],h=b.x-a.x;
  const values=[a.r,...(a.degree>=2?[a.u]:[]),...(a.degree===3?[a.v]:[]),b.l];
  const radii=[];let valid=true;
@@ -28,6 +44,13 @@ function span(a,b,k,view){
   valid&&=gradeBeamAnswer(v,p,side,k)==='正确';
   radii.push(answerRadius(p[side][k],p.scales[side][k]));
  });
+ if(!valid&&gradeBeamAnswer(a.r,view.inspect(a.x),'right',k)==='正确'&&gradeBeamAnswer(b.l,view.inspect(b.x),'left',k)==='正确'){
+  const alt=rebase(a,b,k,view,events);
+  if(alt){
+   c=curve(alt.copy,b);valid=true;
+   alt.changes.forEach(([,v,r],j)=>{values[j+1]=v;radii[j+1]=r});
+  }
+ }
  if(!a.degree)radii[0]=Math.max(...radii);
  return {a,b,h,c,basis,radii,valid,scale:Math.max(...values.map(Math.abs))};
 }
@@ -63,21 +86,24 @@ function sideValue(nodes,x,side,L){
  return c?at(c,(x-a.x)/(b.x-a.x)):null;
 }
 function canonicalNodes(ns,m,view,k){
- const events=locations(m);
- return ns.map(n=>{
-  if(n.free||events.includes(n.x))return n;
-  const match=matchPosition(m,n.x);
-  if(match.node)return {...n,x:match.x};
-  // A rounded feature may be identified for scoring only. Never feed
-  // hidden reference positions back to the drawing or cross a model event.
-  if(n.mark&&!match.ambiguous){
-   const options=view.points.filter(p=>p.x>0&&p.x<m.L&&!p.jump[k]&&
-    (n.mark==='零点'?p.right[k]===0:p.names.includes(k+' '+n.mark))&&
-    Math.abs(n.x-p.x)<=answerRadius(p.x)&&!events.some(x=>(x-n.x)*(x-p.x)<0));
-   if(options.length===1)return {...n,x:options[0].x};
-  }
-  return n;
+ const events=locations(m,view.mapping);
+ let ambiguous=false;
+ const nodes=ns.map(n=>{
+  const match=matchPosition(m,n.x,0,view.mapping);
+  if(events.includes(n.x))return n;
+  // Numerical equivalence of actual node coordinates also holds with snapping off.
+  if(match.node&&view.mapping?.locate(n.x)===match.x)return {...n,x:match.x};
+  // A display alias is for an event, never a reason to snap an arbitrary annotation.
+  if(match.node&&!n.free&&!['manual','custom'].includes(n.position))return {...n,x:match.x};
+  if(!n.mark||n.split)return n;
+  const options=view.points.filter(p=>p.x>0&&p.x<m.L&&!p.jump[k]&&
+   (n.mark==='零点'?p.right[k]===0&&p.names.includes(k==='M'?'零弯矩':'零剪力'):p.names.includes(k+' '+n.mark))&&
+   Math.abs(n.x-p.x)<=answerRadius(p.x)&&!events.some(x=>(x-n.x)*(x-p.x)<0));
+  if(options.length>1&&!options.some(p=>p.x===n.x))ambiguous=true;
+  if(options.length!==1||options[0].x===n.x)return n;
+  return {...n,drawnX:n.x,x:options[0].x};
  });
+ return {nodes,ambiguous};
 }
 export function evaluate({model,solution:s,view},answer,mode='全部',reaction='given'){
  if(!s||!view||view.issue||answer.key!==fingerprint(model))return {blocked:view?.issue||'模型已改变或结构不可计算，请重新检查。'};
@@ -94,13 +120,15 @@ export function evaluate({model,solution:s,view},answer,mode='全部',reaction='
   }
  }
  for(const k of mode==='全部'?types:[mode]){
-  const ns=answer.plots[k]&&canonicalNodes(answer.plots[k],model,view,k),V=(x,side)=>sideValue(ns,x,side,L);
+  const {nodes:ns,ambiguous}=canonicalNodes(answer.plots[k]??[],model,view,k);
+  if(ambiguous)return {blocked:'该位置有多个可能的数学特征，请提高坐标精度后再提交。'};
+  const V=(x,side)=>sideValue(ns,x,side,L);
   if(!ns||ns.length<2||ns[0].x!==0||ns.at(-1).x!==L||ns.some((p,i)=>!Number.isFinite(p.x)||i&&p.x<=ns[i-1].x||!p.split&&p.l!==p.r))return {blocked:'请检查区段顺序和左右极限。'};
   const populated=ns.some(n=>Number.isFinite(n.l)||Number.isFinite(n.r));
   const firstIssue=issues.length;
   if(k==='M')check('side',populated&&answer.positiveDown,k,0,'弯矩受拉侧绘图方向错误');
   // Score real beam events and physical spans, not the number of input handles.
-  const xs=[...new Set(s.elements.flatMap(e=>[e.a,e.b]))].sort((a,b)=>a-b);
+  const xs=view.mapping.coords;
   const extras=ns.filter(n=>!xs.includes(n.x)&&n.l!==n.r);
   if(extras.length)check('join',false,k,extras[0].x,'非节点处出现额外跳变（共 '+extras.length+' 处）');
   for(const x of xs){
@@ -118,14 +146,14 @@ export function evaluate({model,solution:s,view},answer,mode='全部',reaction='
     const v=V(x,side),std=p[side][k];
     const result=v==null?'未填写':gradeBeamAnswer(v,p,side,k);
     if(result.includes('精度不足'))return {blocked:result};
-    const hinge=k==='M'&&model.components.some(c=>c.kind==='hinge'&&close(c.x,x,L));
+    const hinge=k==='M'&&view.mapping.components.some(c=>c.kind==='hinge'&&close(c.x,x,L));
     const free=(x===0||x===L)&&!view.reactions.some(r=>r.x===x);
     const type=hinge?'内铰处弯矩应为零':free?'自由端边界条件错误':k+' '+(jump?(side==='left'?'左极限':'右极限'):'关键点')+' 数值错误或缺失';
     check('sign',v!=null&&(result==='正确'||Math.sign(v)===Math.sign(std)),k,x,k+' 符号错误或未填');
     check('value',result==='正确',k,x,type,hinge?'真实内铰释放弯矩，连续梁中间外支座不自动释放弯矩。':free?'自由端若有端力或端偶，还应计入它们的作用。':laws[k]);
    }
   }
-  const spans=ns.slice(1).map((b,i)=>span(ns[i],b,k,view));
+  const spans=ns.slice(1).map((b,i)=>span(ns[i],b,k,view,xs));
   for(const e of s.elements){
    const ref=view.unloaded?[0]:conditions(k,e),degree=ref.length-1;
    let failure;
@@ -155,10 +183,16 @@ export function evaluate({model,solution:s,view},answer,mode='全部',reaction='
   }
   for(const n of ns.filter(n=>n.mark)){
    const p=view.inspect(n.x);
-   const ok=n.mark==='零点'?((n.x!==0&&p.left[k]===0&&n.l===0)||(n.x!==L&&p.right[k]===0&&n.r===0)):
+   const ok=n.mark==='零点'?!p.jump[k]&&((n.x!==0&&p.left[k]===0&&n.l===0)||(n.x!==L&&p.right[k]===0&&n.r===0)):
     p.names.includes(k+' '+n.mark)&&fits(n.r,p.right[k]);
    if(ok)continue;
    check('feature',ok,k,n.x,n.mark==='零点'?'零点标注错误':'极值标注错误');
+  }
+  // Only reveal positions the learner already knows. Detailed reference stays at level four.
+  for(const issue of issues.slice(firstIssue)){
+   if(xs.includes(issue.x))continue;
+   const i=ns.findIndex(n=>n.x>=issue.x);
+   if(i>=0)issue.x=ns[i].x===issue.x?(ns[i].drawnX??ns[i].x):(ns[i-1]?.drawnX??ns[i-1]?.x??0);
   }
   if(!populated)issues.splice(firstIssue,issues.length-firstIssue,{cat:'curve',k,x:0,type:'本图尚未作答',why:'先填写端点，再补充区间条件。'});
  }

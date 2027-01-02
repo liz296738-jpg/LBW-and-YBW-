@@ -47,26 +47,28 @@ export function critical(c){
  const q=-.5*(b+(b<0?-1:1)*Math.sqrt(D));
  return [...new Set([q/a,d/q])].filter(t=>t>0&&t<1).sort((a,b)=>a-b);
 }
-export function locations(m){
+export function locations(m,mapping){
+ if(mapping)return mapping.coords; // without an analysis only raw draft positions are available
  return [...new Set([0,m.L,...m.components.flatMap(c=>[c.x,c.end]).filter(Number.isFinite)])].sort((a,b)=>a-b);
 }
 // Only aliases actually printed by the UI count as typed coordinates.
 // Pointer radius is measured in CSS pixels, never added to numeric tolerance.
-export function matchPosition(m,x,width=0){
- const xs=locations(m);
+export function matchPosition(m,x,width=0,mapping){
+ const xs=locations(m,mapping);
  if(!Number.isFinite(x))return {x};
- if(xs.includes(x))return {x,node:true};
+ const resolved=mapping?mapping.locate(x):x;
+ if(xs.includes(resolved))return {x:resolved,node:true,id:xs.indexOf(resolved)};
  const aliases=xs.filter(t=>[3,4,5].some(d=>Number(formatNumber(t,d))===x));
  const hits=width>0?xs.filter(t=>Math.abs(t-x)*width/m.L<9):aliases;
  if(hits.length>1)return {x,ambiguous:true};
- if(hits.length===1)return {x:hits[0],node:true};
+ if(hits.length===1)return {x:hits[0],node:true,id:xs.indexOf(hits[0])};
  if(width>0){
   const grid=[m.L/2,m.L/4,m.L*.75].filter(t=>Math.abs(t-x)*width/m.L<9);
   if(grid.length===1)return {x:grid[0],grid:true};
  }
  return {x};
 }
-export function snapX(m,x,width){return matchPosition(m,x,width).x}
+export function snapX(m,x,width,mapping){return matchPosition(m,x,width,mapping).x}
 export function conditions(k,e){
  if(k==='N')return [e.N];
  const c=k==='V'?[e.V0,-e.q,-e.qSlope/2]:[e.M0,e.V0,-e.q/2,-e.qSlope/6];

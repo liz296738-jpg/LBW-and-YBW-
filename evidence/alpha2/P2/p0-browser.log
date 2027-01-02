@@ -1,0 +1,4 @@
+beam 正竖向反力向上，正水平反力向右；内铰弯矩为零，普通支座不释放梁内弯矩。 false 固定支座 #1x = 0 mRᵧ 0 kNRₓ 0 kNM -1 kN·m
+frame 支座 / 节点	Rx (kN)	Ry (kN)	M (kN·m)
+R1 / A	0	5	0
+R2 / C	0	5	0

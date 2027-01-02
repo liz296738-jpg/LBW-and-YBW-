@@ -133,6 +133,24 @@ export function atBeamNodes(c,nodeX){
  if(x===c.x&&end===c.end)return c;
  return isDistributed(c)?{...c,x,end}:{...c,x};
 }
+// A solved beam owns the event coordinates. This index only records provenance;
+// it never performs a second geometric clustering pass or mutates the model.
+export function beamNodeMap(model,solution){
+ const locate=beamNodeLocator(solution),coords=[0,...solution.elements.map(e=>e.b)];
+ const nodes=coords.map((x,id)=>({id,x,merged:false,sources:[]}));
+ const byX=new Map(nodes.map(n=>[n.x,n]));
+ const components=model.components.map(c=>{
+  const resolved=atBeamNodes(c,locate);
+  for(const field of isDistributed(c)?['x','end']:['x']){
+   const node=byX.get(resolved[field]),input=c[field];
+   node.sources.push({id:c.id,field,input});
+   if(input!==node.x)node.merged=true;
+  }
+  return resolved;
+ });
+ const mergeNote=nodes.filter(n=>n.merged).map(n=>'#'+n.sources.map(s=>s.id).join('、#')+' 归并至 '+n.x+' m').join('。');
+ return {locate,nodes,coords,components,mergeNote};
+}
 export function prepareBeamAnalysis(model,options){
  const {eps,supports}=validateBeamModel(model,options),{L}=model;
  if(!supports.length)fail('请至少添加支座；无支承梁无法静力平衡。');
@@ -250,6 +268,37 @@ export function beamSegmentAt(solution,x,side='right'){
  x=beamNodeLocator(solution)(x);
  return solution.elements.find(e=>side==='left'?x>e.a&&x<=e.b:x>=e.a&&x<e.b)??solution.elements.find(e=>x>=e.a&&x<=e.b);
 }
+// Only one fixed support, no transverse load or hinge. Equilibrium of
+// the free side fixes V exactly and gives M without subtracting the reaction.
+// Preserve the original solution for diagnostics. Neither compatibility
+// checks nor the cancellation guard can be bypassed by this recovery.
+function recoverCantilever(L,parts,reactions,elements){
+ const r=reactions[0],loads=parts.filter(c=>c.kind==='couple');
+ if(reactions.length!==1||r.kind!=='fixed'||!loads.length||
+    parts.some(c=>(isDistributed(c)&&(c.value!==0||endQ(c)!==0))||
+    c.kind==='hinge'||(c.kind==='point'&&c.value!==0)))return;
+ const sum=list=>{
+  let a=0,b=0;
+  for(const {value:v} of list){
+   const t=a+v;
+   b+=Math.abs(a)>=Math.abs(v)?(a-t)+v:(v-t)+a;a=t;
+  }
+  return a+b;
+ };
+ const C=-sum(loads),expected=elements.map(e=>e.a>=r.x?
+   sum(loads.filter(c=>c.x>=e.b)):-sum(loads.filter(c=>c.x<=e.a)));
+ const scaleM=loads.reduce((a,c)=>a+Math.abs(c.value),0);
+ const limitM=64*Number.EPSILON*(loads.length+elements.length+1)*scaleM;
+ const raw={R:r.R,C:r.C,segments:elements.map(e=>[e.V0,e.M0]),limitM,limitV:limitM/L};
+ const mismatch=Math.max(Math.abs(r.R)*L,Math.abs(r.C-C),...elements.map((e,i)=>
+   Math.abs(e.V0)*L+Math.abs(e.M0-expected[i])));
+ if(!Number.isFinite(mismatch)||mismatch>limitM)
+  return {...raw,mismatch,issue:'悬臂截面平衡与弹性解不一致，结果精度不足，暂停判分与结果导出。'};
+ r.R=0;r.C=C;
+ elements.forEach((e,i)=>{e.V0=0;e.M0=expected[i]});
+ return {...raw,mismatch};
+}
+
 export function solveGeneralBeam(model){
  const {L,E,I,A=100}=model,EI=E*I*.01,EA=E*A*100;
  const {components,supports,hinges,coords,nodeX,axialFree,loadX}=prepareBeamAnalysis(model);
@@ -371,6 +420,7 @@ export function solveGeneralBeam(model){
    fail('节点内力跳变或内铰弯矩校验未通过，当前短跨的计算精度不足。');
  }
  const reactions=supports.map(s=>nodeAt(s.x).reaction);
+ const equilibriumRecovery=recoverCantilever(L,components,reactions,elements);
  const eqX=reactions.reduce((s,r)=>s+r.Rx,loadX);
  const loadF=components.reduce((s,c)=>s+(c.kind==='point'?c.value:isDistributed(c)?(c.value+endQ(c))*(c.end-c.x)/2:0),0);
  const loadM=components.reduce((s,c)=>s+(c.kind==='point'?-c.value*c.x:isDistributed(c)?-(c.end-c.x)*((c.value+endQ(c))*c.x/2+(c.end-c.x)*(c.value+2*endQ(c))/6):c.kind==='couple'?c.value:0),0);
@@ -378,7 +428,9 @@ export function solveGeneralBeam(model){
  const forceScale=1+components.reduce((s,c)=>s+(c.kind==='point'?Math.abs(c.value)+Math.abs(c.fx??0):isDistributed(c)?(Math.abs(c.value)+Math.abs(endQ(c)))*(c.end-c.x)/2:c.kind==='couple'?Math.abs(c.value)/L:0),0)+reactions.reduce((s,r)=>s+Math.abs(r.R)+Math.abs(r.Rx)+Math.abs(r.C)/L,0);
  if(![eqX,eqF,eqM].every(finite)||Math.max(Math.abs(eqF),Math.abs(eqM)/L,Math.abs(eqX))>1e-8*forceScale)
   fail('求解平衡校验未通过，请检查短跨或极端参数。');
- return beamResponse({L,EI,EA,reactions,elements,eqX,eqF,eqM,axialFree,nodeX});
+ const result=beamResponse({L,EI,EA,reactions,elements,eqX,eqF,eqM,axialFree,nodeX});
+ if(equilibriumRecovery)result.equilibriumRecovery=equilibriumRecovery;
+ return result;
 }
 
 export function beamResponse({L,EI,EA,reactions,elements,eqX,eqF,eqM,axialFree,nodeX=x=>x}){

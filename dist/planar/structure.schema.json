@@ -1,0 +1,876 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mechanics Structure 2 / planar alpha3",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "mechanics.structure"
+        },
+        "version": {
+          "const": 2
+        },
+        "units": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "length": {
+              "const": "m"
+            },
+            "force": {
+              "const": "kN"
+            },
+            "elasticModulus": {
+              "const": "GPa"
+            },
+            "area": {
+              "const": "cm2"
+            },
+            "inertia": {
+              "const": "cm4"
+            },
+            "moment": {
+              "const": "kN*m"
+            },
+            "angle": {
+              "const": "deg"
+            }
+          },
+          "required": [
+            "length",
+            "force",
+            "elasticModulus",
+            "area",
+            "inertia",
+            "moment",
+            "angle"
+          ]
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "connection": {
+                "enum": [
+                  "rigid",
+                  "hinge"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "x",
+              "y"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 80
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "E": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "E"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 512
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "A": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "I": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "A",
+              "I"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 512
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "startNode": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "endNode": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "type": {
+                "const": "frame2d"
+              },
+              "material": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "section": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "localAxis": {
+                "const": "startToEnd"
+              },
+              "releases": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "i",
+                    "j"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 2,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "id",
+              "startNode",
+              "endNode",
+              "type",
+              "material",
+              "section",
+              "localAxis",
+              "releases"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 240
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "node": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "type": {
+                    "enum": [
+                      "fixed",
+                      "pin"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "node",
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "node": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "type": {
+                    "const": "roller"
+                  },
+                  "normalDeg": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "node",
+                  "type",
+                  "normalDeg"
+                ]
+              }
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "loads": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "node": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "type": {
+                    "const": "force"
+                  },
+                  "fx": {
+                    "type": "number"
+                  },
+                  "fy": {
+                    "type": "number"
+                  },
+                  "caseId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "system": {
+                    "const": "global"
+                  }
+                },
+                "required": [
+                  "id",
+                  "node",
+                  "type",
+                  "fx",
+                  "fy",
+                  "caseId",
+                  "system"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "node": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "type": {
+                    "const": "moment"
+                  },
+                  "mz": {
+                    "type": "number"
+                  },
+                  "caseId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "system": {
+                    "const": "global"
+                  }
+                },
+                "required": [
+                  "id",
+                  "node",
+                  "type",
+                  "mz",
+                  "caseId",
+                  "system"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "member": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "system": {
+                    "enum": [
+                      "local",
+                      "global"
+                    ]
+                  },
+                  "caseId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "type": {
+                    "const": "memberForce"
+                  },
+                  "fx": {
+                    "type": "number"
+                  },
+                  "fy": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "member",
+                  "x",
+                  "system",
+                  "caseId",
+                  "type",
+                  "fx",
+                  "fy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "member": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "system": {
+                    "enum": [
+                      "local",
+                      "global"
+                    ]
+                  },
+                  "caseId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "type": {
+                    "const": "memberMoment"
+                  },
+                  "mz": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "member",
+                  "x",
+                  "system",
+                  "caseId",
+                  "type",
+                  "mz"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "member": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "system": {
+                    "enum": [
+                      "local",
+                      "global"
+                    ]
+                  },
+                  "caseId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "type": {
+                    "const": "lineLoad"
+                  },
+                  "end": {
+                    "type": "number"
+                  },
+                  "fx": {
+                    "type": "number"
+                  },
+                  "fy": {
+                    "type": "number"
+                  },
+                  "endFx": {
+                    "type": "number"
+                  },
+                  "endFy": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "member",
+                  "x",
+                  "system",
+                  "caseId",
+                  "type",
+                  "end",
+                  "fx",
+                  "fy",
+                  "endFx",
+                  "endFy"
+                ]
+              }
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "loadCases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+            },
+            "type": {
+              "const": "linearStatic"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "caseId"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "version",
+        "units",
+        "nodes",
+        "materials",
+        "sections",
+        "members",
+        "supports",
+        "loads",
+        "loadCases",
+        "analysis"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "mechanics.structure"
+        },
+        "version": {
+          "const": 2
+        },
+        "units": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "length": {
+              "const": "m"
+            },
+            "force": {
+              "const": "kN"
+            },
+            "elasticModulus": {
+              "const": "GPa"
+            },
+            "area": {
+              "const": "cm2"
+            },
+            "inertia": {
+              "const": "cm4"
+            },
+            "moment": {
+              "const": "kN*m"
+            },
+            "angle": {
+              "const": "deg"
+            }
+          },
+          "required": [
+            "length",
+            "force",
+            "elasticModulus",
+            "area",
+            "inertia",
+            "moment",
+            "angle"
+          ]
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 60
+              }
+            },
+            "required": [
+              "id",
+              "x",
+              "y"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 80
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "E": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 512
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "A": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "I": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 512
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "startNode": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "endNode": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "type": {
+                "const": "truss2d"
+              },
+              "material": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              },
+              "section": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              }
+            },
+            "required": [
+              "id",
+              "startNode",
+              "endNode",
+              "type",
+              "material",
+              "section"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 240
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "node": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "type": {
+                    "enum": [
+                      "pin"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "node",
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "node": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "type": {
+                    "const": "roller"
+                  },
+                  "normalDeg": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "node",
+                  "type",
+                  "normalDeg"
+                ]
+              }
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "loads": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "node": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "type": {
+                    "const": "force"
+                  },
+                  "fx": {
+                    "type": "number"
+                  },
+                  "fy": {
+                    "type": "number"
+                  },
+                  "caseId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+                  },
+                  "system": {
+                    "const": "global"
+                  }
+                },
+                "required": [
+                  "id",
+                  "node",
+                  "type",
+                  "fx",
+                  "fy",
+                  "caseId",
+                  "system"
+                ]
+              }
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "loadCases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+            },
+            "type": {
+              "const": "linearStatic"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_一-龥-]{1,32}$"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "caseId"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "version",
+        "units",
+        "nodes",
+        "materials",
+        "sections",
+        "members",
+        "supports",
+        "loads",
+        "loadCases",
+        "analysis"
+      ]
+    }
+  ]
+}

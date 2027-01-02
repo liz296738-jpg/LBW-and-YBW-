@@ -129,7 +129,9 @@ function calculate(){
  catch(e){solution=null;solveError=e.message;setStatus(e.message,true)}
  if(solution){
   view=beamDisplay(model,solution);
-  if(view.issue)setStatus(view.issue,true);
+  probeX=view.mapping.locate(probeX);
+  byId('gbProbe').value=probeX;if(byId('gbProbeExact'))byId('gbProbeExact').value=probeX;
+  if(view.issue){solveError=view.issue;solution=null;setStatus(solveError,true)}
  }
  draw();renderResults();drawDiagrams();
 }
@@ -151,7 +153,7 @@ function renderResults(){
  details.innerHTML+='<details class="gb-hint" style="overflow-wrap:anywhere"><summary>查看求解原值</summary>'+exact+'<br>仅显示梁内侧极限。原始值可能含舍入残差，Δ 按节点合力或合矩计算。</details>';
  byId('gbProbePosition').textContent='x = '+fmt(probeX,6)+' m';byId('gbEquilibrium').textContent='ΣFₓ = '+fmt(s.eqX,6)+' kN · ΣFᵧ = '+fmt(s.eqF,6)+' kN · '+(staticOnly?'ΣM右端':'ΣM₀')+' = '+fmt(s.eqM,6)+' kN·m';
  const note=staticOnly?'缺少 E、A 或 I：静定反力及内力来自独立平衡方程，未假设刚度、未计算任何位移、应力或转角。':!s.smallDeflection?'计算结果超出小挠度/小转角建议范围，仅供识别不适用工况。':view.reactions.some(r=>r.kind==='roller'&&r.S<0)?'滚动约束出现负向反力；按理想双向约束计算，实际单侧接触可能脱离。':(s.axialFree?'水平刚体平移未约束且水平外力合力为零，仅将其取零作为位移基准。':'正竖向反力向上，正水平反力向右；内铰弯矩为零，普通支座不释放梁内弯矩。');
- byId('gbResultNote').textContent=view.issue||note;renderTeaching();
+ byId('gbResultNote').textContent=view.issue||[view.mapping.mergeNote,note].filter(Boolean).join('。');renderTeaching();
 }
 const line=(x1,y1,x2,y2,stroke=ink,width=1.5,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
 const text=(x,y,s,extra='')=>'<text x="'+x+'" y="'+y+'" '+(extra.includes('fill=')?'':'fill="'+muted+'"')+' font-size="11.5" '+(extra.includes('text-anchor=')?'':'text-anchor="middle"')+' '+extra+'>'+s+'</text>';
@@ -167,7 +169,8 @@ function draw(question=false){
  if(!question){xform={A,B,W,H,baseline};layoutWidth=W}svg.setAttribute('viewBox','0 0 '+W+' '+H);
  let out='<rect x="0" y="0" width="'+W+'" height="'+H+'" rx="6" fill="#f9fcfc"/><defs><pattern id="gbDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#a6bfc1"/></pattern></defs><rect width="'+W+'" height="'+H+'" fill="url(#gbDots)" opacity=".55"/>';
  out+=line(A,baseline,B,baseline,'#78949b',1.5,'stroke-dasharray="4 5"');
- const selectedC=!question&&model.components.find(c=>c.id===selected);
+ const displayParts=view?.mapping.components??model.components;
+ const selectedC=!question&&displayParts.find(c=>c.id===selected);
  if(!question&&solution&&solution.analysis!=='statics'&&showDeform&&byId('gbLearningMode')?.value!=='practice'){
   const max=Math.abs(solution.extrema.w.w),pixelsPerM=(B-A)/model.L,amp=scaleMode==='real'?1:max>0?Math.min(10000,32/(max*pixelsPerM)):1;
   out+='<polyline points="'+view.samples.map(v=>X(v.x).toFixed(2)+','+(baseline-v.w*pixelsPerM*amp).toFixed(2)).join(' ')+'" fill="none" stroke="#0b9384" stroke-width="3.5" stroke-linejoin="round"/>';
@@ -177,7 +180,7 @@ function draw(question=false){
  const isSelected=c=>!question&&c.id===selected;
  const strokeFor=c=>isSelected(c)?accent:componentTypes[c.kind].category==='load'?loadColor:supportColor;
  const group=(c,content)=>'<g data-id="'+c.id+'" class="gb-sketch-part" tabindex="0" role="button" aria-label="'+componentTypes[c.kind].name+' '+c.id+'，'+label(c)+'">'+content+'</g>';
- const supports=model.components.filter(c=>componentTypes[c.kind].category==='support');
+ const supports=displayParts.filter(c=>componentTypes[c.kind].category==='support');
  for(const c of supports){
   const x=X(c.x),color=strokeFor(c),width=isSelected(c)?2.6:1.7;let part='';
   if(c.kind==='fixed'){
@@ -223,13 +226,13 @@ function draw(question=false){
   out+=group(c,'<rect x="'+(x-19)+'" y="'+(baseline+2)+'" width="38" height="65" fill="transparent"/>'+part);
  }
  // An internal hinge interrupts the beam outline and releases rotation. Draw after supports.
- for(const c of model.components.filter(c=>c.kind==='hinge')){
+ for(const c of displayParts.filter(c=>c.kind==='hinge')){
   const x=X(c.x),color=strokeFor(c);
   out+=group(c,circle(x,baseline,7,'#f9fcfc',color,isSelected(c)?2.6:2)+circle(x,baseline,2.2,color)+text(x+11,baseline-9,'H'+c.id,'text-anchor="start" fill="'+color+'" font-weight="650"'));
  }
  // Allocate up to three annotation lanes for neighboring point forces / moments.
  const lanes=[-Infinity,-Infinity,-Infinity];
- const loads=model.components.filter(c=>componentTypes[c.kind].category==='load').sort((a,b)=>a.x-b.x);
+ const loads=displayParts.filter(c=>componentTypes[c.kind].category==='load').sort((a,b)=>a.x-b.x);
  for(const c of loads){
   const x=X(c.x),color=strokeFor(c),wide=isDistributed(c),x2=wide?X(c.end):x;
   const min=x-22,max=x2+22;let lane=lanes.findIndex(v=>v<min);if(lane<0)lane=lanes.indexOf(Math.min(...lanes));lanes[lane]=max;
@@ -260,20 +263,20 @@ function draw(question=false){
  if(selectedC)out+='<rect x="8" y="7" width="'+Math.min(200,W*.55)+'" height="22" rx="4" fill="#e6f3ef"/>'+text(16,22,'已选：'+componentTypes[selectedC.kind].name+' #'+selectedC.id,'text-anchor="start" fill="#087e73" font-weight="650"');
  svg.innerHTML=out;
  if(question){
-  sketchStyle({svg,model,solution:null,view:null,probeX:-2*model.L,A,B,W,H,baseline,showProbe:false});
+  sketchStyle({svg,model:{...model,components:displayParts},solution:null,view:null,probeX:-2*model.L,A,B,W,H,baseline,showProbe:false});
   return svg;
  }
- sketchStyle({svg,model,solution,view,probeX,A,B,W,H,baseline,showProbe});
+ sketchStyle({svg,model:{...model,components:displayParts},solution,view,probeX,A,B,W,H,baseline,showProbe});
 }
 function chart(key,id,unit,down=false,multiplier=1){
  plot({key,id,unit,down,multiplier,model,solution,view,probeX,setProbe});
 }
 function drawDiagrams(){if(!ui()||ui().classList.contains('hidden'))return;if(!byId('gbAxialDiagram').classList.contains('hidden'))chart('N','gbAxial','kN');chart('V','gbShear','kN');chart('M','gbMoment','kN·m',true);if(solution?.analysis!=='statics')chart('w','gbDeflection','mm',false,1000)}
-function setProbe(x){showProbe=true;probeX=clamp(x,0,model.L);byId('gbProbe').value=probeX;if(byId('gbProbeExact'))byId('gbProbeExact').value=probeX;if(byId('gbAnswerStatus'))byId('gbAnswerStatus').textContent='';draw();drawDiagrams();renderResults();byId('gbProbePosition').textContent='x = '+fmt(probeX,6)+' m'}
+function setProbe(x){showProbe=true;probeX=clamp(view?.mapping.locate(x)??x,0,model.L);byId('gbProbe').value=probeX;if(byId('gbProbeExact'))byId('gbProbeExact').value=probeX;if(byId('gbAnswerStatus'))byId('gbAnswerStatus').textContent='';draw();drawDiagrams();renderResults();byId('gbProbePosition').textContent='x = '+fmt(probeX,6)+' m'}
 function xFromEvent(e,snap=false){
  const rect=byId('gbSketch').getBoundingClientRect(),x=clamp(((e.clientX-rect.left)*xform.W/rect.width-xform.A)/(xform.B-xform.A)*model.L,0,model.L);
- if(snap){const tol=6*model.L/(xform.B-xform.A),targets=[0,model.L/4,model.L/2,model.L*3/4,model.L,...model.components.flatMap(c=>isDistributed(c)?[c.x,c.end]:[c.x])];
-  const nearest=targets.reduce((a,b)=>Math.abs(x-b)<Math.abs(x-a)?b:a,targets[0]);if(Math.abs(x-nearest)<=tol)return round(nearest)}
+ if(snap){const tol=6*model.L/(xform.B-xform.A),targets=[0,model.L/4,model.L/2,model.L*3/4,model.L,...(view?.mapping.coords??model.components.flatMap(c=>isDistributed(c)?[c.x,c.end]:[c.x]))];
+  const nearest=targets.reduce((a,b)=>Math.abs(x-b)<Math.abs(x-a)?b:a,targets[0]);if(Math.abs(x-nearest)<=tol)return nearest}
  return round(x)
 }
 function placeAt(x){
@@ -365,7 +368,7 @@ export function openGeneralBeam(){
   };
   byId('gbClear').onclick=clearComponents;
   byId('gbPalette').querySelectorAll('button').forEach(b=>b.onclick=()=>{tool=tool===b.dataset.tool?null:b.dataset.tool;firstPoint=null;placementUI();draw()});
-  byId('gbLength').onchange=()=>{const raw=readNum('gbLength');if(raw===null){syncModelFields();return}remember();replacementNotice();const n=round(raw),factor=n/model.L;for(const c of model.components){c.x=round(c.x*factor);if(isDistributed(c))c.end=round(c.end*factor)}byId('gbExamples').value='';model.L=n;probeX=clamp(probeX*factor,0,n);firstPoint=null;placementUI();syncModelFields();renderList();editor();calculate()};
+  byId('gbLength').onchange=()=>{const raw=readNum('gbLength');if(raw===null){syncModelFields();return}remember();replacementNotice();const n=raw,factor=n/model.L,scale=x=>x===model.L?n:x*factor;for(const c of model.components){c.x=scale(c.x);if(isDistributed(c))c.end=scale(c.end)}byId('gbExamples').value='';model.L=n;probeX=clamp(probeX*factor,0,n);firstPoint=null;placementUI();syncModelFields();renderList();editor();calculate()};
   for(const [id,key] of [['gbE','E'],['gbI','I'],['gbA','A']])byId(id).onchange=()=>{const blank=byId(id).value.trim()==='',n=blank?null:readNum(id);if(!blank&&n===null){syncModelFields();return}remember();replacementNotice();byId('gbExamples').value='';model[key]=n;calculate()};
   byId('gbShowDeform').onchange=e=>{showDeform=e.target.checked;draw()};byId('gbScale').onchange=e=>{scaleMode=e.target.value;draw()};
   byId('gbProbe').oninput=e=>setProbe(+e.target.value);
@@ -376,7 +379,7 @@ export function openGeneralBeam(){
   for(const k of actions)byId('gbAnswer'+k).oninput=()=>{byId('gbAnswerStatus').textContent='';};
   byId('gbCheckAnswer').onclick=()=>{
    const status=byId('gbAnswerStatus');
-   if(!solution){status.textContent='模型尚不可计算。';return;}
+   if(!solution){status.textContent=view?.issue||'模型尚不可计算。';return;}
    if(view.issue){status.textContent='当前模型精度不足，暂不判分。';return;}
    const p=view.inspect(probeX),limit=byId('gbCutLimit').value;
    status.textContent=actions.map(k=>{

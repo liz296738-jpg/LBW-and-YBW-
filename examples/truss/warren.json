@@ -1,0 +1,144 @@
+{
+  "schema": "mechanics.structure",
+  "version": 2,
+  "units": {
+    "length": "m",
+    "force": "kN",
+    "elasticModulus": "GPa",
+    "area": "cm2",
+    "inertia": "cm4",
+    "moment": "kN*m",
+    "angle": "deg"
+  },
+  "nodes": [
+    {
+      "id": "A",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "B",
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "C",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "D",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "id": "E",
+      "x": 6,
+      "y": 3
+    }
+  ],
+  "members": [
+    {
+      "id": "AB",
+      "startNode": "A",
+      "endNode": "B",
+      "type": "truss2d",
+      "material": "Steel",
+      "section": "S1"
+    },
+    {
+      "id": "BC",
+      "startNode": "B",
+      "endNode": "C",
+      "type": "truss2d",
+      "material": "Steel",
+      "section": "S1"
+    },
+    {
+      "id": "AD",
+      "startNode": "A",
+      "endNode": "D",
+      "type": "truss2d",
+      "material": "Steel",
+      "section": "S1"
+    },
+    {
+      "id": "DB",
+      "startNode": "D",
+      "endNode": "B",
+      "type": "truss2d",
+      "material": "Steel",
+      "section": "S1"
+    },
+    {
+      "id": "BE",
+      "startNode": "B",
+      "endNode": "E",
+      "type": "truss2d",
+      "material": "Steel",
+      "section": "S1"
+    },
+    {
+      "id": "EC",
+      "startNode": "E",
+      "endNode": "C",
+      "type": "truss2d",
+      "material": "Steel",
+      "section": "S1"
+    },
+    {
+      "id": "DE",
+      "startNode": "D",
+      "endNode": "E",
+      "type": "truss2d",
+      "material": "Steel",
+      "section": "S1"
+    }
+  ],
+  "materials": [
+    {
+      "id": "Steel",
+      "E": 206
+    }
+  ],
+  "sections": [
+    {
+      "id": "S1",
+      "A": 100
+    }
+  ],
+  "supports": [
+    {
+      "id": "R1",
+      "node": "A",
+      "type": "pin"
+    },
+    {
+      "id": "R2",
+      "node": "C",
+      "type": "roller",
+      "normalDeg": 90
+    }
+  ],
+  "loads": [
+    {
+      "id": "F1",
+      "node": "B",
+      "caseId": "LC1",
+      "type": "force",
+      "system": "global",
+      "fx": 0,
+      "fy": -12
+    }
+  ],
+  "loadCases": [
+    {
+      "id": "LC1"
+    }
+  ],
+  "analysis": {
+    "id": "Static",
+    "type": "linearStatic",
+    "caseId": "LC1"
+  }
+}

@@ -1,0 +1,42 @@
+✔ X01 manual (25.5075ms)
+✔ X01 JSON (5.4437ms)
+✔ X01 MDL (5.8414ms)
+✔ X02 manual (4.2559ms)
+✔ X02 JSON (3.1193ms)
+✔ X02 MDL (3.1819ms)
+✔ X03a manual (2.8951ms)
+✔ X03a JSON (2.2484ms)
+✔ X03a MDL (4.4101ms)
+✔ X03b manual (1.2276ms)
+✔ X03b JSON (0.3997ms)
+✔ X03b MDL (0.3574ms)
+✔ X04 manual (2.0167ms)
+✔ X04 JSON (2.791ms)
+✔ X04 MDL (2.3377ms)
+✔ X05 manual (0.3222ms)
+✔ X05 JSON (0.4679ms)
+✔ X05 MDL (0.5733ms)
+✔ X06 manual (2.3715ms)
+✔ X06 JSON (1.9085ms)
+✔ X06 MDL (1.6791ms)
+✔ X07 manual (3.0332ms)
+✔ X07 JSON (2.8155ms)
+✔ X07 MDL (2.0087ms)
+✔ X08 manual (1.7709ms)
+✔ X08 JSON (2.3809ms)
+✔ X08 MDL (1.7731ms)
+✔ X09 manual (4.6374ms)
+✔ X09 JSON (3.6674ms)
+✔ X09 MDL (3.4726ms)
+✔ X10 manual (2.8529ms)
+✔ X10 JSON (2.2096ms)
+✔ X10 MDL (1.72ms)
+✔ 跨度门槛取实际约束的较大值 (0.1723ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 314.9415

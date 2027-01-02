@@ -394,3 +394,4 @@ body.resizing-workspace{cursor:col-resize;user-select:none}
 .gb-ai-body .gb-ai-error{border-color:#bc6a3d;color:#9b512c;background:#fff7f0}
 .gb-ai-help{font-size:12px;color:#57727a}.gb-ai-help summary{cursor:pointer}.gb-ai-help p{margin:6px 0 0;font-size:12px}
 .gb-manual-heading{border-top:1px solid #d7e2e2;padding-top:9px}
+.structLink{display:block;padding:8px 8px 8px 32px;color:#226261;font-size:13px;text-decoration:none}.structLink:hover{background:#e1f5f0;border-radius:8px}

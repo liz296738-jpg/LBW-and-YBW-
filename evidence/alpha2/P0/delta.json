@@ -1,0 +1,17 @@
+{
+  "changed": [
+    "package.json",
+    "README.md",
+    "dist/beam-precision.mjs",
+    "dist/general-beam.mjs",
+    "dist/planar/assembly.mjs"
+  ],
+  "added": [
+    "dist/decimal-sum.mjs",
+    "docs/alpha2/P0.md",
+    "scripts/audit-alpha2-p0.mjs",
+    "scripts/check-alpha2-p0.cjs",
+    "tests-alpha2-p0.mjs"
+  ],
+  "removed": []
+}

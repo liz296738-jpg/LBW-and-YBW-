@@ -1,0 +1,732 @@
+✖ triangle 基础三角桁架 (7.9345ms)
+✖ warren 多三角桁架 (0.4966ms)
+✖ roof 对称屋架 (0.3501ms)
+✖ bridge 三跨节间桥桁 (0.3309ms)
+✖ zero 含零力杆桁架 (0.7211ms)
+✖ offset 非对称三角桁架 (0.3044ms)
+✖ inclined 斜向节点力 (0.3461ms)
+✖ roller 斜向滚动支座 (0.469ms)
+✖ redundant 交叉斜撑桁架 (0.5351ms)
+✖ mechanism 无斜撑四边形 (0.4278ms)
+✖ 水平力 (0.5369ms)
+✖ 同点多力 (0.3306ms)
+✖ 不同点多力 (0.2796ms)
+✖ 异截面异材料能量 (0.2997ms)
+✖ 水平单杆轴拉 (0.2516ms)
+✖ 竖直轴压 (0.2514ms)
+✖ 受力端直接加载 (0.294ms)
+✖ 微力保留 (0.2855ms)
+✖ 反向精确抵消 (0.2638ms)
+✖ 十进制抵消 (0.3023ms)
+✖ 节点数满足计数但局部共线机构 (1.3525ms)
+✖ 交叉且不连接 (0.52ms)
+✖ 无刚度超静定拒绝 (0.5241ms)
+✔ 诊断 零长度 (0.6171ms)
+✔ 诊断 重复杆 (0.2881ms)
+✔ 诊断 孤立节点 (0.247ms)
+✖ 诊断 错向滚动 (0.3127ms)
+✖ 诊断 支座不足 (0.2524ms)
+✔ 诊断 零面积 (0.1852ms)
+✔ 诊断 负模量 (0.1735ms)
+✖ 诊断 节点力偶 (0.3274ms)
+✖ 诊断 杆中作用 (0.3088ms)
+✖ 诊断 混合模型 (0.2595ms)
+✖ 诊断 近奇异几何 (0.254ms)
+✖ 诊断 极端抵消 (0.4711ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 5
+ℹ fail 30
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.1721
+
+✖ failing tests:
+
+test at tests-truss.mjs:9:24
+✖ triangle 基础三角桁架 (7.9345ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:10:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:9:24
+✖ warren 多三角桁架 (0.4966ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:10:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:9:24
+✖ roof 对称屋架 (0.3501ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:10:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:9:24
+✖ bridge 三跨节间桥桁 (0.3309ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:10:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:9:24
+✖ zero 含零力杆桁架 (0.7211ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:10:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:9:24
+✖ offset 非对称三角桁架 (0.3044ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:10:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:9:24
+✖ inclined 斜向节点力 (0.3461ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:10:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:9:24
+✖ roller 斜向滚动支座 (0.469ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:10:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:9:24
+✖ redundant 交叉斜撑桁架 (0.5351ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:10:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:9:24
+✖ mechanism 无斜撑四边形 (0.4278ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Unstable'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:10:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Unstable',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:22:1
+✖ 水平力 (0.5369ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at ok (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:7:38)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:22:65)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:23:1
+✖ 同点多力 (0.3306ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at ok (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:7:38)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:23:67)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:24:1
+✖ 不同点多力 (0.2796ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at ok (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:7:38)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:24:68)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:25:1
+✖ 异截面异材料能量 (0.2997ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at ok (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:7:38)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:25:163)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:26:1
+✖ 水平单杆轴拉 (0.2516ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at ok (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:7:38)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:26:28)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:27:1
+✖ 竖直轴压 (0.2514ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at ok (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:7:38)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:27:26)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:28:1
+✖ 受力端直接加载 (0.294ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at ok (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:7:38)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:28:72)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:29:1
+✖ 微力保留 (0.2855ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at ok (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:7:38)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:29:56)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:30:1
+✖ 反向精确抵消 (0.2638ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at ok (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:7:38)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:30:77)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:31:1
+✖ 十进制抵消 (0.3023ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at ok (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:7:38)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:31:99)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:32:1
+✖ 节点数满足计数但局部共线机构 (1.3525ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'D')
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:34:44)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests-truss.mjs:36:1
+✖ 交叉且不连接 (0.52ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Success'
+  
+      at ok (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:7:38)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:36:28)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:37:1
+✖ 无刚度超静定拒绝 (0.5241ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Unsupported'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:37:95)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Unsupported',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:49:53
+✖ 诊断 错向滚动 (0.3127ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Unstable'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:50:49)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Unstable',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:49:53
+✖ 诊断 支座不足 (0.2524ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Unstable'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:50:49)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Unstable',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:49:53
+✖ 诊断 节点力偶 (0.3274ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Unsupported'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:50:49)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Unsupported',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:49:53
+✖ 诊断 杆中作用 (0.3088ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Unsupported'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:50:49)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Unsupported',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:49:53
+✖ 诊断 混合模型 (0.2595ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Unsupported'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:50:49)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Unsupported',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:49:53
+✖ 诊断 近奇异几何 (0.254ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Warning'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:50:49)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Warning',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-truss.mjs:49:53
+✖ 诊断 极端抵消 (0.4711ms)
+  AssertionError [ERR_ASSERTION]: 结构.杆件[1] 缺少 localAxis
+  + actual - expected
+  
+  + 'Invalid'
+  - 'Warning'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V3.0-alpha2/tests-truss.mjs:50:49)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid',
+    expected: 'Warning',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

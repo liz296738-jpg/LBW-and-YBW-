@@ -1,0 +1,88 @@
+✔ 解析 单力偶 (81.1256ms)
+✖ 解析 题设双力偶 (89.2108ms)
+✖ 解析 反向双力偶 (7.6587ms)
+✔ 解析 自由端 (14.5578ms)
+✔ 解析 固定端 (8.2606ms)
+✔ 解析 简支梁 (41.927ms)
+✔ 解析 端力叠加 (44.8501ms)
+✔ 解析 均布力叠加 (14.9253ms)
+✔ 解析 真实微力 (15.098ms)
+✖ 解析 微轴力与纯弯 (3.61ms)
+✔ 错误反力不能借纯力偶免检 (2.3284ms)
+✔ 数值抵消仍拒绝结果导出 (5.9581ms)
+✔ 双固定端纯力偶保留协调产生的非零剪力 (3.4691ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 10
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 658.0779
+
+✖ failing tests:
+
+test at tests-v273.mjs:23:46
+✖ 解析 题设双力偶 (89.2108ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'V 整体平衡残差过大。结果精度不足，暂停判分与结果导出。请检查并合并同一位置的大幅反向作用。'
+  - ''
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V2.7.3-beta/tests-v273.mjs:27:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'V 整体平衡残差过大。结果精度不足，暂停判分与结果导出。请检查并合并同一位置的大幅反向作用。',
+    expected: '',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests-v273.mjs:23:46
+✖ 解析 反向双力偶 (7.6587ms)
+  AssertionError [ERR_ASSERTION]: 1.2076916848884507e-31 ≠ 0
+      at near (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V2.7.3-beta/tests-v273.mjs:22:26)
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V2.7.3-beta/tests-v273.mjs:27:40)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests-v273.mjs:23:46
+✖ 解析 微轴力与纯弯 (3.61ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'V 整体平衡残差过大。结果精度不足，暂停判分与结果导出。请检查并合并同一位置的大幅反向作用。'
+  - ''
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUA/OneDrive/Desktop/%E8%A5%BF%E5%8D%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%B7%A5%E7%A8%8B%E5%8A%9B%E5%AD%A6/%E5%8A%9B%E5%AD%A6%E7%A0%94%E4%B9%A0%E5%AE%A4-%E8%99%9A%E6%8B%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4/Mechanics-Virtual-Lab-V2.7.3-beta/tests-v273.mjs:27:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'V 整体平衡残差过大。结果精度不足，暂停判分与结果导出。请检查并合并同一位置的大幅反向作用。',
+    expected: '',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

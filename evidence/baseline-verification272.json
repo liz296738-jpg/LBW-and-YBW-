@@ -1,0 +1,22 @@
+{
+  "sha256": "2703a86ec90ae3365d3795b4b50a58f1124e819f582b3e841203a177cd87757c",
+  "comparedOriginalFiles": 457,
+  "changed": [
+    "README.md",
+    "dist/beam-precision.mjs",
+    "dist/diagram-answer.mjs",
+    "dist/diagram-grade.mjs",
+    "dist/diagram-ui.mjs",
+    "dist/general-beam-ui.mjs",
+    "dist/general-beam.mjs",
+    "dist/index.html",
+    "dist/key-walk.mjs",
+    "dist/workspace.mjs",
+    "package.json",
+    "scripts/preview.py"
+  ],
+  "previousNames": [
+    "预览实验室-V2.7.1.cmd"
+  ],
+  "originalTestFiles": 19
+}

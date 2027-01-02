@@ -1,0 +1,48 @@
+{
+  counts: {
+    pure: { total: 464, pass: 406 },
+    random: { total: 1400, pass: 1400 },
+    features: { total: 104, pass: 104 }
+  },
+  maxima: {
+    R: 7.105427357601002e-15,
+    Rx: 0,
+    C: 1.1368683772161603e-13,
+    N: 0,
+    V: 7.105427357601002e-15,
+    M: 1.2079226507921703e-13
+  },
+  sampleCase: {
+    r: {
+      id: 1,
+      kind: 'fixed',
+      x: 0,
+      Rx: 0,
+      R: 4.930380657631324e-32,
+      C: -3
+    },
+    issue: 'V 整体平衡残差过大。结果精度不足，暂停判分与结果导出。请检查并合并同一位置的大幅反向作用。',
+    raw: undefined,
+    spans: [ [Array], [Array], [Array] ]
+  },
+  errors: [
+    {
+      group: 'pure',
+      id: '3 left 0',
+      error: 'Expected values to be strictly equal:\n' +
+        '+ actual - expected\n' +
+        '\n' +
+        "+ 'V 整体平衡残差过大。结果精度不足，暂停判分与结果导出。请检查并合并同一位置的大幅反向作用。'\n" +
+        "- ''\n"
+    },
+    {
+      group: 'pure',
+      id: '3 left 5',
+      error: 'Expected values to be strictly equal:\n' +
+        '+ actual - expected\n' +
+        '\n' +
+        "+ 'V 整体平衡残差过大。结果精度不足，暂停判分与结果导出。请检查并合并同一位置的大幅反向作用。'\n" +
+        "- ''\n"
+    }
+  ]
+}
